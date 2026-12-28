@@ -49,9 +49,9 @@ La vérification GitHub utilise Chromium.
 
 ## Performance
 
-Mesures Lighthouse 13.9.1 du 28 décembre 2026, un essai par page, sur la construction de production servie en local :
-[résultats](../../reports/phase_04b/lighthouse/local.json). Les scores varient d'un essai à l'autre, surtout avec un processeur
-occupé.
+Mesures Lighthouse 13.9.1 du 28 décembre 2026 : [construction servie en local](../../reports/phase_04b/lighthouse/local.json) et
+[site public](../../reports/phase_04b/lighthouse/en-ligne.json). Les scores varient d'un essai à l'autre, surtout avec un
+processeur occupé : le fichier donne l'indice de vitesse de la machine à chaque mesure.
 
 ## Contrôle visuel
 
