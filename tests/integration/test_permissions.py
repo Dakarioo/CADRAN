@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from cadran.commands import db_share_check
@@ -101,6 +101,16 @@ def test_the_thirty_day_source_is_read_again_only_on_request(harness: Harness) -
     name = "listings:galerie_des_montres"
     assert step(harness.run(), name).error_code == "not_due"
     assert step(harness.run(only=(name,)), name).status is StepStatus.SUCCESS
+
+
+def test_new_matching_rules_make_a_source_due_once(harness: Harness) -> None:
+    harness.run()
+    name = "listings:galerie_des_montres"
+    with Session(harness.engine) as session:
+        session.execute(update(ListingRow).values(matcher_version="0"))
+        session.commit()
+    assert step(harness.run(), name).status is StepStatus.SUCCESS
+    assert step(harness.run(), name).error_code == "not_due"
 
 
 def test_a_backfill_adds_the_published_archive(harness: Harness) -> None:

@@ -19,22 +19,24 @@ workflow : [DAILY_AUTOMATION.md](DAILY_AUTOMATION.md). États et alertes : [MONI
 
 ## Exécutions sur GitHub
 
-| | 52324463772 | 52345838535 | 52346037519 |
-|---|---|---|---|
-| Déclenchement | Manuel | Manuel | Manuel |
-| Heure UTC | 15 h 19 | 17 h 17 | 17 h 19 |
-| Version | Phase 01 | Phase 02 | Phase 02 |
-| Résultat | Réussite | Réussite | Réussite |
-| Durée du workflow | 26 s | 54 s | 34 s |
-| Durée du pipeline | 2,1 s | 10,4 s | 2,2 s |
-| Taux de change, Wikidata | Reçus | Reçus | Reçus |
-| MyWatchPrices | Pas encore de source | 740 montres, 576 prix | 740 montres, 0 nouvelle observation |
-| Galerie des Montres | Pas encore de source | 9 653 prix, 35 rejets | Non échue |
-| État précédent relu | Sans objet | Aucun à relire | 33 387 lignes |
-| Doublons créés | 0 | 0 | 0 |
+| | 52324463772 | 52345838535 | 52346037519 | 52361946991 |
+|---|---|---|---|---|
+| Déclenchement | Manuel | Manuel | Manuel | Manuel |
+| Heure UTC | 15 h 19 | 17 h 17 | 17 h 19 | 18 h 49 |
+| Version | Phase 01 | Phase 02 | Phase 02 | Phase 03 |
+| Résultat | Réussite | Réussite | Réussite | Réussite |
+| Durée du workflow | 26 s | 54 s | 34 s | 75 s |
+| Durée du pipeline | 2,1 s | 10,4 s | 2,2 s | 6,7 s |
+| Taux de change, Wikidata | Reçus | Reçus | Reçus | Reçus |
+| MyWatchPrices | Pas encore de source | 740 montres, 576 prix | 740 montres, 0 nouvelle observation | 740 montres, 0 nouvelle observation |
+| Galerie des Montres | Pas encore de source | 9 653 prix, 35 rejets | Non échue | Non échue |
+| MostExpensiveWatches | Pas encore de source | Pas encore de source | Pas encore de source | 305 ventes ajoutées |
+| État précédent relu | Sans objet | Aucun à relire | 33 387 lignes | 33 553 lignes, schéma migré |
+| Doublons créés | 0 | 0 | 0 | 0 |
 
-Le troisième passage est le plus instructif : il a relu l'état du deuxième, reconnu les mêmes montres et n'a rien ajouté.
-C'est la preuve de l'idempotence entre deux machines différentes, pas d'une conservation durable.
+Le troisième passage a relu l'état du deuxième, reconnu les mêmes montres et n'a rien ajouté. Le quatrième a repris le même
+état avec une nouvelle version du schéma. C'est la preuve de l'idempotence entre plusieurs machines, pas d'une conservation
+durable. L'allongement du quatrième vient des tests, plus nombreux, exécutés avant la collecte.
 
 ## Exécutions sur le poste
 

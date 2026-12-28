@@ -194,6 +194,9 @@ résumé. Constats : [DAILY_RELIABILITY_REPORT.md](../docs/operations/DAILY_RELI
 | 52324463772 | Manuel | Réussite | 26 s | Taux et métadonnées |
 | 52345838535 | Manuel | Réussite | 54 s | 10 229 prix |
 | 52346037519 | Manuel | Réussite | 34 s | État relu, aucun doublon |
+| **52361946991**, version publiée | Manuel | Réussite | 75 s | État relu et migré en `0003`, 33 553 lignes ; 305 ventes ajoutées ; aucun doublon |
+
+Le dernier passage a exécuté les 506 tests avant de collecter, puis reçu les données en 6,7 secondes.
 
 **Aucune exécution planifiée n'a encore eu lieu.** La première est attendue le 29 décembre 2026 à 06 h 15, heure de Paris.
 La réussite de la planification reste donc à constater.
@@ -277,7 +280,7 @@ Résultats sur le code publié, Windows 11, Python 3.12.
 
 | Commande | Résultat |
 |---|---|
-| `uv run pytest -n auto --cov=cadran` | **506 réussis**, couverture 98 % (368 en Phase 02) |
+| `uv run pytest -n auto --cov=cadran` | **507 réussis**, couverture 98 % (368 en Phase 02) |
 | `uv run pytest -m postgres`, PostgreSQL 16.2 local | **24 réussis** (13 en Phase 02) |
 | `uv run pytest -m network` | **6 réussis** (4 en Phase 02) |
 | `uv run ruff check .` | Aucune erreur |
@@ -322,6 +325,7 @@ cette base. Les mises à jour de sécurité automatiques de GitHub (Dependabot) 
 | Une exécution tuée restait « en cours » et n'était pas reprise | Étapes enregistrées une à une |
 | Lecture d'un CSV partenaire gardant des retours chariot | Détecté par un test existant, corrigé |
 | Le nouveau format d'annotation rendait illisibles les anciennes feuilles | Détecté par un test existant ; colonne rendue facultative |
+| Sur GitHub, une source lue chaque mois gardait les identités calculées avec les anciennes règles : 10 références communes au lieu de 16 | Repéré sur l'exécution 52361946991 ; un changement de règles rend la source échue une fois |
 | Wikidata répond « trop de requêtes » depuis le poste | Alerte conservée ; aucune donnée de prix n'en dépend |
 | Docker indisponible sur le poste | PostgreSQL 16.2 sans Docker en local, version 17 sous Docker en intégration continue |
 
@@ -337,8 +341,20 @@ cette base. Les mises à jour de sécurité automatiques de GitHub (Dependabot) 
 
 ## 24. État GitHub
 
-Dépôt public : <https://github.com/Dakarioo/CADRAN>, branche `main`. Le commit de la phase, la vérification GitHub et
-l'exécution manuelle qui suivent la publication sont ajoutés ici après l'envoi.
+| Élément | Valeur |
+|---|---|
+| Dépôt | <https://github.com/Dakarioo/CADRAN>, public, branche `main` |
+| Commit de la phase | `eb2f85f`, « feat: expand market coverage and persistent infrastructure » |
+| Auteur | Identité Git déjà configurée, sans co-auteur |
+| Envoi | Sans réécriture d'historique ; commit distant identique au commit local |
+| Vérification | [52361702316](https://github.com/Dakarioo/CADRAN/actions/runs/52361702316), réussie au premier passage |
+| dont lint, types et tests | Réussi, 43 s |
+| dont PostgreSQL 17, migrations, transfert et sauvegardes | Réussi, 63 s |
+| dont vulnérabilités des dépendances | Réussi, 14 s |
+| Actualisation manuelle | [52361946991](https://github.com/Dakarioo/CADRAN/actions/runs/52361946991), réussie |
+| Secrets et variables du dépôt | Aucun |
+
+Un second commit, limité à la documentation, consigne ces résultats.
 
 ## 25. Recommandations pour la Phase 04
 

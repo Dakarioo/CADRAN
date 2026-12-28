@@ -165,13 +165,16 @@ def sources_with_data(session: Session) -> tuple[str, ...]:
     return tuple(session.scalars(select(SourceRow.code).where(has_listings | has_rates).order_by(SourceRow.code)))
 
 
-def last_collection(session: Session, code: str) -> datetime | None:
-    """Latest day a source supplied something."""
-    return session.scalar(
-        select(func.max(ListingRow.last_seen_at))
+def last_collection(session: Session, code: str) -> tuple[datetime, bool] | None:
+    """Latest day a source supplied something, and whether it was read with the current matching rules."""
+    latest = session.execute(
+        select(ListingRow.last_seen_at, ListingRow.matcher_version)
         .join(SourceRow, SourceRow.id == ListingRow.source_id)
         .where(SourceRow.code == code)
-    )
+        .order_by(ListingRow.last_seen_at.desc())
+        .limit(1)
+    ).first()
+    return None if latest is None else (latest.last_seen_at, latest.matcher_version == MATCHER_VERSION)
 
 
 def sync_catalog(session: Session, watches: Sequence[Watch]) -> int:

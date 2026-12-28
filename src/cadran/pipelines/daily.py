@@ -287,8 +287,9 @@ class DailyPipeline:
         if contract.refresh_interval_days <= 1:
             return
         last = last_collection(session, contract.source_id)
-        if last is not None:
-            due = last.date() + timedelta(days=contract.refresh_interval_days)
+        # Identities computed with older rules would sit next to new ones for weeks: the file is read again once.
+        if last is not None and last[1]:
+            due = last[0].date() + timedelta(days=contract.refresh_interval_days)
             if self._clock().date() < due:
                 raise NotDueError(f"{contract.source_id}: next collection on {due.isoformat()}")
 

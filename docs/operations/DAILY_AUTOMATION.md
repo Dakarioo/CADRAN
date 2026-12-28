@@ -77,7 +77,7 @@ crée aucun commit.
 | Wikidata | Chaque jour | Contrôle ; le fichier versionné n'est réécrit que si le contenu change |
 | MyWatchPrices | Chaque jour | Fichier mis à jour chaque jour par l'éditeur |
 | MostExpensiveWatches | Tous les 7 jours | Fichier annuel complété au fil des ventes |
-| Galerie des Montres | Tous les 30 jours | Fichier sans rythme annoncé ; entre-temps l'étape indique `not_due` |
+| Galerie des Montres | Tous les 30 jours | Fichier sans rythme annoncé ; entre-temps l'étape indique `not_due`. Relue une fois si les règles d'identification changent |
 | eBay, partenaires | Aucune | Pas d'autorisation |
 
 ## Pannes
