@@ -7,9 +7,10 @@ from typing import Annotated, Literal
 from pydantic import Field, SecretStr, field_validator
 from pydantic_settings import BaseSettings, NoDecode, SettingsConfigDict
 
-from cadran.config.sources import POLICIES
-
 PROJECT_ROOT = Path(__file__).resolve().parents[3]
+
+# Sources that have a connector. Whether one may run is decided by its contract.
+CONNECTORS = ("ecb", "wikidata", "mywatchprices", "galerie_des_montres", "ebay", "partner_feed")
 
 
 class Mode(StrEnum):
@@ -24,14 +25,18 @@ class Settings(BaseSettings):
     mode: Mode = Mode.LOCAL
     log_level: str = "INFO"
     database_url: str = f"sqlite:///{(PROJECT_ROOT / 'data' / 'cadran.db').as_posix()}"
+    contracts_dir: Path = PROJECT_ROOT / "data" / "contracts"
     catalog_path: Path = PROJECT_ROOT / "data" / "catalog" / "watches.json"
     enrichment_dir: Path = PROJECT_ROOT / "data" / "catalog" / "enrichment"
     inbox_dir: Path = PROJECT_ROOT / "data" / "inbox"
     runs_dir: Path = PROJECT_ROOT / "reports" / "runs"
+    exports_dir: Path = PROJECT_ROOT / "data" / "exports" / "public"
+    backups_dir: Path = PROJECT_ROOT / "data" / "backups"
 
-    sources: Annotated[tuple[str, ...], NoDecode] = ("ecb", "wikidata", "ebay", "partner_feed")
+    sources: Annotated[tuple[str, ...], NoDecode] = CONNECTORS
 
-    user_agent: str = "CADRAN/0.1 (+https://github.com/Dakarioo/CADRAN)"
+    # Generic on purpose. Set CADRAN_USER_AGENT to name the project and a contact address.
+    user_agent: str = "open-data-collector/0.2 (python-httpx)"
     http_timeout_s: float = Field(default=20.0, gt=0)
     http_max_retries: int = Field(default=3, ge=0, le=6)
     http_min_interval_s: float = Field(default=1.0, ge=0)
@@ -40,6 +45,16 @@ class Settings(BaseSettings):
     listings_max_age_hours: int = Field(default=36, gt=0)
     price_jump_ratio: float = Field(default=0.4, gt=0)
     max_unmatched_ratio: float = Field(default=0.5, ge=0, le=1)
+    min_batch_ratio: float = Field(default=0.5, ge=0, le=1)
+    """Below this share of the previous volume, a collection is suspect and nobody is marked missing."""
+
+    stats_min_listings: int = Field(default=5, ge=2)
+    stats_window_days: int = Field(default=45, gt=0)
+    stats_transaction_window_days: int = Field(default=365, gt=0)
+    alert_after_failures: int = Field(default=3, gt=0)
+
+    backup_retention_days: int = Field(default=30, gt=0)
+    pg_bin_dir: Path | None = None
 
     ebay_client_id: SecretStr | None = None
     ebay_client_secret: SecretStr | None = None
@@ -59,7 +74,7 @@ class Settings(BaseSettings):
     @field_validator("sources")
     @classmethod
     def _known_sources(cls, value: tuple[str, ...]) -> tuple[str, ...]:
-        unknown = sorted(set(value) - set(POLICIES))
+        unknown = sorted(set(value) - set(CONNECTORS))
         if unknown:
             raise ValueError(f"unknown sources: {', '.join(unknown)}")
         return value

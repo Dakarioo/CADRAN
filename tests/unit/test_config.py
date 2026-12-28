@@ -5,7 +5,6 @@ import pytest
 from pydantic import ValidationError
 
 from cadran.config.settings import Settings
-from cadran.config.sources import POLICIES
 from cadran.utils.logging import JsonFormatter
 
 
@@ -30,13 +29,6 @@ def test_an_empty_secret_counts_as_missing(monkeypatch: pytest.MonkeyPatch) -> N
 def test_secrets_are_masked(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.setenv("CADRAN_EBAY_CLIENT_SECRET", "synthetic-secret")
     assert "synthetic-secret" not in repr(Settings())
-
-
-def test_ebay_policy_reflects_its_licence() -> None:
-    policy = POLICIES["ebay"]
-    assert not policy.redistribution_allowed
-    assert not policy.price_modeling_allowed
-    assert policy.retention_days == 1
 
 
 def test_json_logs_keep_the_structured_fields() -> None:

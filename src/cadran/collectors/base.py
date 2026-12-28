@@ -27,6 +27,18 @@ class SourceNotConfiguredError(CollectorError):
     code = "not_configured"
 
 
+class PermissionMissingError(SourceNotConfiguredError):
+    """The contract of the source does not allow this use: nothing was requested."""
+
+    code = "permission_missing"
+
+
+class NotDueError(SourceNotConfiguredError):
+    """The source was read recently enough: nothing was requested."""
+
+    code = "not_due"
+
+
 class QuotaExhaustedError(CollectorError):
     code = "quota_exhausted"
 

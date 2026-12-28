@@ -1,10 +1,17 @@
 # Modèle de données
 
-Schéma défini dans `src/cadran/storage/schema.py`. Sens des champs :
-[DATA_DICTIONARY.md](../data_sources/DATA_DICTIONARY.md).
+Schéma défini dans `src/cadran/storage/schema.py`, créé et modifié par les migrations. Sens des champs :
+[DATA_DICTIONARY.md](../data_sources/DATA_DICTIONARY.md). Installation, migrations et historique :
+[PERSISTENT_STORAGE.md](PERSISTENT_STORAGE.md).
 
 ```mermaid
 erDiagram
+    providers ||--o{ sources : fournit
+    sources ||--o{ source_contracts : "régie par"
+    sources ||--o{ price_statistics : "résumée par"
+    listings ||--o{ listing_events : "a connu"
+    pipeline_runs ||--o{ listing_events : constate
+    pipeline_runs |o--o{ price_statistics : calcule
     sources ||--o{ listings : publie
     sources ||--o{ exchange_rates : publie
     watches |o--o{ listings : identifie
@@ -24,10 +31,25 @@ erDiagram
         int retention_days
         bool redistribution_allowed
     }
+    providers {
+        int id PK
+        text name UK
+    }
+    source_contracts {
+        int id PK
+        int source_id FK
+        text content_hash
+        json terms
+        datetime effective_from
+        datetime effective_to
+    }
     listings {
         int id PK
         int source_id FK
         text external_id
+        text state
+        text brand
+        text reference_key
         text watch_id FK
         text item_kind
         text match_status
@@ -40,6 +62,29 @@ erDiagram
         numeric price_amount
         numeric price_eur
         numeric fx_rate
+    }
+    listing_events {
+        int id PK
+        int listing_id FK
+        text event_type
+        datetime occurred_at
+        numeric old_price
+        numeric new_price
+    }
+    price_statistics {
+        int id PK
+        int source_id FK
+        date as_of
+        text price_type
+        text scope_type
+        text scope_key
+        text status
+        numeric median_eur
+    }
+    publications {
+        int id PK
+        datetime published_at
+        json files
     }
     exchange_rates {
         int id PK
@@ -73,6 +118,7 @@ erDiagram
 | `listings` | `source_id`, `external_id` | Une annonce revue plusieurs jours reste une seule ligne |
 | `listing_observations` | `listing_id`, `observed_on` | Une observation par jour ; une relance le même jour la met à jour |
 | `exchange_rates` | `source_id`, `currency`, `rate_date` | Un taux corrigé par la BCE remplace l'ancien |
+| `price_statistics` | `as_of`, `source_id`, `price_type`, `scope_type`, `scope_key` | Un calcul refait le même jour remplace le précédent |
 
 Le jour d'observation est le jour UTC.
 
@@ -83,17 +129,20 @@ Le jour d'observation est le jour UTC.
 - Identifiant externe non vide, confiance entre 0 et 1, dernière observation postérieure ou égale à la première.
 - Clés étrangères actives, y compris sous SQLite, où elles doivent être activées à chaque connexion.
 - Horodatages sans fuseau refusés avant l'écriture.
+- Aucune médiane sur une statistique `insufficient_data`.
 
 ## Index
 
-`listings` : référence, nature, statut, empreinte, dernière observation. `listing_observations` : jour, exécution.
+`listings` : référence, marque et clé de référence, nature, statut, état, empreinte, dernière observation.
+`listing_events` : annonce et date, type. `price_statistics` : périmètre. `source_contracts` : source et date de fin. `listing_observations` : jour, exécution.
 `quality_issues` : exécution et contrôle, annonce. `watches` : clé de référence. `pipeline_runs` : début.
 
 ## Historique, conservation et suppression
 
-- L'historique d'une annonce est la suite de ses observations.
-- `sources.retention_days` fixe la durée : 1 jour pour eBay, 365 jours pour un flux partenaire. L'étape `retention`
-  supprime les observations trop anciennes, puis les annonces sans observation.
+- L'historique d'une annonce est la suite de ses observations. `listing_events` en retient les changements.
+- `source_contracts` garde chaque version des droits appliqués ; la version en vigueur n'a pas de date de fin.
+- `sources.retention_days`, recopié du contrat, fixe la durée ; nul si la licence n'en impose aucune. L'étape `retention`
+  supprime les observations trop anciennes, leurs événements et statistiques, puis les annonces sans observation.
 - `cadran forget <source> <identifiant>` efface une annonce, ses observations et ses anomalies.
 - Une référence du catalogue n'est jamais supprimée automatiquement.
 
@@ -102,6 +151,5 @@ Le jour d'observation est le jour UTC.
 Le schéma n'emploie que des types portables, et les écritures n'utilisent aucune syntaxe propre à un moteur. Sous
 SQLite, les décimaux sont stockés en flottants puis arrondis à l'échelle déclarée ; PostgreSQL utilise `NUMERIC`.
 
-Pour changer de moteur : `uv sync --extra postgres`, puis
-`CADRAN_DATABASE_URL=postgresql+psycopg://utilisateur:motdepasse@hote/base`. Le workflow de vérification exécute le
-pipeline complet sur un serveur PostgreSQL 17. Introduire Alembic avant la première base à préserver.
+Le workflow de vérification exécute le pipeline, les migrations et les sauvegardes sur PostgreSQL 17. Changer de moteur :
+[PERSISTENT_STORAGE.md](PERSISTENT_STORAGE.md).

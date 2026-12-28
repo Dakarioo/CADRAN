@@ -1,0 +1,42 @@
+{
+  "source_id": "ecb",
+  "provider_name": "Banque centrale européenne",
+  "provider_country": "UE",
+  "provider_url": "https://www.ecb.europa.eu/",
+  "kind": "exchange_rates",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Réutilisation gratuite, sous réserve d'exactitude et de mention de la source",
+      "location": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    }
+  ],
+  "license": "Réutilisation gratuite avec mention de la source",
+  "terms_url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+  "allowed_fields": [
+    "currency",
+    "rate_date",
+    "rate"
+  ],
+  "price_types": [],
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : Banque centrale européenne",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Taux publiés à titre d'information. En cas de revente, informer le public que ces taux sont gratuits à la source."
+}

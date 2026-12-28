@@ -1,0 +1,53 @@
+{
+  "source_id": "partner-synthetic",
+  "provider_name": "Partenaire inventé",
+  "provider_country": "FR",
+  "provider_url": "https://example.invalid/",
+  "kind": "listings",
+  "audit_status": "VALIDÉ",
+  "access_method": "partner_feed",
+  "access_url": "partner-synthetic.csv",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Contrat inventé pour les tests, sans valeur",
+      "location": "tests/fixtures/manifest.json",
+      "read_on": "2026-01-01",
+      "method": "synthetic"
+    }
+  ],
+  "license": "Données inventées pour les tests",
+  "terms_url": "https://example.invalid/terms",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "condition_text",
+    "country",
+    "brand_hint",
+    "reference_hint",
+    "listed_at",
+    "category_text"
+  ],
+  "price_types": [
+    "asking"
+  ],
+  "storage_allowed": "granted",
+  "retention_days": 365,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "denied",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "denied",
+  "attribution_required": true,
+  "attribution": "Source : partenaire inventé",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}

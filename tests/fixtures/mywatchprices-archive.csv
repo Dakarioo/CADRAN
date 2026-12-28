@@ -1,0 +1,4 @@
+marque;modele;collection;reference;ean;genre;style;prix_public_eur;prix_public_verifie;verifie_le;fiche;source
+Testora;Alpha TA-100;Alpha;TA-100;;men;dress;90;2026-01-02;2026-01-02;https://example.invalid/ta-100/;https://example.invalid/
+Testora;Alpha TA-200;Alpha;TA-200;;men;dress;200;2026-01-02;2026-01-02;https://example.invalid/ta-200/;https://example.invalid/
+Testora;Alpha TA-900;Alpha;TA-900;;men;dress;900;2026-01-02;2026-01-02;https://example.invalid/ta-900/;https://example.invalid/

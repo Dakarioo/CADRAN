@@ -1,0 +1,64 @@
+{
+  "source_id": "ebay",
+  "provider_name": "eBay",
+  "provider_country": "US",
+  "provider_url": "https://www.ebay.fr/",
+  "kind": "listings",
+  "audit_status": "CONDITIONNEL",
+  "access_method": "authenticated_api",
+  "access_url": "https://api.ebay.com/buy/browse/v1/",
+  "archives": [],
+  "permission_status": "not_requested",
+  "permission_evidence": [
+    {
+      "statement": "Accès de production aux Buy APIs réservé aux partenaires, sur candidature, sans garantie",
+      "location": "https://developer.ebay.com/api-docs/buy/static/buy-requirements.html",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Interdiction de suggérer ou de modéliser le prix d'objets vendus sur eBay (clause 9.6, version de 2018)",
+      "location": "https://developer.ebay.com/cms/files/api_license_2018-10-26.pdf",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Clause de modélisation maintenue dans la version de 2025",
+      "location": "https://developer.ebay.com/develop/get-started/api-license-agreement",
+      "read_on": "2026-12-28",
+      "method": "search_index"
+    }
+  ],
+  "license": "eBay API License Agreement",
+  "terms_url": "https://developer.ebay.com/develop/get-started/api-license-agreement",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "condition_text",
+    "country",
+    "listed_at",
+    "category_text"
+  ],
+  "price_types": [
+    "asking",
+    "current_bid"
+  ],
+  "storage_allowed": "unknown",
+  "retention_days": 1,
+  "historical_analysis_allowed": "unknown",
+  "price_modeling_allowed": "denied",
+  "public_aggregation_allowed": "denied",
+  "public_display_allowed": "unknown",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "unknown",
+  "attribution_required": true,
+  "attribution": "Source : eBay",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Fermé. Demander par écrit : statistiques par référence, durée de conservation, publication d'agrégats."
+}

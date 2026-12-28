@@ -1,0 +1,33 @@
+{
+  "source_id": "watchcharts",
+  "provider_name": "WatchCharts (test)",
+  "provider_country": "US",
+  "provider_url": "https://watchcharts.com/",
+  "kind": "listings",
+  "audit_status": "CONDITIONNEL",
+  "access_method": "none",
+  "access_url": "https://watchcharts.com/api",
+  "archives": [],
+  "permission_status": "not_requested",
+  "permission_evidence": [],
+  "license": "Contrat commercial",
+  "terms_url": "https://watchcharts.com/api/license",
+  "allowed_fields": [],
+  "price_types": [
+    "provider_estimate"
+  ],
+  "storage_allowed": "unknown",
+  "retention_days": 0,
+  "historical_analysis_allowed": "unknown",
+  "price_modeling_allowed": "unknown",
+  "public_aggregation_allowed": "denied",
+  "public_display_allowed": "denied",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "unknown",
+  "attribution_required": true,
+  "attribution": "Source : WatchCharts",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}

@@ -1,0 +1,61 @@
+{
+  "schema_version": "1",
+  "name": "data_freshness",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T17:14:11Z",
+  "data_as_of": "2026-12-28",
+  "status": "available",
+  "perimeter": "Sources qui ont fourni des données et dont le contrat autorise la publication de mesures agrégées",
+  "price_nature": {},
+  "observations": 12610,
+  "sources": [
+    {
+      "source_id": "ecb",
+      "provider": "Banque centrale européenne",
+      "license": "Réutilisation gratuite avec mention de la source",
+      "attribution": "Source : Banque centrale européenne",
+      "terms_url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html"
+    },
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres"
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/"
+    }
+  ],
+  "warning": "Information technique : une exécution réussie ne signifie pas qu'un prix a été collecté.",
+  "data": [
+    {
+      "source_id": "ecb",
+      "kind": "exchange_rates",
+      "first_day": "2026-09-30",
+      "last_day": "2026-12-28",
+      "age_days": 0,
+      "observations": 1827
+    },
+    {
+      "source_id": "galerie_des_montres",
+      "kind": "listings",
+      "first_day": "2026-12-28",
+      "last_day": "2026-12-28",
+      "age_days": 0,
+      "observations": 9653
+    },
+    {
+      "source_id": "mywatchprices",
+      "kind": "listings",
+      "first_day": "2026-12-16",
+      "last_day": "2026-12-28",
+      "age_days": 0,
+      "observations": 1130
+    }
+  ]
+}

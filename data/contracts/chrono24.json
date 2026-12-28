@@ -1,0 +1,40 @@
+{
+  "source_id": "chrono24",
+  "provider_name": "Chrono24",
+  "provider_country": "DE",
+  "provider_url": "https://www.chrono24.com/",
+  "kind": "listings",
+  "audit_status": "BLOQUÉ",
+  "access_method": "none",
+  "access_url": "https://www.chrono24.com/",
+  "archives": [],
+  "permission_status": "not_requested",
+  "permission_evidence": [
+    {
+      "statement": "Stockage en base, publication et reproduction interdits sans accord",
+      "location": "https://about.chrono24.com/",
+      "read_on": "2026-12-28",
+      "method": "search_index"
+    }
+  ],
+  "license": "Aucune licence de réutilisation",
+  "terms_url": "https://www.chrono24.com/",
+  "allowed_fields": [],
+  "price_types": [
+    "asking"
+  ],
+  "storage_allowed": "denied",
+  "retention_days": 0,
+  "historical_analysis_allowed": "denied",
+  "price_modeling_allowed": "denied",
+  "public_aggregation_allowed": "denied",
+  "public_display_allowed": "denied",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "denied",
+  "attribution_required": true,
+  "attribution": "Source : Chrono24",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Aucun connecteur et aucune collecte. Accès refusé aux clients automatisés."
+}

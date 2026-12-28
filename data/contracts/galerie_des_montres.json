@@ -1,0 +1,60 @@
+{
+  "source_id": "galerie_des_montres",
+  "provider_name": "Galerie des Montres",
+  "provider_country": "CH",
+  "provider_url": "https://galerie-des-montres.fr/",
+  "kind": "listings",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://galerie-des-montres.fr/datasets/montres-marques-france-caracteristiques-prix-2026.csv",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Réutilisation, adaptation et exploitation libres, y compris commerciales, sous réserve de mentionner la paternité : Licence Ouverte 2.0",
+      "location": "https://galerie-des-montres.fr/observatoire-montres",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Jeu de données publié sous Licence Ouverte 2.0",
+      "location": "https://www.data.gouv.fr/datasets/observatoire-des-montres-de-marque-en-france",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    }
+  ],
+  "license": "Licence Ouverte 2.0 (Etalab)",
+  "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "price_dated_on",
+    "brand_hint",
+    "reference_hint",
+    "collection_hint",
+    "category_text",
+    "kind_hint",
+    "identity_from_source"
+  ],
+  "price_types": [
+    "retail_offer"
+  ],
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+  "refresh_interval_days": 30,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Prix affichés par un seul commerçant, montres neuves. Les mentions légales du site interdisent la reproduction de ses autres contenus : seuls les fichiers du jeu de données sont lus."
+}

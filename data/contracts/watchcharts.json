@@ -1,0 +1,40 @@
+{
+  "source_id": "watchcharts",
+  "provider_name": "WatchCharts",
+  "provider_country": "US",
+  "provider_url": "https://watchcharts.com/",
+  "kind": "listings",
+  "audit_status": "CONDITIONNEL",
+  "access_method": "none",
+  "access_url": "https://watchcharts.com/api",
+  "archives": [],
+  "permission_status": "not_requested",
+  "permission_evidence": [
+    {
+      "statement": "Licence interne par défaut ; distribution soumise à une majoration de 50 % ou 100 %",
+      "location": "https://watchcharts.com/api/license",
+      "read_on": "2026-12-28",
+      "method": "search_index"
+    }
+  ],
+  "license": "Contrat commercial",
+  "terms_url": "https://watchcharts.com/api/license",
+  "allowed_fields": [],
+  "price_types": [
+    "provider_estimate"
+  ],
+  "storage_allowed": "unknown",
+  "retention_days": 0,
+  "historical_analysis_allowed": "unknown",
+  "price_modeling_allowed": "unknown",
+  "public_aggregation_allowed": "denied",
+  "public_display_allowed": "denied",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "unknown",
+  "attribution_required": true,
+  "attribution": "Source : WatchCharts",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Aucun connecteur. Estimations de l'éditeur, à ne jamais mêler aux prix observés."
+}

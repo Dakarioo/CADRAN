@@ -1,0 +1,9 @@
+marque;modele;collection;reference;ean;genre;style;prix_public_eur;prix_public_verifie;verifie_le;fiche;source
+Testora;Alpha TA-100;Alpha;TA-100;;men;dress;100;2026-01-14;2026-01-14;https://example.invalid/ta-100/;https://example.invalid/
+Testora;Alpha TA-200;Alpha;TA-200;;men;dress;200;2026-01-14;2026-01-14;https://example.invalid/ta-200/;https://example.invalid/
+Testora;Alpha TA-300;Alpha;TA-300;;men;dress;300;2026-01-14;2026-01-14;https://example.invalid/ta-300/;https://example.invalid/
+Testora;Alpha TA-400;Alpha;TA-400;;women;casual;400;2026-01-14;2026-01-14;https://example.invalid/ta-400/;https://example.invalid/
+Testora;Beta TB-500;Beta;TB-500;;women;casual;499,9;2026-01-13;2026-01-14;https://example.invalid/tb-500/;https://example.invalid/
+Testora;Beta TB-600;Beta;TB-600;;women;casual;;;2026-01-14;https://example.invalid/tb-600/;https://example.invalid/
+Seiko;5 Sports SRPD55K1;Seiko 5 Sports;SRPD55K1;;men;diver;300;2026-01-14;2026-01-14;https://example.invalid/srpd55k1/;https://example.invalid/
+Testora;Sans référence;Beta;;;men;diver;300;2026-01-14;2026-01-14;https://example.invalid/none/;https://example.invalid/

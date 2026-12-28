@@ -10,6 +10,7 @@ import pytest
 from cadran.catalog.models import Catalog, load_catalog
 from cadran.collectors.base import HttpFetcher
 from cadran.config.settings import PROJECT_ROOT, Settings
+from cadran.contracts.registry import ContractRegistry, load_contracts
 from cadran.matching.matcher import CatalogMatcher
 from cadran.pipelines.fixtures import fixture_settings
 
@@ -36,6 +37,12 @@ def catalog() -> Catalog:
 @pytest.fixture(scope="session")
 def matcher(catalog: Catalog) -> CatalogMatcher:
     return CatalogMatcher(catalog.watches)
+
+
+@pytest.fixture(scope="session")
+def contracts() -> ContractRegistry:
+    """Synthetic contracts: they only authorise the invented data of the tests."""
+    return load_contracts(FIXTURES / "contracts")
 
 
 @pytest.fixture

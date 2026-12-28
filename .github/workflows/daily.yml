@@ -10,25 +10,45 @@ on:
       step:
         description: "Étape à exécuter"
         type: choice
-        options: ["toutes", "fx:ecb", "enrich:wikidata", "listings:ebay", "listings:partner_feed"]
-        default: "toutes"
+        options:
+          - toutes
+          - fx:ecb
+          - enrich:wikidata
+          - listings:mywatchprices
+          - listings:galerie_des_montres
+          - listings:ebay
+          - listings:partner_feed
+          - analytics
+        default: toutes
 
+# actions: read sert uniquement à relire l'état laissé par l'exécution précédente.
 permissions:
   contents: read
+  actions: read
 
 # Deux exécutions ne se chevauchent jamais ; celle en cours va à son terme.
 concurrency:
   group: cadran-daily
   cancel-in-progress: false
 
+env:
+  CADRAN_MODE: ci
+  STATE_ARTIFACT: etat-temporaire
+
 jobs:
   pipeline:
-    # La planification reste inactive tant que la variable de dépôt CADRAN_SCHEDULE ne vaut pas « true ».
-    if: github.event_name == 'workflow_dispatch' || vars.CADRAN_SCHEDULE == 'true'
+    # La variable de dépôt CADRAN_SCHEDULE à « false » suspend la planification sans toucher au code.
+    if: github.event_name == 'workflow_dispatch' || vars.CADRAN_SCHEDULE != 'false'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 25
     env:
-      CADRAN_MODE: ci
+      # Secrets absents : la source reste fermée et le rapport le dit. Base absente : état temporaire.
+      CADRAN_DATABASE_URL: ${{ secrets.CADRAN_DATABASE_URL }}
+      CADRAN_SOURCES: ${{ vars.CADRAN_SOURCES }}
+      CADRAN_USER_AGENT: ${{ vars.CADRAN_USER_AGENT }}
+      CADRAN_EBAY_CLIENT_ID: ${{ secrets.CADRAN_EBAY_CLIENT_ID }}
+      CADRAN_EBAY_CLIENT_SECRET: ${{ secrets.CADRAN_EBAY_CLIENT_SECRET }}
+      CADRAN_EBAY_USAGE_APPROVED: ${{ vars.CADRAN_EBAY_USAGE_APPROVED }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,40 +57,99 @@ jobs:
       - run: uv sync --locked --extra postgres
 
       - name: Tests avant toute collecte
-        run: uv run --extra postgres pytest
+        env:
+          CADRAN_DATABASE_URL: ""
+        run: uv run --no-sync pytest -n auto
+
+      - name: Configuration et permissions des sources
+        run: uv run --no-sync cadran sources
+
+      # Sans base distante, l'état de la veille est relu. Une copie illisible n'arrête rien : la base
+      # repart de zéro, et le résumé le dit.
+      - name: État précédent
+        if: env.CADRAN_DATABASE_URL == ''
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=$STATE_ARTIFACT&per_page=100" --jq '
+            [.artifacts[] | select(.expired == false and .workflow_run.head_branch == "main"
+              and .workflow_run.head_repository_id == .workflow_run.repository_id)]
+            | sort_by(.created_at) | last | .id // empty') || id=""
+          restored=non
+          if [[ -n "$id" ]] && gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > "$RUNNER_TEMP/state.zip"; then
+            mkdir -p data/backups
+            unzip -q -o "$RUNNER_TEMP/state.zip" -d data/backups
+            file=$(find data/backups -name '*.sqlite' | sort | tail -n 1)
+            if [[ -n "$file" ]] && uv run --no-sync cadran backup restore "$file" --to sqlite:///data/cadran.db; then
+              restored=oui
+            else
+              rm -f data/cadran.db
+            fi
+          fi
+          echo "État précédent relu : $restored. Cet état est temporaire : ce n'est pas un historique durable." \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Schéma de la base
+        id: schema
+        run: uv run --no-sync cadran db upgrade
 
       - name: Pipeline
         id: pipeline
         continue-on-error: true
         shell: bash
-        env: &access
-          # Secrets absents : la source est ignorée et le rapport le dit. Base absente : SQLite éphémère.
-          CADRAN_DATABASE_URL: ${{ secrets.CADRAN_DATABASE_URL }}
-          CADRAN_EBAY_CLIENT_ID: ${{ secrets.CADRAN_EBAY_CLIENT_ID }}
-          CADRAN_EBAY_CLIENT_SECRET: ${{ secrets.CADRAN_EBAY_CLIENT_SECRET }}
-          CADRAN_EBAY_USAGE_APPROVED: ${{ vars.CADRAN_EBAY_USAGE_APPROVED }}
+        env:
           STEP: ${{ inputs.step }}
         run: |
           only=()
           if [[ -n "$STEP" && "$STEP" != "toutes" ]]; then only=(--only "$STEP"); fi
-          uv run --extra postgres cadran run "${only[@]}" --summary "$GITHUB_STEP_SUMMARY"
+          uv run --no-sync cadran run "${only[@]}" --summary "$GITHUB_STEP_SUMMARY"
 
       - name: Seconde tentative, limitée aux étapes en échec
         if: steps.pipeline.outcome == 'failure'
         shell: bash
-        env: *access
         run: |
           sleep 120
-          uv run --extra postgres cadran run --retry-failed --summary "$GITHUB_STEP_SUMMARY"
+          uv run --no-sync cadran run --retry-failed --summary "$GITHUB_STEP_SUMMARY"
 
-      - name: Fraîcheur
-        if: inputs.step == '' || inputs.step == 'toutes' || inputs.step == 'fx:ecb'
-        env: *access
-        run: uv run --extra postgres cadran freshness
+      # La suite s'exécute aussi après un échec : l'état garde la trace des échecs consécutifs.
+      - name: Exports publiables
+        if: ${{ !cancelled() && steps.schema.outcome == 'success' }}
+        run: uv run --no-sync cadran export
 
-      # Mesures agrégées uniquement. La base n'est jamais déposée : un artefact de dépôt public est téléchargeable.
-      - name: Rapports d'exécution
-        if: always()
+      - name: État des sources
+        if: ${{ !cancelled() && steps.schema.outcome == 'success' }}
+        run: uv run --no-sync cadran status --summary "$GITHUB_STEP_SUMMARY"
+
+      # Un artefact de dépôt public est téléchargeable : la base n'y est déposée que si le contrat de
+      # chaque source présente autorise la redistribution de ses enregistrements.
+      - name: Copie de l'état
+        id: state
+        if: ${{ !cancelled() && steps.schema.outcome == 'success' && env.CADRAN_DATABASE_URL == '' }}
+        shell: bash
+        run: |
+          mkdir -p "$RUNNER_TEMP/previous" data/backups
+          find data/backups -name '*.sqlite*' -exec mv {} "$RUNNER_TEMP/previous" \;
+          if uv run --no-sync cadran db share-check --notice data/backups/SOURCES.md; then
+            uv run --no-sync cadran backup create
+            echo "shareable=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Dépôt de l'état temporaire
+        if: ${{ !cancelled() && steps.state.outputs.shareable == 'true' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ env.STATE_ARTIFACT }}
+          path: |
+            data/backups/*.sqlite
+            data/backups/*.manifest.json
+            data/backups/deletions.jsonl
+            data/backups/SOURCES.md
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Rapports et exports publics
+        if: ${{ !cancelled() }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: rapport-${{ github.run_id }}-${{ github.run_attempt }}
@@ -78,5 +157,6 @@ jobs:
             reports/runs/*.json
             reports/runs/*.md
             !reports/runs/README.md
+            data/exports/public/*
           if-no-files-found: ignore
           retention-days: 30

@@ -2,8 +2,9 @@
 
 from pathlib import Path
 
-from cadran.models import DataOrigin
-from cadran.pipelines.daily import RunReport, StepStatus
+from cadran.labels import PRICE_TYPES
+from cadran.models import DataOrigin, PriceType
+from cadran.pipelines.results import RunReport, StepStatus
 
 _STATUS = {
     "success": "réussite",
@@ -13,11 +14,14 @@ _STATUS = {
 }
 _LISTINGS = {
     "fetched": "Annonces récupérées",
-    "usable": "Annonces exploitables",
+    "duplicates": "dont doublons exacts",
+    "priced": "Prix lisibles",
+    "usable": "Prix exploitables",
     "excluded": "Annonces exclues",
     "rejected": "dont enregistrements non conformes",
     "complete_watches": "Montres complètes",
-    "reliable_matches": "Correspondances fiables",
+    "identified": "Marque et référence connues",
+    "reliable_matches": "Correspondances fiables avec le catalogue",
     "new_listings": "Nouvelles annonces",
     "new_observations": "Nouvelles observations",
 }
@@ -27,9 +31,10 @@ def price_statement(report: RunReport) -> str:
     """Say plainly whether real prices were acquired."""
     if report.data_origin is DataOrigin.SYNTHETIC:
         return "Données synthétiques de test : aucun prix de ce rapport n'est réel."
-    if not report.listings.get("fetched"):
+    if not report.price_types:
         return "Aucun prix réel n'a été acquis pendant cette exécution."
-    return "Des prix demandés ont été acquis ; ce ne sont pas des prix de vente conclue."
+    detail = " ; ".join(f"{count} × {PRICE_TYPES[PriceType(kind)]}" for kind, count in report.price_types.items())
+    return f"Prix réels acquis pendant cette exécution : {detail}."
 
 
 def to_markdown(report: RunReport) -> str:

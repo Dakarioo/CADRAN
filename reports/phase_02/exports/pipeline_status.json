@@ -1,0 +1,160 @@
+{
+  "schema_version": "1",
+  "name": "pipeline_status",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T17:14:11Z",
+  "data_as_of": "2026-12-28",
+  "status": "available",
+  "perimeter": "Toutes les sources connues, y compris celles qui restent fermées",
+  "price_nature": {},
+  "observations": 12610,
+  "sources": [],
+  "warning": "Information technique : une exécution réussie ne signifie pas qu'un prix a été collecté.",
+  "data": {
+    "generated_at": "2026-12-28T17:14:11Z",
+    "state": "failed",
+    "last_run_at": "2026-12-28T17:14:08.508577Z",
+    "last_run_status": "partial",
+    "last_successful_run_at": "2026-12-28T16:59:15.456663Z",
+    "last_publication_at": "2026-12-28T16:59:23.561759Z",
+    "issues_of_last_run": {
+      "price_missing": 164
+    },
+    "sources": [
+      {
+        "source_id": "chrono24",
+        "provider": "Chrono24",
+        "kind": "listings",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": null,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0,
+        "last_value": null
+      },
+      {
+        "source_id": "ebay",
+        "provider": "eBay",
+        "kind": "listings",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": null,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0,
+        "last_value": null
+      },
+      {
+        "source_id": "ecb",
+        "provider": "Banque centrale européenne",
+        "kind": "exchange_rates",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T17:14:08.508577Z",
+        "last_success_at": "2026-12-28T17:14:08.508577Z",
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": 0.234,
+        "fetched": 1827,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 1827,
+        "last_value": "2026-12-28"
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "provider": "Galerie des Montres",
+        "kind": "listings",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T16:58:49.922005Z",
+        "last_success_at": "2026-12-28T16:58:49.922005Z",
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": 8.516,
+        "fetched": 9801,
+        "valid_prices": 9653,
+        "rejected": 35,
+        "matching_rate": 0.9849,
+        "observations": 9653,
+        "last_value": "2026-12-28T16:58:52.510863+00:00"
+      },
+      {
+        "source_id": "mywatchprices",
+        "provider": "MyWatchPrices",
+        "kind": "listings",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T17:14:08.508577Z",
+        "last_success_at": "2026-12-28T17:14:08.508577Z",
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": 0.672,
+        "fetched": 740,
+        "valid_prices": 576,
+        "rejected": 0,
+        "matching_rate": 1.0,
+        "observations": 1130,
+        "last_value": "2026-12-28T17:14:08.880790+00:00"
+      },
+      {
+        "source_id": "watchcharts",
+        "provider": "WatchCharts",
+        "kind": "listings",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "last_error_code": null,
+        "duration_s": null,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0,
+        "last_value": null
+      },
+      {
+        "source_id": "wikidata",
+        "provider": "Wikidata",
+        "kind": "metadata",
+        "state": "failed",
+        "reasons": [
+          "3 échec(s) consécutif(s)"
+        ],
+        "last_attempt_at": "2026-12-28T17:14:08.508577Z",
+        "last_success_at": "2026-12-28T16:58:49.922005Z",
+        "consecutive_failures": 3,
+        "last_error_code": "quota_exhausted",
+        "duration_s": 0.063,
+        "fetched": 18,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0,
+        "last_value": null
+      }
+    ]
+  }
+}

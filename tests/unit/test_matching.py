@@ -1,7 +1,7 @@
 import pytest
 
-from cadran.matching.matcher import CatalogMatcher, MatchResult
-from cadran.models import MatchMethod, MatchStatus
+from cadran.matching.matcher import CatalogMatcher, MatchResult, explain
+from cadran.models import ItemKind, MatchMethod, MatchStatus
 from cadran.normalization.classify import classify
 from cadran.normalization.reference import reference_key
 
@@ -113,3 +113,29 @@ def test_every_catalogue_reference_matches_itself(matcher: CatalogMatcher, catal
     for watch in catalog.watches:
         for spelling in (watch.reference_number, watch.as_published.reference):
             assert match(matcher, f"Montre {watch.brand} {spelling}").watch_id == watch.watch_id
+
+
+def test_a_slash_may_belong_to_a_reference_or_separate_two(matcher: CatalogMatcher) -> None:
+    """Festina writes "F20344/2"; sellers write "SRPD55/SRPE93"."""
+    evidence = matcher.read("Seiko SRPD55/SRPE93")
+    assert set(evidence.found) == {"seiko-srpd55", "seiko-srpe93"}
+    assert match(matcher, "Montre Seiko SRPD55/SRPE93").reason == "several_references"
+
+
+@pytest.mark.parametrize("title", ["Montre Tudor Black Bay 54", "Montre Tudor Black Bay Chronographe bronze"])
+def test_a_neighbouring_model_is_not_a_candidate(matcher: CatalogMatcher, title: str) -> None:
+    result = match(matcher, title)
+    assert (result.status, result.watch_id) == (MatchStatus.UNMATCHED, None)
+    assert result.reason == "model_variant_not_in_catalog"
+
+
+def test_every_decision_is_explained(matcher: CatalogMatcher) -> None:
+    title = "Montre Omega Speedmaster 31030425001001"
+    evidence = matcher.read(title)
+    result = matcher.decide(title, ItemKind.WATCH, evidence)
+    assert explain(result, evidence, ItemKind.WATCH, "watch_wording") == (
+        "nature : watch (règle watch_wording)",
+        "marque lue : Omega",
+        f"référence lue : « 31030425001001 » pour {OMEGA}",
+        "conclusion : matched, référence identique après normalisation",
+    )

@@ -4,45 +4,53 @@ Socle de données pour observer le marché des montres neuves et d'occasion.
 
 [![Vérification](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml)
 
-> **État : Phase 01, fondations.** Le pipeline fonctionne et collecte réellement les taux de change et des métadonnées
-> de marques. **Aucun prix de montre réel n'a encore été acquis** : aucune source étudiée ne l'autorise sans accord ni
-> abonnement.
+> **État : Phase 02, premières données réelles.** CADRAN collecte 10 229 prix de montres **neuves**, issus de deux
+> sources ouvertes, en garde l'historique et en tire des statistiques. **Aucun prix d'occasion ni de vente conclue n'est
+> disponible** : aucune source étudiée ne l'autorise sans accord écrit.
 
 ## Problématique
 
-Le prix d'une montre d'occasion varie selon la plateforme, l'état et la devise, et les annonces mêlent montres
-complètes, bracelets, cadrans et boîtes vides qui citent tous la même référence. Une médiane calculée sans trier ces
-annonces est fausse. CADRAN construit d'abord la chaîne qui rend un prix comparable : une référence sûre, une nature
-d'objet identifiée, une devise convertie avec un taux daté, et une origine traçable.
+Le prix d'une montre varie selon le vendeur, l'état et la devise, et « prix » désigne des choses différentes : tarif
+conseillé, offre d'un commerçant, demande d'un particulier, enchère adjugée. Une médiane qui les mélange est fausse.
+CADRAN construit la chaîne qui rend un prix comparable : une référence sûre, une nature de prix explicite, une devise
+convertie avec un taux daté, et une source dont les droits sont établis.
 
 À terme, le projet doit permettre de rechercher une référence, de suivre ses prix et leur dispersion, de comparer des
 modèles et de repérer les annonces atypiques.
 
-## Disponible aujourd'hui
+## Données disponibles
 
-- Catalogue de 53 références vérifiées : Rolex, Omega, Tudor, Seiko, Tissot.
-- Collecte réelle des taux de la Banque centrale européenne et des métadonnées Wikidata.
-- Connecteur eBay complet et connecteur de flux partenaires, testés sur réponses simulées.
-- Lecture des prix et des devises, conversion en euros avec taux et date conservés.
-- Tri des annonces : montre, bracelet, boîtier, boîte, pièce, réparation, cas ambigu.
-- Rapprochement avec le catalogue, avec justification et niveau de confiance.
-- Stockage idempotent, historique quotidien, durée de conservation par source.
-- Contrôles qualité, mesure de fraîcheur, rapport à chaque exécution.
-- Workflow d'actualisation quotidienne, prêt mais non planifié.
+Relevé du 28 décembre 2026.
 
-Ne sont pas développés : estimation de prix, détection d'anomalies de marché, tableau de bord, interface.
+| Source | Nature du prix | Montres avec prix | Licence |
+|---|---|---|---|
+| [MyWatchPrices](https://mywatchprices.com/presse/) | Prix public conseillé par la marque, neuf | 576 | CC BY 4.0 |
+| [Galerie des Montres](https://galerie-des-montres.fr/observatoire-montres) | Prix affiché par un commerçant, neuf | 9 653 | Licence Ouverte 2.0 |
 
-## Sources de données
+S'y ajoutent les taux de change de la Banque centrale européenne et les métadonnées de marques de Wikidata.
+Sur les 53 références du catalogue pilote, 7 ont un prix. Un instantané des résultats publiables est disponible dans
+[reports/phase_02/exports](reports/phase_02/exports/README.md).
 
-| Source | Usage | Statut |
-|---|---|---|
-| Banque centrale européenne | Taux de change | VALIDÉ, collecte réelle |
-| Wikidata | Marques et lignes de modèles | VALIDÉ, collecte réelle |
-| eBay Browse API | Annonces en cours | CONDITIONNEL, accord écrit nécessaire |
-| Flux de vendeur partenaire | Annonces du vendeur | CONDITIONNEL, aucun partenaire à ce jour |
+| Source fermée | Raison |
+|---|---|
+| eBay | Licence contraire à l'usage prévu sans accord écrit ; connecteur prêt, jamais utilisé |
+| Vendeurs partenaires | Aucun accord à ce jour ; connecteur prêt |
+| WatchCharts, Chrono24 | Licence payante inadaptée ; aucun accès officiel |
 
-L'[audit des sources](docs/data_sources/SOURCE_AUDIT.md) étudie aussi WatchCharts, Chrono24, Eurostat et d'autres
-pistes. Aucun site n'est scrapé : voir l'[étude de faisabilité](docs/data_sources/SCRAPING_FEASIBILITY.md).
+Aucun site n'est scrapé. Voir la [recherche de sources](docs/data_sources/PHASE_02_SOURCE_RESEARCH.md) et la
+[politique de droits](docs/data_sources/DATA_LICENSE_POLICY.md).
+
+## Fonctionnalités
+
+- Contrat lisible par le programme pour chaque source : ce qui n'est pas accordé est refusé.
+- Historique des prix par montre : apparition, changement, disparition, retrait, vente confirmée.
+- Statistiques par source, marque, modèle et référence : médiane, quartiles, étendue, variations à 7 et 30 jours.
+- Exports JSON et CSV avec provenance, périmètre et avertissement.
+- Rapprochement explicable avec un catalogue de 53 références vérifiées.
+- SQLite ou PostgreSQL, migrations, sauvegardes contrôlées, durée de conservation par source.
+- Exécution quotidienne sur GitHub Actions, état de chaque source, rapport à chaque passage.
+
+Ne sont pas développés : estimation de prix, détection d'annonces atypiques, tableau de bord, interface.
 
 ## Installation
 
@@ -57,75 +65,96 @@ uv sync
 ## Utilisation
 
 ```bash
-uv run cadran run --fixtures     # pipeline complet, hors ligne, sur données synthétiques
-uv run cadran run                # collecte réelle des sources ouvertes
-uv run cadran catalog            # validation et complétude du catalogue
-uv run cadran sources            # règles d'usage de chaque source
-uv run cadran freshness          # âge des données stockées
+uv run cadran run                # collecte, statistiques, rapport
+uv run cadran stats              # statistiques par marque
+uv run cadran status             # état de chaque source
+uv run cadran sources            # droits de chaque source
+uv run cadran export             # fichiers JSON et CSV publiables
+uv run cadran backup create      # sauvegarde contrôlée de la base
+uv run cadran run --fixtures     # démonstration hors ligne, sur données inventées
 ```
 
-Le mode `--fixtures` écrit dans une base séparée : ses prix sont inventés et ne rejoignent jamais les données réelles.
+`uv run cadran --help` donne la liste complète. Le mode `--fixtures` écrit dans une base séparée : ses prix sont inventés
+et ne rejoignent jamais les données réelles.
 
 ## Configuration
 
 Aucune configuration n'est nécessaire pour les sources ouvertes. Pour le reste, copier `.env.example` vers `.env`, que
-Git ignore. La base est un fichier SQLite par défaut ; PostgreSQL s'active avec `CADRAN_DATABASE_URL`.
+Git ignore. La base est un fichier SQLite par défaut. PostgreSQL s'active avec `CADRAN_DATABASE_URL`, et `compose.yaml`
+en démarre un en local.
 
 ## Tests
 
 ```bash
-uv run pytest                    # tests hors ligne
-uv run pytest -m network         # deux requêtes réelles : BCE et Wikidata
+uv run pytest -n auto            # tests hors ligne
+uv run pytest -m network         # requêtes réelles aux quatre sources ouvertes
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
-Les données de `tests/fixtures` sont synthétiques et déclarées comme telles.
+Les tests PostgreSQL (`-m postgres`) demandent un serveur : le workflow de vérification les exécute à chaque envoi. Les
+données de `tests/fixtures` sont inventées et déclarées comme telles.
 
-## Architecture
+## Organisation
 
 ```text
 src/cadran/
-  config/         configuration et règles d'usage des sources
+  contracts/      droits de chaque source et décisions
   collectors/     un connecteur par source, client HTTP commun
   catalog/        lecture et validation du catalogue
   normalization/  texte, prix, devises, nature de l'objet
-  matching/       rapprochement avec le catalogue
-  storage/        schéma relationnel et accès aux données
+  matching/       rapprochement avec le catalogue et mesure
+  storage/        schéma, migrations, historique, sauvegardes
+  analytics/      statistiques descriptives
+  exports/        fichiers publiables
   quality/        contrôles et fraîcheur
+  monitoring/     état des sources
   pipelines/      enchaînement quotidien, rapport, mode hors ligne
 data/catalog/     références vérifiées et enrichissement
-docs/             architecture, sources, exploitation
-reports/          rapport de phase
+data/contracts/   contrats des sources
+docs/             architecture, sources, méthode, exploitation
+reports/          rapports de phase et preuves
 ```
 
 | Document | Contenu |
 |---|---|
 | [Architecture](docs/architecture/ARCHITECTURE.md) | Modules et décisions |
-| [Modèle de données](docs/architecture/DATA_MODEL.md) | Tables, clés, conservation |
+| [Stockage](docs/architecture/PERSISTENT_STORAGE.md), [modèle de données](docs/architecture/DATA_MODEL.md) | Bases, migrations, historique, tables |
 | [Dictionnaire](docs/data_sources/DATA_DICTIONARY.md) | Définition des champs et des contrôles |
-| [Actualisation quotidienne](docs/operations/DAILY_UPDATE.md) | Automatisation et diagnostic |
-| [Rapport de la Phase 01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
+| [Méthode statistique](docs/methodology/PRICE_STATISTICS.md) | Formules, seuils, limites, évaluation du rapprochement |
+| [Moteur statistique](docs/architecture/ANALYTICS_ENGINE.md) | Calcul et exports |
+| [Automatisation](docs/operations/DAILY_AUTOMATION.md), [suivi](docs/operations/MONITORING.md) | Exécution quotidienne, états, pannes |
+| [Mise en service](docs/operations/DEPLOYMENT_GUIDE.md), [sauvegardes](docs/operations/BACKUP_RESTORE.md) | Installation, restauration |
+| [Vendeurs à contacter](docs/data_sources/PARTNER_PROSPECTS.md) | Prospects ; demandes en [français](docs/partnerships/PARTNERSHIP_REQUEST_FR.md) et en [anglais](docs/partnerships/PARTNERSHIP_REQUEST_EN.md) |
+| [Rapport de la Phase 02](reports/PHASE_02_FINAL_REPORT.md), [de la Phase 01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
 
 ## Limites
 
-- Aucun prix réel, donc aucune statistique de marché.
-- Un prix demandé n'est pas un prix de vente. Aucune source accessible ne fournit les ventes conclues.
-- Les 34 références Rolex, Omega et Tudor, et 2 références Seiko, ont été vérifiées à travers les extraits d'un moteur
-  de recherche, car ces sites ont refusé ou n'ont pas servi un client automatisé.
-- Les règles de tri n'ont pas encore été mesurées sur un échantillon d'annonces réelles.
-- Vocabulaire couvert : français, anglais, quelques termes allemands.
+- Toutes les données de prix portent sur des montres neuves. Elles ne disent rien de l'occasion ni des ventes réelles.
+- Chaque source décrit un catalogue choisi par son éditeur, pas le marché. Les deux ne se comparent pas.
+- Aucune des 34 références Rolex, Omega et Tudor du catalogue n'a de prix.
+- L'historique commence en décembre 2026 : les variations à 7 et 30 jours ne sont pas encore calculables.
+- Sans base distante, l'état gardé par GitHub Actions est temporaire. L'historique durable est local.
+- Le rapprochement est mesuré sur des fiches produit, pas sur des annonces de particuliers.
 
 ## Feuille de route
 
 | Phase | Objectif |
 |---|---|
-| 01 | Audit, catalogue, connecteurs, pipeline, automatisation préparée |
-| 02 | Première source de prix autorisée, mesure de la qualité du tri, base PostgreSQL, statistiques par référence |
-| Ensuite | Historique, comparaison, annonces atypiques, estimation avec incertitude, interface |
+| 01 | Audit, catalogue, connecteurs, pipeline |
+| 02 | Premiers prix réels, droits, historique, statistiques, automatisation |
+| 03 | Premier accord avec un vendeur d'occasion, mesure du rapprochement sur ses annonces, base distante |
+| Ensuite | Comparaison, annonces atypiques, estimation avec incertitude, interface |
 
 ## Licence et crédits
 
 Code sous [licence MIT](LICENSE). Auteur : Antonin CAVORY--DUPUIS.
 
-La licence couvre le code, pas les données des tiers. Taux de change : Banque centrale européenne. Métadonnées de
-marques : Wikidata (CC0). CADRAN est un projet indépendant, sans lien avec les marques citées.
+La licence couvre le code, pas les données des tiers :
+
+- Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)
+- Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)
+- Source : Banque centrale européenne
+- Source : Wikidata (CC0)
+
+Les statistiques sont calculées par CADRAN à partir de ces données. CADRAN est un projet indépendant, sans lien avec les
+marques et les fournisseurs cités.

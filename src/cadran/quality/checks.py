@@ -8,9 +8,9 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
-from cadran.models import ConversionStatus, ItemKind, MatchStatus, PriceType, RejectedRecord
+from cadran.models import UNUSABLE_TYPES, ConversionStatus, ItemKind, RejectedRecord
 from cadran.normalization.price import PriceStatus
-from cadran.storage.repository import NormalizedListing, StoredListing
+from cadran.storage.repository import NormalizedListing, StoredBatch, StoredListing
 
 
 class Severity(StrEnum):
@@ -43,14 +43,14 @@ _CONVERSION_ISSUES = {
 
 
 def is_usable(listing: NormalizedListing) -> bool:
-    """A complete watch, reliably matched, with an asking price in euros.
+    """A complete watch, whose reference is known, with a price in euros that means something.
 
     A running auction is left out: its current bid says nothing about the final price.
     """
     return (
         listing.classification.kind is ItemKind.WATCH
-        and listing.match.status is MatchStatus.MATCHED
-        and listing.raw.price_type is PriceType.ASKING
+        and listing.identity is not None
+        and listing.raw.price_type not in UNUSABLE_TYPES
         and listing.conversion.amount_eur is not None
     )
 
@@ -99,11 +99,12 @@ def check_listing(
 
 def check_batch(
     listings: Sequence[NormalizedListing],
-    stored: Sequence[StoredListing],
+    stored: StoredBatch,
     rejected: Iterable[RejectedRecord],
     *,
     source_code: str,
     max_unmatched_ratio: float,
+    truncated: bool = False,
 ) -> list[Issue]:
     issues = [
         Issue(
@@ -123,7 +124,7 @@ def check_batch(
             source_code=source_code,
             listing_id=saved.listing_id,
         )
-        for listing, saved in zip(listings, stored, strict=True)
+        for listing, saved in zip(listings, stored.listings, strict=True)
         if listing.fingerprint in repeated
     ]
     if not listings:
@@ -135,8 +136,26 @@ def check_batch(
                 source_code=source_code,
             )
         )
+    if truncated:
+        issues.append(
+            Issue(
+                rule="collection_truncated",
+                severity=Severity.WARNING,
+                message="collecte incomplète : quota atteint ou pages restantes",
+                source_code=source_code,
+            )
+        )
+    if stored.shrunk:
+        issues.append(
+            Issue(
+                rule="collection_shrunk",
+                severity=Severity.ERROR,
+                message=f"{len(listings)} annonces reçues pour {stored.expected} attendues : disparitions ignorées",
+                source_code=source_code,
+            )
+        )
     watches = [listing for listing in listings if listing.classification.kind is ItemKind.WATCH]
-    unmatched = sum(listing.match.status is not MatchStatus.MATCHED for listing in watches)
+    unmatched = sum(listing.identity is None for listing in watches)
     if watches and unmatched / len(watches) > max_unmatched_ratio:
         issues.append(
             Issue(

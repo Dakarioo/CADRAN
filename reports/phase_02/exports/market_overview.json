@@ -1,0 +1,79 @@
+{
+  "schema_version": "1",
+  "name": "market_overview",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T17:14:11Z",
+  "data_as_of": "2026-12-28",
+  "status": "available",
+  "perimeter": "Montres complètes dont la marque et la référence sont connues, une ligne par source et par nature de prix",
+  "price_nature": {
+    "retail_list": "prix public conseillé par la marque, montre neuve",
+    "retail_offer": "prix affiché par un commerçant, montre neuve"
+  },
+  "observations": 10479,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres"
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/"
+    }
+  ],
+  "warning": "Statistiques descriptives calculées source par source et par nature de prix, sans mélange. Elles décrivent les montres relevées, pas l'ensemble du marché, et ne sont pas une estimation de valeur.",
+  "data": [
+    {
+      "source_id": "galerie_des_montres",
+      "price_type": "retail_offer",
+      "status": "ok",
+      "as_of": "2026-12-28",
+      "computed_at": "2026-12-28T17:14:09.575329Z",
+      "last_observed_on": "2026-12-28",
+      "window_days": 45,
+      "method_version": "1",
+      "listings": 9653,
+      "references": 9653,
+      "observations": 9653,
+      "min_eur": 14.4,
+      "q1_eur": 87.6,
+      "median_eur": 111.0,
+      "q3_eur": 143.4,
+      "max_eur": 4492.8,
+      "iqr_eur": 55.8,
+      "change_7d": null,
+      "change_7d_listings": 0,
+      "change_30d": null,
+      "change_30d_listings": 0
+    },
+    {
+      "source_id": "mywatchprices",
+      "price_type": "retail_list",
+      "status": "ok",
+      "as_of": "2026-12-28",
+      "computed_at": "2026-12-28T17:14:09.575329Z",
+      "last_observed_on": "2026-12-28",
+      "window_days": 45,
+      "method_version": "1",
+      "listings": 576,
+      "references": 576,
+      "observations": 826,
+      "min_eur": 39.9,
+      "q1_eur": 199.0,
+      "median_eur": 285.0,
+      "q3_eur": 390.0,
+      "max_eur": 990.0,
+      "iqr_eur": 191.0,
+      "change_7d": null,
+      "change_7d_listings": 0,
+      "change_30d": null,
+      "change_30d_listings": 0
+    }
+  ]
+}

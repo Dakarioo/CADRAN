@@ -26,28 +26,35 @@ jobs:
       - run: uv run ruff check .
       - run: uv run ruff format --check .
       - run: uv run mypy
-      - run: uv run pytest --cov=cadran --cov-report=term
+      - run: uv run pytest -n auto --cov=cadran --cov-report=term
       - run: uv run cadran catalog
+      - run: uv run cadran sources
       - run: uv run cadran run --fixtures
+      - name: Le paquet construit contient les migrations
+        run: |
+          uv build --wheel --out-dir "$RUNNER_TEMP/dist"
+          unzip -l "$RUNNER_TEMP"/dist/*.whl | grep migrations/versions/0002_market_history.py
 
   postgresql:
-    name: Pipeline sur PostgreSQL
+    name: PostgreSQL, migrations et sauvegardes
     runs-on: ubuntu-latest
-    timeout-minutes: 10
-    services:
-      postgres:
-        image: postgres:17
-        env:
-          POSTGRES_PASSWORD: ephemeral-ci-only
-        ports: ["5432:5432"]
-        options: >-
-          --health-cmd pg_isready --health-interval 5s --health-timeout 5s --health-retries 10
+    timeout-minutes: 15
+    env:
+      CADRAN_PG_PASSWORD: ephemeral-ci-only
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
       - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - run: uv sync --locked --extra postgres
-      - run: uv run --extra postgres pytest -m postgres
+      - name: Base du fichier Compose
+        run: docker compose up --detach --wait
+      # pg_dump doit être au moins aussi récent que le serveur.
+      - name: Outils clients PostgreSQL 17
+        run: |
+          sudo /usr/share/postgresql-common/pgdg/apt.postgresql.org.sh -y
+          sudo apt-get install -y --no-install-recommends postgresql-client-17
+      - run: uv run --no-sync pytest -m postgres
         env:
-          TEST_POSTGRES_URL: postgresql+psycopg://postgres:ephemeral-ci-only@localhost:5432/postgres
+          TEST_POSTGRES_URL: postgresql+psycopg://cadran:ephemeral-ci-only@127.0.0.1:5432/cadran
+          TEST_PG_BIN_DIR: /usr/lib/postgresql/17/bin

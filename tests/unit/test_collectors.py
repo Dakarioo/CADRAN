@@ -15,6 +15,7 @@ from cadran.collectors.wikidata.collector import WikidataCollector, parse_brands
 from cadran.models import PriceType
 from tests.conftest import FIXTURES, NOW
 
+PARTNER = "partner-synthetic"
 TOKEN = httpx.Response(200, json={"access_token": "synthetic-token", "expires_in": 7200})
 
 
@@ -167,40 +168,39 @@ def test_ebay_errors_never_quote_the_token(fetchers) -> None:
     assert caught.value.__cause__ is None
 
 
+def test_ebay_keeps_the_category_name(fetchers) -> None:
+    categories = [{"categoryId": "31387", "categoryName": "Montres-bracelets"}, {"categoryId": "281"}]
+    listing = ebay(fetchers(TOKEN, page(item(1, categories=categories)))).fetch(["q"]).listings[0]
+    assert listing.category_text == "Montres-bracelets"
+
+
 # --- Partner feed
 
 
 def test_partner_feed(fixture_dir: Path) -> None:
-    result = PartnerFeedCollector(fixture_dir / "inbox", clock=lambda: NOW).fetch()
-    assert [listing.external_id for listing in result.listings] == [f"synthetic-partner:P-{n}" for n in range(1, 5)]
-    assert [record.reason for record in result.rejected] == ["invalid fields: external_id"]
+    result = PartnerFeedCollector(fixture_dir / "inbox", PARTNER, clock=lambda: NOW).fetch()
+    assert [listing.external_id for listing in result.listings] == [f"P-{n}" for n in range(1, 5)]
+    assert [(record.external_id, record.reason) for record in result.rejected] == [
+        (None, "record 5: invalid fields: external_id")
+    ]
     assert result.fetched_at == datetime(2026, 1, 15, 5, 15, tzinfo=UTC)
 
 
 def test_partner_feed_accepts_json_and_quoted_line_breaks(fixture_dir: Path) -> None:
     inbox = fixture_dir / "inbox"
-    (inbox / "synthetic_partner.csv").write_text('external_id,title\nA,"Montre\nRolex"\n', encoding="utf-8")
-    assert PartnerFeedCollector(inbox).fetch().listings[0].title == "Montre\nRolex"
-    (inbox / "synthetic_partner.csv").unlink()
-    (inbox / "synthetic_partner.json").write_text('[{"external_id": "B", "title": "Montre"}]', encoding="utf-8")
-    assert len(PartnerFeedCollector(inbox).fetch().listings) == 1
+    feed = PartnerFeedCollector(inbox, PARTNER)
+    (inbox / f"{PARTNER}.csv").write_text('external_id,title\nA,"Montre\nRolex"\n', encoding="utf-8")
+    assert feed.fetch().listings[0].title == "Montre\nRolex"
+    (inbox / f"{PARTNER}.json").write_text('[{"external_id": "B", "title": "Montre"}]', encoding="utf-8")
+    with pytest.raises(MalformedResponseError, match="keep one"):
+        feed.fetch()
+    (inbox / f"{PARTNER}.csv").unlink()
+    assert len(feed.fetch().listings) == 1
+    (inbox / f"{PARTNER}.json").write_text('{"external_id": "B"}', encoding="utf-8")
+    with pytest.raises(MalformedResponseError, match="list of objects"):
+        feed.fetch()
 
 
-def test_partner_feed_is_refused_without_authorisation(fixture_dir: Path) -> None:
-    inbox = fixture_dir / "inbox"
-    manifest = inbox / "synthetic_partner.manifest.json"
-    content = json.loads(manifest.read_text(encoding="utf-8"))
-    manifest.write_text(json.dumps({**content, "price_modeling_allowed": False}), encoding="utf-8")
-    with pytest.raises(SourceNotConfiguredError, match="does not allow"):
-        PartnerFeedCollector(inbox).fetch()
-    manifest.write_text("{}", encoding="utf-8")
-    with pytest.raises(MalformedResponseError, match="invalid manifest"):
-        PartnerFeedCollector(inbox).fetch()
-    manifest.unlink()
-    with pytest.raises(SourceNotConfiguredError, match="missing"):
-        PartnerFeedCollector(inbox).fetch()
-
-
-def test_an_empty_inbox_is_not_an_error_of_the_source(tmp_path: Path) -> None:
-    with pytest.raises(SourceNotConfiguredError, match="no authorised feed"):
-        PartnerFeedCollector(tmp_path).fetch()
+def test_a_file_of_another_partner_is_never_opened(fixture_dir: Path) -> None:
+    with pytest.raises(SourceNotConfiguredError, match="no feed named partner-other"):
+        PartnerFeedCollector(fixture_dir / "inbox", "partner-other").fetch()

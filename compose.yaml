@@ -1,0 +1,20 @@
+# PostgreSQL local et privé pour CADRAN : voir docs/architecture/PERSISTENT_STORAGE.md
+services:
+  database:
+    image: postgres:17
+    environment:
+      POSTGRES_DB: cadran
+      POSTGRES_USER: cadran
+      POSTGRES_PASSWORD: ${CADRAN_PG_PASSWORD:?définir CADRAN_PG_PASSWORD dans .env}
+    # Jamais exposé au réseau : seule la machine locale peut se connecter.
+    ports: ["127.0.0.1:${CADRAN_PG_PORT:-5432}:5432"]
+    volumes: ["cadran-postgresql:/var/lib/postgresql/data"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready --username cadran --dbname cadran"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  cadran-postgresql:

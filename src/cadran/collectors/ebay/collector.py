@@ -1,9 +1,10 @@
 """eBay Browse API connector.
 
-The connector is complete but stays closed until two independent conditions are met: production
-credentials exist, and ``CADRAN_EBAY_USAGE_APPROVED`` states that eBay approved the use in writing.
-The API licence forbids modelling prices from eBay content, which is central to CADRAN: see
-``docs/data_sources/SOURCE_AUDIT.md``.
+The connector is complete but stays closed until three independent conditions are met: the contract
+``data/contracts/ebay.json`` is granted, production credentials exist, and
+``CADRAN_EBAY_USAGE_APPROVED`` confirms that eBay approved the use in writing. The API licence
+forbids modelling prices from eBay content, which is central to CADRAN: see
+``docs/data_sources/PHASE_02_SOURCE_RESEARCH.md``.
 """
 
 import logging
@@ -150,4 +151,5 @@ def to_raw_listing(item: ItemSummary) -> RawListing:
         condition_text=item.condition,
         country=item.item_location.country if item.item_location else None,
         listed_at=created,
+        category_text=" / ".join(name.category_name for name in item.categories if name.category_name) or None,
     )

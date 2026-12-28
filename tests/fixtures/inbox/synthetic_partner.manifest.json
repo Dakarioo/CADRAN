@@ -1,9 +1,0 @@
-{
-  "provider": "synthetic-partner",
-  "license": "Données inventées pour les tests",
-  "granted_by": "CADRAN tests",
-  "granted_on": "2026-01-01",
-  "storage_allowed": true,
-  "price_modeling_allowed": true,
-  "redistribution_allowed": true
-}

@@ -3,6 +3,11 @@
 Audit réalisé le 28 décembre 2026. Les conditions d'accès changent : relire la source officielle avant toute activation.
 Ce document décrit des conditions contractuelles, il ne constitue pas un avis juridique.
 
+> **Mise à jour, Phase 02.** Cet audit est conservé dans son état d'origine. Sa première conclusion est inexacte : deux
+> jeux de données ouverts donnent des prix de montres neuves par référence. Voir
+> [PHASE_02_SOURCE_RESEARCH.md](PHASE_02_SOURCE_RESEARCH.md). Les droits s'expriment désormais dans des contrats, qui
+> remplacent les manifestes de partenaires : voir [DATA_LICENSE_POLICY.md](DATA_LICENSE_POLICY.md).
+
 ## Lecture
 
 Chaque affirmation importante porte son niveau de preuve.

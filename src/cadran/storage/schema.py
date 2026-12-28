@@ -1,4 +1,4 @@
-"""Relational model, written for SQLite today and PostgreSQL tomorrow.
+"""Relational model, shared by SQLite and PostgreSQL. ``migrations/`` creates and evolves it.
 
 Only portable types are used. Timestamps are stored in UTC and come back timezone-aware.
 """
@@ -100,10 +100,22 @@ class WatchRow(Base):
     verification_method: Mapped[str] = mapped_column(String(20))
 
 
+class ProviderRow(Base):
+    """Organisation that supplies one or several sources."""
+
+    __tablename__ = "providers"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    name: Mapped[str] = mapped_column(String(160), unique=True)
+    country: Mapped[str | None] = mapped_column(String(10))
+    url: Mapped[str] = mapped_column(Text)
+
+
 class SourceRow(Base):
     __tablename__ = "sources"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    provider_id: Mapped[int | None] = mapped_column(ForeignKey("providers.id"), index=True)
     code: Mapped[str] = mapped_column(String(40), unique=True)
     name: Mapped[str] = mapped_column(String(160))
     kind: Mapped[str] = mapped_column(String(20))
@@ -114,6 +126,23 @@ class SourceRow(Base):
     redistribution_allowed: Mapped[bool]
     price_modeling_allowed: Mapped[bool]
     retention_days: Mapped[int | None]
+
+
+class SourceContractRow(Base):
+    """Every version of a contract applied by CADRAN. The current one has no ``effective_to``."""
+
+    __tablename__ = "source_contracts"
+    __table_args__ = (Index(None, "source_id", "effective_to"),)
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"))
+    content_hash: Mapped[str] = mapped_column(String(64))
+    permission_status: Mapped[str] = mapped_column(String(20))
+    terms: Mapped[dict[str, Any]] = mapped_column(JSON)
+    last_verified_at: Mapped[date] = mapped_column(Date)
+    expires_at: Mapped[date | None] = mapped_column(Date)
+    effective_from: Mapped[datetime] = mapped_column(UtcDateTime)
+    effective_to: Mapped[datetime | None] = mapped_column(UtcDateTime)
 
 
 class PipelineRunRow(Base):
@@ -155,6 +184,7 @@ class ListingRow(Base):
         CheckConstraint("external_id <> ''", name="external_id_not_empty"),
         CheckConstraint("match_confidence >= 0 AND match_confidence <= 1", name="confidence_range"),
         CheckConstraint("last_seen_at >= first_seen_at", name="seen_order"),
+        Index(None, "brand", "reference_key"),
     )
 
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -168,6 +198,17 @@ class ListingRow(Base):
     last_seen_at: Mapped[datetime] = mapped_column(UtcDateTime, index=True)
     fingerprint: Mapped[str] = mapped_column(String(64), index=True)
 
+    state: Mapped[str] = mapped_column(String(10), index=True, server_default="unknown")
+    state_changed_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    category_text: Mapped[str | None] = mapped_column(String(300))
+
+    # Identity: from the catalogue when matched, otherwise from a source that is a product database.
+    brand: Mapped[str | None] = mapped_column(String(80))
+    collection: Mapped[str | None] = mapped_column(String(160))
+    reference_key: Mapped[str | None] = mapped_column(String(60))
+    reference_display: Mapped[str | None] = mapped_column(String(80))
+    identity_origin: Mapped[str | None] = mapped_column(String(10))
+
     item_kind: Mapped[str] = mapped_column(String(20), index=True)
     item_kind_rule: Mapped[str] = mapped_column(String(60))
     watch_id: Mapped[str | None] = mapped_column(ForeignKey("watches.watch_id"), index=True)
@@ -176,6 +217,8 @@ class ListingRow(Base):
     match_confidence: Mapped[float]
     match_reason: Mapped[str] = mapped_column(String(60))
     match_candidates: Mapped[list[str]] = mapped_column(JSON, default=list)
+    match_explanation: Mapped[list[str] | None] = mapped_column(JSON)
+    matcher_version: Mapped[str | None] = mapped_column(String(10))
 
     observations: Mapped[list["ListingObservationRow"]] = relationship(
         back_populates="listing", cascade="all, delete-orphan", passive_deletes=True
@@ -210,8 +253,76 @@ class ListingObservationRow(Base):
     conversion_status: Mapped[str] = mapped_column(String(20))
     fx_rate: Mapped[Decimal | None] = mapped_column(FixedDecimal(18, 6))
     fx_rate_date: Mapped[date | None] = mapped_column(Date)
+    price_dated_on: Mapped[date | None] = mapped_column(Date)
 
     listing: Mapped[ListingRow] = relationship(back_populates="observations")
+
+
+class ListingEventRow(Base):
+    """What changed in the life of a listing. ``disappeared`` never means sold."""
+
+    __tablename__ = "listing_events"
+    __table_args__ = (Index(None, "listing_id", "occurred_at"), Index(None, "event_type"))
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    listing_id: Mapped[int] = mapped_column(ForeignKey("listings.id", ondelete="CASCADE"))
+    run_id: Mapped[int] = mapped_column(ForeignKey("pipeline_runs.id"), index=True)
+    event_type: Mapped[str] = mapped_column(String(20))
+    occurred_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    old_price: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    new_price: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    currency: Mapped[str | None] = mapped_column(String(3))
+
+
+class PriceStatisticRow(Base):
+    """One descriptive statistic: a source, a price type, a perimeter and a day."""
+
+    __tablename__ = "price_statistics"
+    __table_args__ = (
+        # Named by hand: the generated name exceeds the 63 characters of PostgreSQL.
+        UniqueConstraint(
+            "as_of", "source_id", "price_type", "scope_type", "scope_key", name="uq_price_statistics_perimeter"
+        ),
+        CheckConstraint("status <> 'insufficient_data' OR median_eur IS NULL", name="no_value_without_data"),
+        Index(None, "scope_type", "scope_key"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    run_id: Mapped[int | None] = mapped_column(ForeignKey("pipeline_runs.id"), index=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"))
+    as_of: Mapped[date] = mapped_column(Date)
+    computed_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    method_version: Mapped[str] = mapped_column(String(10))
+    price_type: Mapped[str] = mapped_column(String(20))
+    scope_type: Mapped[str] = mapped_column(String(12))
+    scope_key: Mapped[str] = mapped_column(String(250))
+    status: Mapped[str] = mapped_column(String(20))
+    listings: Mapped[int]
+    references: Mapped[int] = mapped_column("reference_count")
+    observations: Mapped[int]
+    window_days: Mapped[int]
+    last_observed_on: Mapped[date | None] = mapped_column(Date)
+    min_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    q1_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    median_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    q3_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    max_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    iqr_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    change_7d: Mapped[Decimal | None] = mapped_column(FixedDecimal(9, 4))
+    change_7d_listings: Mapped[int]
+    change_30d: Mapped[Decimal | None] = mapped_column(FixedDecimal(9, 4))
+    change_30d_listings: Mapped[int]
+
+
+class PublicationRow(Base):
+    """A set of public exports, with the checksum of each file."""
+
+    __tablename__ = "publications"
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    published_at: Mapped[datetime] = mapped_column(UtcDateTime, index=True)
+    data_as_of: Mapped[date | None] = mapped_column(Date)
+    files: Mapped[dict[str, Any]] = mapped_column(JSON)
 
 
 class QualityIssueRow(Base):

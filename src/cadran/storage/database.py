@@ -1,34 +1,88 @@
-"""Engine creation and the guard that keeps real and synthetic data apart."""
+"""Engine creation, migrations, and the guard that keeps real and synthetic data apart."""
 
 from pathlib import Path
 
-from sqlalchemy import Engine, create_engine, event, select
+from alembic import command
+from alembic.config import Config
+from alembic.runtime.migration import MigrationContext
+from alembic.script import ScriptDirectory
+from sqlalchemy import Connection, Engine, create_engine, event, inspect, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from cadran.models import DataOrigin
-from cadran.storage.schema import Base, PipelineRunRow
+from cadran.storage.schema import PipelineRunRow
+
+MIGRATIONS = Path(__file__).parent / "migrations"
+PHASE_01_REVISION = "0001"
 
 
 class MixedOriginError(Exception):
     """The database already holds data of another origin."""
 
 
+class MigrationError(Exception):
+    """The migrated database does not satisfy its own constraints; nothing was committed."""
+
+
 def open_database(url: str) -> Engine:
-    """Create the engine and any missing table."""
-    parsed = make_url(url)
-    is_sqlite = parsed.get_backend_name() == "sqlite"
-    if is_sqlite and parsed.database and parsed.database != ":memory:":
-        Path(parsed.database).parent.mkdir(parents=True, exist_ok=True)
+    """Bring the database to the latest schema, then return an engine on it."""
+    if current_revision(url) != head_revision():
+        migrate(url)
+    return create_database_engine(url)
+
+
+def create_database_engine(url: str) -> Engine:
     engine = create_engine(url)
-    if is_sqlite:
+    if _is_sqlite(url):
         # SQLite ignores foreign keys unless each connection asks for them.
         @event.listens_for(engine, "connect")
         def _enable_foreign_keys(connection, _record):  # type: ignore[no-untyped-def]
             connection.execute("PRAGMA foreign_keys = ON")
 
-    Base.metadata.create_all(engine)
     return engine
+
+
+def head_revision() -> str:
+    revision = ScriptDirectory.from_config(_alembic_config()).get_current_head()
+    assert revision is not None  # noqa: S101 - the package always ships at least one migration
+    return revision
+
+
+def current_revision(url: str) -> str | None:
+    """Revision of the database, ``0001`` for one created by Phase 01, ``None`` when empty."""
+    path = _sqlite_path(url)
+    if path is not None and not path.exists():
+        return None
+    engine = create_engine(url)
+    try:
+        with engine.connect() as connection:
+            return _revision(connection)
+    finally:
+        engine.dispose()
+
+
+def migrate(url: str, target: str = "head") -> str | None:
+    """Upgrade, or downgrade when ``target`` is an earlier revision or ``base``. All or nothing."""
+    path = _sqlite_path(url)
+    if path is not None:
+        path.parent.mkdir(parents=True, exist_ok=True)
+    engine = _migration_engine(url)
+    try:
+        with engine.begin() as connection:
+            config = _alembic_config(connection)
+            stamped = MigrationContext.configure(connection).get_current_revision()
+            if stamped is None and _revision(connection) == PHASE_01_REVISION:
+                command.stamp(config, PHASE_01_REVISION)
+            if _is_earlier(target, _revision(connection)):
+                command.downgrade(config, target)
+            else:
+                command.upgrade(config, target)
+            if connection.dialect.name == "sqlite" and connection.execute(text("PRAGMA foreign_key_check")).first():
+                raise MigrationError("the migration left dangling references")
+            return MigrationContext.configure(connection).get_current_revision()
+    finally:
+        engine.dispose()
 
 
 def ensure_origin(session: Session, origin: DataOrigin) -> None:
@@ -37,3 +91,55 @@ def ensure_origin(session: Session, origin: DataOrigin) -> None:
     )
     if other is not None:
         raise MixedOriginError(f"this database holds {other} data: {origin.value} data must go elsewhere")
+
+
+def _migration_engine(url: str) -> Engine:
+    """Engine for schema changes only.
+
+    To alter a table, SQLite rebuilds it: with foreign keys enforced, dropping the old copy of
+    ``listings`` would erase every observation through ``ON DELETE CASCADE``. Foreign keys are
+    therefore left off here (the SQLite default) and checked before the commit. The driver must
+    also be told to include schema changes in the transaction.
+    """
+    engine = create_engine(url)
+    if _is_sqlite(url):
+
+        @event.listens_for(engine, "connect")
+        def _manual_transactions(connection, _record):  # type: ignore[no-untyped-def]
+            connection.isolation_level = None
+
+        @event.listens_for(engine, "begin")
+        def _begin(connection: Connection) -> None:
+            connection.exec_driver_sql("BEGIN")
+
+    return engine
+
+
+def _alembic_config(connection: Connection | None = None) -> Config:
+    config = Config()
+    config.set_main_option("script_location", str(MIGRATIONS).replace("%", "%%"))
+    config.set_main_option("path_separator", "os")
+    config.attributes["connection"] = connection
+    return config
+
+
+def _revision(connection: Connection) -> str | None:
+    revision = MigrationContext.configure(connection).get_current_revision()
+    if revision is None and inspect(connection).has_table("pipeline_runs"):
+        return PHASE_01_REVISION
+    return revision
+
+
+def _is_earlier(target: str, current: str | None) -> bool:
+    if target == "base":
+        return True
+    return target != "head" and current is not None and target < current
+
+
+def _is_sqlite(url: str) -> bool:
+    return make_url(url).get_backend_name() == "sqlite"
+
+
+def _sqlite_path(url: str) -> Path | None:
+    database = make_url(url).database
+    return Path(database) if _is_sqlite(url) and database and database != ":memory:" else None

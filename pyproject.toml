@@ -1,11 +1,12 @@
 [project]
 name = "cadran"
-version = "0.1.0"
+version = "0.2.0"
 description = "CADRAN : socle de données pour l'observation du marché horloger"
 readme = "README.md"
 requires-python = ">=3.12"
 authors = [{ name = "Antonin CAVORY--DUPUIS" }]
 dependencies = [
+    "alembic>=1.16",
     "httpx>=0.28",
     "pydantic>=2.11",
     "pydantic-settings>=2.10",
@@ -24,6 +25,7 @@ dev = [
     "mypy>=1.17",
     "pytest>=8.4",
     "pytest-cov>=7.0",
+    "pytest-xdist>=3.9.0",
     "ruff>=0.12",
 ]
 
@@ -52,7 +54,8 @@ select = ["E", "F", "I", "B", "UP", "SIM", "DTZ", "RUF", "S", "PT"]
 ignore = ["RUF001", "RUF002", "RUF003"]  # French typography in user-facing strings
 
 [tool.ruff.lint.per-file-ignores]
-"tests/**" = ["S101", "S105", "S106"]
+"tests/**" = ["S101", "S105", "S106", "S311"]
+"src/cadran/storage/migrations/versions/**" = ["E501"]
 
 [tool.mypy]
 strict = true

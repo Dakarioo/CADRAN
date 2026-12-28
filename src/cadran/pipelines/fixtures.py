@@ -40,7 +40,10 @@ def fixture_settings(settings: Settings, directory: Path, output: Path) -> Setti
     return settings.model_copy(
         update={
             "database_url": f"sqlite:///{(output / 'synthetic.db').as_posix()}",
+            "contracts_dir": directory / "contracts",
             "enrichment_dir": output / "enrichment",
+            "exports_dir": output / "public",
+            "backups_dir": output / "backups",
             "runs_dir": output / "runs",
             "inbox_dir": directory / "inbox",
             "http_min_interval_s": 0.0,
@@ -57,7 +60,7 @@ def fixture_transport(directory: Path) -> httpx.MockTransport:
 
     def answer(request: httpx.Request) -> httpx.Response:
         path = request.url.path
-        if path.endswith(".xml"):
+        if path.endswith((".xml", ".csv")):
             return _file(directory / path.rsplit("/", 1)[-1])
         if request.url.host == "query.wikidata.org":
             is_models = "?model" in request.url.params["query"]

@@ -2,7 +2,7 @@ import pytest
 
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import ItemKind
-from cadran.normalization.classify import classify
+from cadran.normalization.classify import category_kind, classify, with_category
 from cadran.normalization.text import fold, words
 
 K = ItemKind
@@ -65,3 +65,52 @@ def test_case_and_accents_do_not_change_the_result(matcher: CatalogMatcher) -> N
 def test_folding() -> None:
     assert fold("Étanchéité  Œuvre ß") == "etancheite oeuvre ss"
     assert words("310.30-42/Bleu") == "310 30 42 bleu"
+
+
+@pytest.mark.parametrize(
+    ("category", "kind"),
+    [
+        ("Montres-bracelets", ItemKind.WATCH),
+        ("Bijoux, montres > Montres > Montres-bracelets", ItemKind.WATCH),
+        ("Armbanduhren", ItemKind.WATCH),
+        ("Bracelets de montre", ItemKind.STRAP),
+        ("Montres : pièces et outils", ItemKind.PART),
+        ("Boîtes à montres", ItemKind.BOX),
+        ("Bijoux", None),
+        ("Collections", None),
+    ],
+)
+def test_kind_announced_by_a_category(category: str, kind: ItemKind | None) -> None:
+    assert category_kind(category) is kind
+
+
+@pytest.mark.parametrize(
+    ("title", "announced", "kind", "rule"),
+    [
+        # An undecided title follows the category; an explicit one does not.
+        ("Omega Seamaster", ItemKind.WATCH, ItemKind.WATCH, "category"),
+        ("Cadran Omega Seamaster", ItemKind.WATCH, ItemKind.PART, "leading_accessory_noun"),
+        ("Montre Omega Seamaster", ItemKind.STRAP, ItemKind.AMBIGUOUS, "category_contradicts_title"),
+        ("Montre Omega Seamaster", None, ItemKind.WATCH, "watch_wording"),
+    ],
+)
+def test_the_category_never_overrules_an_explicit_title(
+    title: str, announced: ItemKind | None, kind: ItemKind, rule: str
+) -> None:
+    assert with_category(classify(title), announced) == (kind, rule)
+
+
+@pytest.mark.parametrize(
+    ("title", "kind"),
+    [
+        ("Horlogeband voor Omega Seamaster", ItemKind.STRAP),
+        ("Correa para Omega Speedmaster", ItemKind.STRAP),
+        ("Quadrante Rolex 124060", ItemKind.PART),
+        ("Lege doos Rolex Submariner", ItemKind.BOX),
+        ("Omega Seamaster no funciona", ItemKind.REPAIR),
+        ("Orologio Omega Seamaster con scatola e garanzia", ItemKind.WATCH),
+        ("Herenhorloge Tissot PRX met originele doos", ItemKind.WATCH),
+    ],
+)
+def test_other_languages(title: str, kind: ItemKind) -> None:
+    assert classify(title, brands=("Omega", "Rolex", "Tissot")).kind is kind

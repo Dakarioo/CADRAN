@@ -30,6 +30,10 @@ class ItemLocation(EbayModel):
     country: str | None = None
 
 
+class Category(EbayModel):
+    category_name: str | None = None
+
+
 class ItemSummary(EbayModel):
     item_id: str = Field(min_length=1)
     title: str = Field(min_length=1)
@@ -37,6 +41,7 @@ class ItemSummary(EbayModel):
     current_bid_price: Amount | None = None
     buying_options: tuple[str, ...] = ()
     condition: str | None = None
+    categories: tuple[Category, ...] = ()
     item_web_url: str | None = None
     item_location: ItemLocation | None = None
     item_creation_date: datetime | None = None

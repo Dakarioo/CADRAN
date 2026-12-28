@@ -15,10 +15,50 @@ class DataOrigin(StrEnum):
 
 
 class PriceType(StrEnum):
-    """None of these is a sale price: CADRAN has no access to concluded sales."""
+    """What a price means. Two types are never mixed in one statistic."""
 
     ASKING = "asking"
+    """Asked by a seller for a watch that may be pre-owned."""
     CURRENT_BID = "current_bid"
+    """Running auction: says nothing about the final price."""
+    RETAIL_LIST = "retail_list"
+    """Public price recommended by the brand for a new watch."""
+    RETAIL_OFFER = "retail_offer"
+    """Price displayed by a retailer for a new watch."""
+    AUCTION_ESTIMATE = "auction_estimate"
+    STARTING_PRICE = "starting_price"
+    HAMMER = "hammer"
+    """Winning bid, buyer's fees excluded."""
+    HAMMER_WITH_FEES = "hammer_with_fees"
+    SOLD = "sold"
+    """Transaction confirmed by its source, outside auctions."""
+    PROVIDER_ESTIMATE = "provider_estimate"
+
+
+# Prices that describe an outcome. They are dated by their event, not by the day of collection.
+TRANSACTION_TYPES = frozenset({PriceType.HAMMER, PriceType.HAMMER_WITH_FEES, PriceType.SOLD})
+# Never used in statistics: neither an offer nor an outcome.
+UNUSABLE_TYPES = frozenset({PriceType.CURRENT_BID, PriceType.STARTING_PRICE})
+
+
+class ListingState(StrEnum):
+    ACTIVE = "active"
+    MISSING = "missing"
+    """Absent from the latest complete collection. This does not prove a sale."""
+    REMOVED = "removed"
+    """Withdrawn, as stated by the source."""
+    SOLD = "sold"
+    """Sale confirmed by the source."""
+    UNKNOWN = "unknown"
+
+
+class EventType(StrEnum):
+    FIRST_SEEN = "first_seen"
+    PRICE_CHANGED = "price_changed"
+    DISAPPEARED = "disappeared"
+    REAPPEARED = "reappeared"
+    REMOVED = "removed"
+    SALE_CONFIRMED = "sale_confirmed"
 
 
 class ItemKind(StrEnum):
@@ -75,6 +115,15 @@ class RawListing(FrozenModel):
     brand_hint: str | None = None
     reference_hint: str | None = None
     listed_at: AwareDatetime | None = None
+    price_dated_on: date | None = None
+    """Day the source says the price was valid, when it differs from the day of collection."""
+    collection_hint: str | None = None
+    category_text: str | None = None
+    kind_hint: ItemKind | None = None
+    """Kind stated by a source whose whole scope is known, for example a catalogue of watches."""
+    identity_from_source: bool = False
+    """The source is a product database: its brand and manufacturer reference can be trusted."""
+    status_hint: ListingState | None = None
 
 
 class ExchangeRate(FrozenModel):
@@ -102,5 +151,7 @@ class RejectedRecord(FrozenModel):
 class CollectedListings(FrozenModel):
     listings: tuple[RawListing, ...] = ()
     rejected: tuple[RejectedRecord, ...] = ()
+    duplicates: int = 0
+    """Records left out because they repeat another one exactly."""
     fetched_at: datetime
     truncated: bool = False

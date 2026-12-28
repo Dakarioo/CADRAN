@@ -46,13 +46,13 @@ Heritage Auctions a poursuivi une filiale de Christie's pour extraction automati
 
 | Règle | Mise en œuvre |
 |---|---|
-| Client identifiable | User-Agent `CADRAN/0.1` avec l'adresse du dépôt |
+| Client déclaré | User-Agent stable et sincère, sans imiter un navigateur ; `CADRAN_USER_AGENT` permet d'y ajouter un contact |
 | Fréquence limitée | Une requête par seconde par défaut |
 | Volume limité | Budget d'appels par exécution, puis arrêt |
 | Réessais limités | Trois au plus, avec délai croissant, sur pannes temporaires seulement |
 | Respect d'un refus | 401 et 403 arrêtent la source, sans nouvel essai |
 | Respect d'un quota | `Retry-After` suivi jusqu'à 60 secondes, arrêt au-delà |
-| Désactivation | Retirer la source de `CADRAN_SOURCES` |
+| Désactivation | Retirer la source de `CADRAN_SOURCES`, ou fermer son contrat |
 
 Restent interdits dans tous les cas : contournement de CAPTCHA, d'authentification ou de protection anti-bot, rotation
 de proxies ou d'identités, usage d'extracteurs tiers.

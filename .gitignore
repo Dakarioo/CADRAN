@@ -20,6 +20,9 @@ dist/
 *.db-wal
 *.db-shm
 *.sqlite*
+data/backups/*
+!data/backups/README.md
+data/contracts/partner-*
 data/inbox/*
 !data/inbox/README.md
 data/exports/*

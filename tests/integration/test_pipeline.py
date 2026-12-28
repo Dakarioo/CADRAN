@@ -1,6 +1,5 @@
 import json
 import os
-from collections.abc import Callable
 from datetime import UTC, datetime, timedelta
 from decimal import Decimal
 from pathlib import Path
@@ -13,50 +12,13 @@ from sqlalchemy.orm import Session
 from cadran.cli import main
 from cadran.config.settings import Settings
 from cadran.models import DataOrigin
-from cadran.pipelines.daily import DailyPipeline, RunReport, RunStatus, StepStatus, UnknownStepError
-from cadran.pipelines.fixtures import FixtureError, fixture_transport, load_manifest
+from cadran.pipelines.daily import UnknownStepError
+from cadran.pipelines.fixtures import FixtureError, load_manifest
 from cadran.pipelines.report import to_markdown, write_report
-from cadran.storage.database import open_database
+from cadran.pipelines.results import RunReport, RunStatus, StepStatus
 from cadran.storage.schema import ExchangeRateRow, ListingObservationRow, ListingRow, PipelineRunRow, QualityIssueRow
 from tests.conftest import NOW
-
-Handler = Callable[[httpx.Request], httpx.Response | None]
-
-
-class Harness:
-    """Run the pipeline on fixtures, with the possibility to replace some answers."""
-
-    def __init__(self, settings: Settings, fixtures: Path) -> None:
-        self.settings = settings
-        self.fixtures = fixtures
-        self.engine = open_database(settings.database_url)
-        self.now = NOW
-
-    def pipeline(self, override: Handler | None = None, **changes: object) -> DailyPipeline:
-        regular = fixture_transport(self.fixtures)
-
-        def answer(request: httpx.Request) -> httpx.Response:
-            replaced = override(request) if override else None
-            return replaced or regular.handle_request(request)
-
-        return DailyPipeline(
-            self.settings.model_copy(update=changes),
-            self.engine,
-            httpx.Client(transport=httpx.MockTransport(answer)),
-            origin=DataOrigin.SYNTHETIC,
-            clock=lambda: self.now,
-            sleep=lambda _: None,
-        )
-
-    def run(self, override: Handler | None = None, only: tuple[str, ...] | None = None, **changes: object) -> RunReport:
-        return self.pipeline(override, **changes).run(only)
-
-
-@pytest.fixture
-def harness(settings: Settings, fixture_dir: Path):
-    harness = Harness(settings, fixture_dir)
-    yield harness
-    harness.engine.dispose()
+from tests.integration.conftest import Harness
 
 
 def step(report: RunReport, name: str):
@@ -66,28 +28,38 @@ def step(report: RunReport, name: str):
 def test_end_to_end(harness: Harness) -> None:
     report = harness.run()
     assert report.status is RunStatus.SUCCESS
-    # Counted by hand from tests/fixtures: 16 eBay items and 5 partner rows, one invalid in each.
+    # Counted by hand from tests/fixtures: 16 eBay items and 5 partner rows, one invalid in each, then
+    # 8 public prices (one without reference, one without price) and 6 retail prices (one repeated
+    # row, one reference published with two prices).
     assert report.listings == {
-        "fetched": 21,
-        "rejected": 2,
-        "new_listings": 19,
-        "new_observations": 19,
-        "complete_watches": 12,
-        "reliable_matches": 11,
-        "usable": 8,
-        "excluded": 13,
+        "fetched": 35,
+        "rejected": 5,
+        "duplicates": 1,
+        "priced": 26,
+        "new_listings": 29,
+        "new_observations": 29,
+        "complete_watches": 22,
+        "identified": 21,
+        "reliable_matches": 12,
+        "usable": 17,
+        "excluded": 17,
     }
+    assert report.price_types == {"asking": 8, "retail_list": 6, "retail_offer": 3}
     assert report.issues == {
         "currency_ambiguous": 1,
         "possible_duplicate": 2,
         "price_format_assumed": 1,
+        "price_missing": 1,
         "price_not_positive": 1,
-        "record_rejected": 2,
+        "record_rejected": 5,
     }
     assert {item.subject: item.is_fresh for item in report.freshness} == {
         "exchange_rates": True,
         "listings:ebay": True,
-        "listings:partner_feed": True,
+        "listings:galerie_des_montres": True,
+        "listings:mywatchprices": True,
+        "listings:partner-synthetic": True,
+        "listings:watchcharts": False,
     }
 
     with Session(harness.engine) as session:
@@ -109,8 +81,8 @@ def test_running_twice_changes_nothing(harness: Harness) -> None:
     assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 0)
     assert step(report, "fx:ecb").metrics["added"] == 0
     with Session(harness.engine) as session:
-        assert len(session.scalars(select(ListingRow)).all()) == 19
-        assert len(session.scalars(select(ListingObservationRow)).all()) == 19
+        assert len(session.scalars(select(ListingRow)).all()) == 29
+        assert len(session.scalars(select(ListingObservationRow)).all()) == 29
         assert len(session.scalars(select(PipelineRunRow)).all()) == 2
 
 
@@ -120,7 +92,7 @@ def test_the_same_pipeline_on_postgresql(settings: Settings, fixture_dir: Path) 
     url = os.environ["TEST_POSTGRES_URL"]
     harness = Harness(settings.model_copy(update={"database_url": url}), fixture_dir)
     first, second = harness.run(), harness.run()
-    assert (first.status, first.listings["usable"]) == (RunStatus.SUCCESS, 8)
+    assert (first.status, first.listings["usable"]) == (RunStatus.SUCCESS, 17)
     assert (second.listings["new_listings"], second.listings["new_observations"]) == (0, 0)
     harness.now = NOW + timedelta(days=1, hours=1)
     assert step(harness.run(), "retention").metrics == {"deleted_observations": {"ebay": 15}}
@@ -141,14 +113,16 @@ def test_the_next_day_adds_observations_and_applies_retention(harness: Harness) 
     harness.run()
     harness.now = NOW + timedelta(days=1, hours=1)
     report = harness.run()
-    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 19)
-    # eBay observations are kept one day; the partner's stay.
+    # The retail file is read every thirty days: it is not due.
+    assert step(report, "listings:galerie_des_montres").error_code == "not_due"
+    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 29 - 3)
+    # eBay observations are kept one day; the others stay.
     assert step(report, "retention").metrics == {"deleted_observations": {"ebay": 15}}
 
 
 def test_a_large_price_change_is_reported(harness: Harness) -> None:
     harness.run(only=("listings:partner_feed",))
-    feed = harness.fixtures / "inbox" / "synthetic_partner.csv"
+    feed = harness.fixtures / "inbox" / "partner-synthetic.csv"
     feed.write_text(feed.read_text(encoding="utf-8").replace("1 234,50", "234,50"), encoding="utf-8")
     harness.now = NOW + timedelta(days=1)
     assert harness.run(only=("listings:partner_feed",)).issues["price_jump"] == 1
@@ -169,8 +143,8 @@ def test_a_failing_source_does_not_stop_the_others(harness: Harness, answer: htt
     assert report.status is RunStatus.PARTIAL
     failed = step(report, "listings:ebay")
     assert (failed.status, failed.error_code) == (StepStatus.FAILED, code)
-    assert step(report, "listings:partner_feed").status is StepStatus.SUCCESS
-    assert report.listings["fetched"] == 5  # nothing was invented to replace eBay
+    assert step(report, "listings:partner-synthetic").status is StepStatus.SUCCESS
+    assert report.listings["fetched"] == 35 - 16  # nothing was invented to replace eBay
 
 
 def test_only_the_failed_steps_are_run_again(harness: Harness) -> None:
@@ -195,15 +169,13 @@ def test_a_database_error_rolls_back_the_step(harness: Harness, monkeypatch: pyt
 
     from cadran.pipelines import daily
 
-    original, calls = daily.save_listing, []
+    original = daily.save_batch
 
-    def failing(*arguments):
-        calls.append(1)
-        if len(calls) == 3:
-            raise OperationalError("INSERT", {"title": "private value"}, Exception("disk full"))
-        return original(*arguments)
+    def failing(*arguments, **options):
+        original(*arguments, **options)  # the rows are written, then the transaction breaks
+        raise OperationalError("INSERT", {"title": "private value"}, Exception("disk full"))
 
-    monkeypatch.setattr(daily, "save_listing", failing)
+    monkeypatch.setattr(daily, "save_batch", failing)
     report = harness.run(only=("listings:ebay",))
     assert report.status is RunStatus.FAILED
     assert step(report, "listings:ebay").error_code == "storage_error"
@@ -228,7 +200,7 @@ def test_without_a_rate_the_original_price_is_kept_and_not_converted(harness: Ha
 
 def test_disabled_sources_and_unknown_steps(harness: Harness) -> None:
     report = harness.run(sources=("ecb",))
-    assert [result.name for result in report.steps] == ["fx:ecb", "retention"]
+    assert [result.name for result in report.steps] == ["fx:ecb", "retention", "analytics"]
     with pytest.raises(UnknownStepError):
         harness.run(only=("listings:chrono24",))
 
@@ -256,7 +228,7 @@ def test_fixtures_must_declare_themselves_synthetic(fixture_dir: Path) -> None:
 
 
 def test_command_line(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
-    monkeypatch.setattr("cadran.cli.SYNTHETIC_OUTPUT", tmp_path / "synthetic")
+    monkeypatch.setattr("cadran.commands.SYNTHETIC_OUTPUT", tmp_path / "synthetic")
     monkeypatch.setenv("CADRAN_DATABASE_URL", f"sqlite:///{(tmp_path / 'real.db').as_posix()}")
     summary = tmp_path / "summary.md"
     assert main(["run", "--fixtures", "--summary", str(summary)]) == 0
@@ -281,3 +253,20 @@ def test_an_invalid_configuration_does_not_reveal_values(
     error = capsys.readouterr().err
     assert "http_timeout_s" in error
     assert "private-value" not in error
+
+
+def test_unchanged_metadata_leaves_the_tracked_file_alone(harness: Harness) -> None:
+    path = harness.settings.enrichment_dir / "wikidata.json"
+    assert step(harness.run(only=("enrich:wikidata",)), "enrich:wikidata").metrics["changed"] is True
+    first = path.read_text(encoding="utf-8")
+
+    harness.now += timedelta(days=1)
+    assert step(harness.run(only=("enrich:wikidata",)), "enrich:wikidata").metrics["changed"] is False
+    assert path.read_text(encoding="utf-8") == first
+
+    path.write_text(json.dumps({**json.loads(first), "brands": []}), encoding="utf-8")
+    assert step(harness.run(only=("enrich:wikidata",)), "enrich:wikidata").metrics["changed"] is True
+    assert json.loads(path.read_text(encoding="utf-8"))["brands"] == json.loads(first)["brands"] != []
+
+    path.write_text("[", encoding="utf-8")
+    assert step(harness.run(only=("enrich:wikidata",)), "enrich:wikidata").metrics["changed"] is True

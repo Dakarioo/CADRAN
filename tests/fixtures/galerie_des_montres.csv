@@ -1,0 +1,7 @@
+reference,ean_gtin13,marque,titre,genre,prix_public_ttc_eur,prix_promo_ttc_eur,disponibilite,url_fiche
+TA-100,,Testora,Montre Homme Testora Alpha TA-100,Homme,120.00,89.90,en stock,https://example.invalid/g/ta-100
+TA-300,,Testora,Montre Homme Testora Alpha TA-300,Homme,310.00,299.00,en stock,https://example.invalid/g/ta-300
+TA-300,,Testora,Montre Homme Testora Alpha TA-300,Homme,310.00,299.00,en stock,https://example.invalid/g/ta-300
+TA-400,,Testora,Montre Femme Testora Alpha TA-400,Femme,410.00,350.00,sur commande,https://example.invalid/g/ta-400
+TA-400,,Testora,Montre Femme Testora TA-400,Femme,410.00,320.00,sur commande,https://example.invalid/g/ta-400-bis
+V/1,,Voidex,Montre Femme Voidex V/1,Femme,149.90,,en stock,https://example.invalid/g/v-1

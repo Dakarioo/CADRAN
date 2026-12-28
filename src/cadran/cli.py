@@ -1,44 +1,55 @@
-"""Command line interface."""
+"""Command line interface: arguments, configuration and error handling. The work is in ``commands``."""
 
 import argparse
 import contextlib
 import sys
-from collections import Counter
-from functools import partial
 from pathlib import Path
+from typing import TYPE_CHECKING
 
-import httpx
 from pydantic import ValidationError
 from sqlalchemy.exc import SQLAlchemyError
-from sqlalchemy.orm import Session
 
-from cadran import __version__
-from cadran.catalog.models import CatalogError, load_catalog
+from cadran import __version__, commands
+from cadran.catalog.models import CatalogError
+from cadran.commands import EXIT_FAILED
 from cadran.config.settings import PROJECT_ROOT, Mode, Settings
-from cadran.config.sources import POLICIES
-from cadran.models import DataOrigin
-from cadran.pipelines.daily import STEPS, DailyPipeline, RunStatus, UnknownStepError
-from cadran.pipelines.fixtures import FixtureError, fixture_settings, fixture_transport, load_manifest
-from cadran.pipelines.report import price_statement, to_markdown, write_report
-from cadran.quality.freshness import measure_freshness
-from cadran.storage.database import MixedOriginError, open_database
-from cadran.storage.repository import delete_listing, sync_sources
-from cadran.utils.clock import Clock, utc_now
+from cadran.contracts.policy import ForbiddenUseError
+from cadran.contracts.registry import ContractError
+from cadran.matching.evaluation import EvaluationError
+from cadran.pipelines.daily import STEPS, UnknownStepError
+from cadran.pipelines.fixtures import FixtureError
+from cadran.storage.backup import BackupError
+from cadran.storage.database import MigrationError, MixedOriginError
 from cadran.utils.logging import configure_logging
 
-DEFAULT_FIXTURES = PROJECT_ROOT / "tests" / "fixtures"
-SYNTHETIC_OUTPUT = PROJECT_ROOT / "data" / "exports" / "synthetic"
+if TYPE_CHECKING:
+    Group = argparse._SubParsersAction[argparse.ArgumentParser]
 
-EXIT_OK, EXIT_FAILED, EXIT_PARTIAL, EXIT_STALE = 0, 1, 2, 3
-_EXIT_CODES = {RunStatus.SUCCESS: EXIT_OK, RunStatus.PARTIAL: EXIT_PARTIAL, RunStatus.FAILED: EXIT_FAILED}
+DEFAULT_FIXTURES = PROJECT_ROOT / "tests" / "fixtures"
+EXPECTED_ERRORS = (
+    BackupError,
+    CatalogError,
+    ContractError,
+    EvaluationError,
+    FixtureError,
+    ForbiddenUseError,
+    MigrationError,
+    MixedOriginError,
+    UnknownStepError,
+)
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="cadran", description="CADRAN, socle de données horlogères")
+    parser = argparse.ArgumentParser(prog="cadran", description="CADRAN, données du marché horloger")
     parser.add_argument("--version", action="version", version=__version__)
-    commands = parser.add_subparsers(dest="command", required=True)
+    top = parser.add_subparsers(dest="command", required=True)
 
-    run = commands.add_parser("run", help="exécuter le pipeline")
+    def command(group: "Group", name: str, action: str, text: str) -> argparse.ArgumentParser:
+        added = group.add_parser(name, help=text)
+        added.set_defaults(action=getattr(commands, action))
+        return added
+
+    run = command(top, "run", "run", "exécuter le pipeline")
     choice = run.add_mutually_exclusive_group()
     choice.add_argument("--only", nargs="+", metavar="ÉTAPE", help=f"étapes : {', '.join(STEPS)}")
     choice.add_argument("--retry-failed", action="store_true", help="relancer les étapes en échec du dernier passage")
@@ -51,13 +62,52 @@ def build_parser() -> argparse.ArgumentParser:
         help="mode hors ligne sur données synthétiques, dans une base séparée",
     )
     run.add_argument("--summary", type=Path, help="ajouter le rapport Markdown à ce fichier")
+    backfill = command(top, "backfill", "backfill", "lire les éditions antérieures publiées par une source")
+    backfill.add_argument("source")
 
-    commands.add_parser("sources", help="afficher les sources et leurs règles d'usage")
-    commands.add_parser("catalog", help="vérifier le catalogue et mesurer sa complétude")
-    commands.add_parser("freshness", help="contrôler la fraîcheur des données stockées")
-    forget = commands.add_parser("forget", help="effacer une annonce et son historique")
-    forget.add_argument("source", choices=sorted(code for code, p in POLICIES.items() if p.kind == "listings"))
+    command(top, "sources", "sources", "afficher les sources, leurs permissions et leurs usages autorisés")
+    command(top, "catalog", "catalog", "vérifier le catalogue et mesurer sa complétude")
+    command(top, "freshness", "freshness", "contrôler la fraîcheur des données stockées")
+    status = command(top, "status", "status", "état de chaque source et de la dernière exécution")
+    status.add_argument("--summary", type=Path, help="ajouter l'état en Markdown à ce fichier")
+    command(top, "stats", "stats", "afficher les dernières statistiques calculées")
+    command(top, "export", "export", "écrire les exports JSON et CSV publiables")
+
+    forget = command(top, "forget", "forget", "effacer une annonce et son historique")
+    forget.add_argument("source")
     forget.add_argument("external_id")
+    purge = command(top, "purge-source", "purge", "effacer tout ce qu'une source a fourni")
+    purge.add_argument("source")
+    purge.add_argument("--yes", action="store_true", help="confirmer : l'opération est irréversible")
+
+    database = top.add_parser("db", help="schéma de la base").add_subparsers(dest="subcommand", required=True)
+    command(database, "current", "db_current", "révision de la base et révision attendue")
+    command(database, "upgrade", "db_upgrade", "appliquer les migrations manquantes")
+    share = command(database, "share-check", "db_share_check", "vérifier que toute la base peut être redistribuée")
+    share.add_argument("--notice", type=Path, help="écrire les mentions de source dans ce fichier")
+    downgrade = command(database, "downgrade", "db_downgrade", "revenir à une révision antérieure")
+    downgrade.add_argument("revision")
+    downgrade.add_argument("--yes", action="store_true", help="confirmer : les colonnes ajoutées depuis sont perdues")
+
+    backup = top.add_parser("backup", help="sauvegardes").add_subparsers(dest="subcommand", required=True)
+    command(backup, "create", "backup_create", "sauvegarder la base et vérifier la copie")
+    verify = command(backup, "verify", "backup_verify", "contrôler l'intégrité d'une sauvegarde")
+    verify.add_argument("file", type=Path)
+    restore = command(backup, "restore", "backup_restore", "restaurer dans une base vide")
+    restore.add_argument("file", type=Path)
+    restore.add_argument("--to", required=True, metavar="URL", help="base de destination, ou $VARIABLE qui la contient")
+    command(backup, "prune", "backup_prune", "supprimer les sauvegardes expirées")
+
+    sample = command(top, "sample", "sample", "tirer un échantillon d'annonces à annoter")
+    sample.add_argument("output", type=Path)
+    sample.add_argument("--size", type=int, default=300)
+    sample.add_argument("--seed", type=int, default=1)
+    evaluate = command(top, "evaluate", "evaluate", "mesurer la classification et le rapprochement")
+    truth = evaluate.add_mutually_exclusive_group(required=True)
+    truth.add_argument("--annotations", type=Path, help="fichier annoté par une personne")
+    truth.add_argument("--product-sheets", metavar="SOURCE", help="titres d'un fichier produit déjà collecté")
+    evaluate.add_argument("--seed", type=int, default=1)
+    evaluate.add_argument("--json", type=Path, help="écrire le résultat complet dans ce fichier")
     return parser
 
 
@@ -75,112 +125,14 @@ def main(argv: list[str] | None = None) -> int:
         return EXIT_FAILED
     configure_logging(settings.log_level, as_json=settings.mode is Mode.CI)
     try:
-        match arguments.command:
-            case "run":
-                return _run(settings, arguments)
-            case "sources":
-                return _sources()
-            case "catalog":
-                return _catalog(settings)
-            case "freshness":
-                return _freshness(settings)
-            case _:
-                return _forget(settings, arguments.source, arguments.external_id)
-    except (CatalogError, FixtureError, MixedOriginError, UnknownStepError) as error:
+        code: int = arguments.action(settings, arguments)
+        return code
+    except EXPECTED_ERRORS as error:
         print(f"Erreur : {error}", file=sys.stderr)
     except SQLAlchemyError as error:
+        # The message may hold the connection string.
         print(f"Erreur de base de données : {type(error).__name__}", file=sys.stderr)
     return EXIT_FAILED
-
-
-def _run(settings: Settings, arguments: argparse.Namespace) -> int:
-    origin = DataOrigin.REAL
-    clock: Clock = utc_now
-    transport: httpx.BaseTransport | None = None
-    if arguments.fixtures is not None:
-        manifest = load_manifest(arguments.fixtures)
-        origin, transport = DataOrigin.SYNTHETIC, fixture_transport(arguments.fixtures)
-        settings = fixture_settings(settings, arguments.fixtures, SYNTHETIC_OUTPUT)
-        clock = partial(getattr, manifest, "clock")
-
-    engine = open_database(settings.database_url)
-    with httpx.Client(
-        transport=transport,
-        headers={"User-Agent": settings.user_agent},
-        timeout=settings.http_timeout_s,
-        follow_redirects=False,
-    ) as client:
-        pipeline = DailyPipeline(settings, engine, client, origin=origin, clock=clock)
-        only = tuple(arguments.only) if arguments.only else None
-        if arguments.retry_failed:
-            only = pipeline.failed_steps()
-            if not only:
-                print("Aucune étape en échec lors du dernier passage.")
-                return EXIT_OK
-        report = pipeline.run(only)
-    engine.dispose()
-
-    _, markdown_path = write_report(report, settings.runs_dir)
-    if arguments.summary:
-        with arguments.summary.open("a", encoding="utf-8") as summary:
-            summary.write(to_markdown(report))
-    for step in report.steps:
-        print(f"{step.name:<24}{step.status.value:<9}{step.detail or step.metrics}")
-    print(price_statement(report))
-    print(f"Rapport : {markdown_path}")
-    return _EXIT_CODES[report.status]
-
-
-def _sources() -> int:
-    for policy in POLICIES.values():
-        retention = "sans limite" if policy.retention_days is None else f"{policy.retention_days} j"
-        redistribution = "oui" if policy.redistribution_allowed else "non"
-        print(
-            f"{policy.code:<14}{policy.status.value:<14}redistribution : {redistribution:<5}conservation : {retention}"
-        )
-    return EXIT_OK
-
-
-def _catalog(settings: Settings) -> int:
-    catalog = load_catalog(settings.catalog_path)
-    print(f"{len(catalog.watches)} références valides")
-    for brand, count in Counter(watch.brand for watch in catalog.watches).items():
-        print(f"  {brand:<10}{count}")
-    print("Champs renseignés :")
-    for field in (
-        "movement_type",
-        "case_material",
-        "case_diameter_mm",
-        "water_resistance_m",
-        "release_year",
-        "discontinued_year",
-    ):
-        known = sum(getattr(watch, field) is not None for watch in catalog.watches)
-        print(f"  {field:<20}{known}/{len(catalog.watches)}")
-    return EXIT_OK
-
-
-def _freshness(settings: Settings) -> int:
-    with Session(open_database(settings.database_url)) as session:
-        sync_sources(session, POLICIES.values())
-        results = measure_freshness(
-            session,
-            utc_now(),
-            fx_max_age_days=settings.fx_max_age_days,
-            listings_max_age_hours=settings.listings_max_age_hours,
-        )
-    for item in results:
-        print(f"{item.subject:<26}{item.last_value or 'aucune donnée':<34}{'à jour' if item.is_fresh else 'périmé'}")
-    # Listings depend on accesses that may not exist yet: only exchange rates decide the exit code.
-    return EXIT_OK if all(item.is_fresh for item in results if item.subject == "exchange_rates") else EXIT_STALE
-
-
-def _forget(settings: Settings, source: str, external_id: str) -> int:
-    with Session(open_database(settings.database_url)) as session:
-        found = delete_listing(session, source, external_id)
-        session.commit()
-    print("Annonce effacée." if found else "Annonce introuvable.")
-    return EXIT_OK if found else EXIT_FAILED
 
 
 if __name__ == "__main__":

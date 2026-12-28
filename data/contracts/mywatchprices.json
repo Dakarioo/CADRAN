@@ -1,0 +1,71 @@
+{
+  "source_id": "mywatchprices",
+  "provider_name": "MyWatchPrices",
+  "provider_country": "FR",
+  "provider_url": "https://mywatchprices.com/",
+  "kind": "listings",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://mywatchprices.com/donnees/caracteristiques-montres.csv",
+  "archives": [
+    {
+      "published_on": "2026-12-16",
+      "url": "https://zenodo.org/api/records/25306755/files/caracteristiques-montres-fr.csv/content"
+    }
+  ],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Chiffres et fichiers libres de reprise sous licence CC BY 4.0, avec un lien et la mention de la source",
+      "location": "https://mywatchprices.com/presse/",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Jeu de données publié sous licence CC BY par l'organisation MyWatchPrices",
+      "location": "https://www.data.gouv.fr/datasets/caracteristiques-et-prix-publics-des-montres-abordables-vendues-en-france",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Licence CC BY 4.0 de l'archive du 16 décembre 2026",
+      "location": "https://doi.org/10.5281/zenodo.25306754",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "terms_url": "https://mywatchprices.com/presse/",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "price_dated_on",
+    "brand_hint",
+    "reference_hint",
+    "collection_hint",
+    "category_text",
+    "kind_hint",
+    "identity_from_source"
+  ],
+  "price_types": [
+    "retail_list"
+  ],
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Prix publics conseillés de montres neuves, relevés par l'éditeur sur les sites des marques. Le baromètre des prix de marchands n'est pas collecté : il provient d'un flux d'affiliation dont les droits n'ont pas été établis."
+}

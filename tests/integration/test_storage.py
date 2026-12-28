@@ -1,6 +1,7 @@
 from collections.abc import Iterator
 from datetime import datetime, timedelta
 from decimal import Decimal
+from pathlib import Path
 
 import pytest
 from sqlalchemy import create_mock_engine, func, select, text
@@ -8,7 +9,7 @@ from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from cadran.catalog.models import Catalog
-from cadran.config.sources import POLICIES
+from cadran.contracts.registry import ContractRegistry
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import DataOrigin, ExchangeRate, RawListing
 from cadran.normalization.fx import RateTable
@@ -21,16 +22,19 @@ from cadran.storage.schema import (
     ListingObservationRow,
     ListingRow,
     PipelineRunRow,
+    SourceContractRow,
     WatchRow,
 )
 from tests.conftest import NOW
 
+PARTNER = "partner-synthetic"
+
 
 @pytest.fixture
-def session(catalog: Catalog) -> Iterator[Session]:
-    engine = open_database("sqlite:///:memory:")
+def session(catalog: Catalog, contracts: ContractRegistry, tmp_path: Path) -> Iterator[Session]:
+    engine = open_database(f"sqlite:///{(tmp_path / 'storage.db').as_posix()}")
     with Session(engine) as session:
-        repository.sync_sources(session, POLICIES.values())
+        repository.sync_sources(session, contracts.values(), NOW)
         repository.sync_catalog(session, catalog.watches)
         session.add(
             PipelineRunRow(run_uid="run", data_origin="synthetic", mode="local", status="running", started_at=NOW)
@@ -45,8 +49,8 @@ def store(
 ) -> repository.StoredListing:
     raw = RawListing(external_id=identifier, title="Montre Rolex 124060", price_text=price)
     listing = normalize(raw, matcher, RateTable([], max_age_days=5), at.date())
-    source = repository.sync_sources(session, [])["partner_feed"]
-    return repository.save_listing(session, source, 1, listing, at)
+    source = repository.source_row(session, PARTNER)
+    return repository.save_batch(session, source, 1, [listing], at, complete=False).listings[0]
 
 
 def count(session: Session, table: type[Base]) -> int:
@@ -74,7 +78,7 @@ def test_a_second_run_on_the_same_day_updates_the_observation(session: Session, 
 
 
 def test_rates_are_idempotent_and_corrections_replace_them(session: Session) -> None:
-    source = repository.sync_sources(session, [])["ecb"]
+    source = repository.source_row(session, "ecb")
     rate = ExchangeRate(currency="USD", rate_date=NOW.date(), rate=Decimal("1.0695"))
     assert repository.save_rates(session, source, [rate], NOW) == 1
     assert repository.save_rates(session, source, [rate], NOW) == 0
@@ -84,29 +88,32 @@ def test_rates_are_idempotent_and_corrections_replace_them(session: Session) -> 
     assert count(session, ExchangeRateRow) == 1
 
 
-def test_catalogue_and_sources_can_be_synchronised_again(session: Session, catalog: Catalog) -> None:
+def test_catalogue_and_sources_can_be_synchronised_again(
+    session: Session, catalog: Catalog, contracts: ContractRegistry
+) -> None:
     repository.sync_catalog(session, catalog.watches)
-    repository.sync_sources(session, POLICIES.values())
+    repository.sync_sources(session, contracts.values(), NOW + timedelta(days=1))
     assert count(session, WatchRow) == len(catalog.watches)
+    assert count(session, SourceContractRow) == len(contracts)  # nothing changed: no new version
     pilot = session.get(WatchRow, "omega-33210415101002")
     assert pilot is not None
     assert pilot.case_diameter_mm == Decimal("40.85")
 
 
-def test_retention_follows_each_source(session: Session, matcher: CatalogMatcher) -> None:
+def test_retention_follows_each_source(session: Session, matcher: CatalogMatcher, contracts: ContractRegistry) -> None:
     store(session, matcher, NOW - timedelta(days=400), identifier="old")
     store(session, matcher, NOW - timedelta(days=400), identifier="followed")
     store(session, matcher, NOW, identifier="followed")
     session.commit()
-    assert repository.apply_retention(session, NOW) == {"partner_feed": 2}
+    assert repository.apply_retention(session, contracts, NOW) == {PARTNER: 2}
     assert [row.external_id for row in session.scalars(select(ListingRow))] == ["followed"]
     assert count(session, ListingObservationRow) == 1
 
 
 def test_a_listing_can_be_erased_with_its_history(session: Session, matcher: CatalogMatcher) -> None:
     store(session, matcher, NOW)
-    assert repository.delete_listing(session, "partner_feed", "A")
-    assert not repository.delete_listing(session, "partner_feed", "A")
+    assert repository.delete_listing(session, PARTNER, "A")
+    assert not repository.delete_listing(session, PARTNER, "A")
     assert count(session, ListingObservationRow) == 0
 
 
@@ -157,6 +164,6 @@ def test_the_schema_compiles_for_postgresql() -> None:
     )
     Base.metadata.create_all(engine, checkfirst=False)
     ddl = "\n".join(statements)
-    assert ddl.count("CREATE TABLE") == 7
+    assert ddl.count("CREATE TABLE") == len(Base.metadata.tables) == 12
     assert "NUMERIC(14, 2)" in ddl
     assert "TIMESTAMP WITH TIME ZONE" in ddl

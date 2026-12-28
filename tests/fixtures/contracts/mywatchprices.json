@@ -1,0 +1,59 @@
+{
+  "source_id": "mywatchprices",
+  "provider_name": "MyWatchPrices (test)",
+  "provider_country": "FR",
+  "provider_url": "https://mywatchprices.com/",
+  "kind": "listings",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://example.invalid/mywatchprices.csv",
+  "archives": [
+    {
+      "published_on": "2026-01-02",
+      "url": "https://example.invalid/mywatchprices-archive.csv"
+    }
+  ],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Contrat inventé pour les tests, sans valeur",
+      "location": "tests/fixtures/manifest.json",
+      "read_on": "2026-01-01",
+      "method": "synthetic"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "terms_url": "https://mywatchprices.com/presse/",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "price_dated_on",
+    "brand_hint",
+    "reference_hint",
+    "collection_hint",
+    "category_text",
+    "kind_hint",
+    "identity_from_source"
+  ],
+  "price_types": [
+    "retail_list"
+  ],
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}

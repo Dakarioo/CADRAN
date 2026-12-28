@@ -1,0 +1,52 @@
+{
+  "source_id": "ebay",
+  "provider_name": "eBay (test)",
+  "provider_country": "US",
+  "provider_url": "https://www.ebay.fr/",
+  "kind": "listings",
+  "audit_status": "CONDITIONNEL",
+  "access_method": "authenticated_api",
+  "access_url": "https://api.ebay.com/buy/browse/v1/",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Contrat inventé pour les tests, sans valeur",
+      "location": "tests/fixtures/manifest.json",
+      "read_on": "2026-01-01",
+      "method": "synthetic"
+    }
+  ],
+  "license": "eBay API License Agreement",
+  "terms_url": "https://developer.ebay.com/develop/get-started/api-license-agreement",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "condition_text",
+    "country",
+    "listed_at",
+    "category_text"
+  ],
+  "price_types": [
+    "asking",
+    "current_bid"
+  ],
+  "storage_allowed": "granted",
+  "retention_days": 1,
+  "historical_analysis_allowed": "unknown",
+  "price_modeling_allowed": "denied",
+  "public_aggregation_allowed": "denied",
+  "public_display_allowed": "unknown",
+  "redistribution_allowed": "denied",
+  "commercial_use_allowed": "unknown",
+  "attribution_required": true,
+  "attribution": "Source : eBay",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}

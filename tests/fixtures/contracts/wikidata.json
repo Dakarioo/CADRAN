@@ -1,0 +1,41 @@
+{
+  "source_id": "wikidata",
+  "provider_name": "Wikidata (test)",
+  "provider_country": null,
+  "provider_url": "https://www.wikidata.org/",
+  "kind": "metadata",
+  "audit_status": "VALIDÉ",
+  "access_method": "public_api",
+  "access_url": "https://query.wikidata.org/sparql",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Contrat inventé pour les tests, sans valeur",
+      "location": "tests/fixtures/manifest.json",
+      "read_on": "2026-01-01",
+      "method": "synthetic"
+    }
+  ],
+  "license": "CC0 1.0",
+  "terms_url": "https://www.wikidata.org/wiki/Wikidata:Licensing",
+  "allowed_fields": [
+    "brands",
+    "models"
+  ],
+  "price_types": [],
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": false,
+  "attribution": "Source : Wikidata (CC0)",
+  "refresh_interval_days": 1,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}
