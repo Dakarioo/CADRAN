@@ -125,10 +125,13 @@ def test_the_same_pipeline_on_postgresql(settings: Settings, fixture_dir: Path) 
     harness.now = NOW + timedelta(days=1, hours=1)
     assert step(harness.run(), "retention").metrics == {"deleted_observations": {"ebay": 15}}
     with Session(harness.engine) as session:
-        row = session.scalars(
+        # The listing in dollars was seen again the next day: only that observation is left.
+        dollars = session.scalars(
             select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")
-        ).first()
-        assert row is None  # the only price in dollars came from eBay and was one day old
+        ).one()
+        assert dollars.observed_at == harness.now
+        assert dollars.observed_on == harness.now.date()
+        assert (dollars.price_amount, dollars.price_eur) == (Decimal("1250.00"), Decimal("1000.00"))
         rates = session.scalars(select(ExchangeRateRow.rate).where(ExchangeRateRow.currency == "USD")).all()
         assert set(rates) == {Decimal("1.250000"), Decimal("1.000000")}
     harness.engine.dispose()
