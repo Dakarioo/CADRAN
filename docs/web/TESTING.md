@@ -5,7 +5,7 @@
 | Unitaire | Vitest | 129 | Formats, recherche, filtres, tri, comparaison, historique, validation, contrats, choix du relevé, échec de collecte, jetons |
 | Intégration | Vitest, React Testing Library | 41 | Application entière à une adresse, avec les fichiers réels de l'instantané |
 | Scénarios | Playwright, axe-core | 37 | Site construit, dans un navigateur |
-| Workflows | pytest | 11 | Permissions, ordre des étapes, exigence d'une collecte réussie |
+| Workflows | pytest | 13 | Permissions, ordre des étapes, exigence d'une collecte réussie |
 
 ## Données de test
 

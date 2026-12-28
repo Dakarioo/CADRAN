@@ -96,7 +96,13 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
-      - run: npx playwright install --with-deps chromium
+      # Les bibliothèques de Chromium sont déjà sur la machine. Un téléchargement bloqué est abandonné puis relancé.
+      - name: Navigateur des scénarios
+        run: |
+          for attempt in 1 2 3; do
+            timeout 90 npx playwright install --only-shell chromium && exit 0
+          done
+          exit 1
       - run: npm run test:e2e
       - name: Traces des scénarios en échec
         if: failure()

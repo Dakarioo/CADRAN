@@ -98,6 +98,14 @@ def test_a_failed_collection_publishes_nothing() -> None:
     assert "rapport-$id-$attempt" in job("build")
 
 
+@pytest.mark.parametrize("name", ["ci.yml", "pages.yml"])
+def test_a_slow_download_cannot_block_the_site(name: str) -> None:
+    # 28 December 2026: a slow mirror kept the installation of unused fonts busy for a quarter of an hour.
+    text = (WORKFLOWS / name).read_text(encoding="utf-8")
+    assert "--with-deps" not in text
+    assert "timeout 90 npx playwright install" in text
+
+
 def test_the_site_is_tested_before_and_checked_after_its_publication() -> None:
     order = [job("build").index(text) for text in ("prepare-data", "npm test", "run build", "test:e2e", "upload-pages")]
     assert order == sorted(order)
