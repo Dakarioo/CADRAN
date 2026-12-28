@@ -1,0 +1,217 @@
+.lab {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  background: #202220;
+  color: #f7f7f2;
+  padding: 0 3%;
+  min-height: 50px;
+  --accent: #ead5b1;
+}
+.labTitle,
+.switch,
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.labTitle {
+  font-size: 14px;
+  font-weight: 500;
+}
+.labTitle span,
+.switch small {
+  font: 11px var(--mono);
+  color: #ccccc4;
+}
+.labTitle span {
+  border-left: 1px solid #64645d;
+  padding-left: 10px;
+}
+.lab button {
+  color: #d8d8d1;
+  font-size: 13px;
+  gap: 8px;
+  min-height: 38px;
+  padding: 0 12px;
+  border-radius: 4px;
+}
+.lab [aria-pressed="true"] {
+  color: white;
+  background: #40433f;
+}
+.lab [aria-pressed="true"] small {
+  color: #ffe0ac;
+}
+.tools {
+  justify-self: end;
+  gap: 2px;
+}
+.tools button:last-child {
+  border: 1px solid #767970;
+}
+.kit h2 {
+  margin: 50px 0 22px;
+}
+.specimens,
+.samples,
+.kitGrid {
+  gap: 26px;
+}
+.specimens {
+  justify-content: space-between;
+  border: var(--border);
+  padding-left: 4%;
+  flex-wrap: wrap;
+}
+.reverse {
+  padding: 36px 5%;
+  color: var(--bg);
+  background: var(--ink);
+}
+.reverse .mark {
+  color: inherit;
+}
+.swatches,
+.samples {
+  display: flex;
+}
+.swatches.full,
+.samples {
+  flex-wrap: wrap;
+}
+.swatches > div {
+  flex: 1;
+}
+.swatches i {
+  display: block;
+  height: 32px;
+  outline: 1px solid #8886;
+}
+.full > div {
+  flex: 1 0 150px;
+  margin: 6px;
+}
+.full i {
+  height: 80px;
+}
+.full span {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.full strong {
+  font: 14px var(--mono);
+}
+.samples > div {
+  flex: 1 0 230px;
+  font-size: 14px;
+}
+.samples p,
+.samples h3 {
+  margin: 0 0 12px;
+  font-size: 23px;
+}
+.example {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.ok {
+  color: var(--ok);
+}
+.bad {
+  color: var(--error);
+}
+.kitGrid {
+  grid-template-columns: 38% 1fr;
+}
+.kitGrid .card {
+  margin-bottom: 20px;
+}
+.kitGrid .chart {
+  margin: 0;
+}
+.d1 .kitGrid .card,
+.d1 .kitGrid .identity {
+  display: flex;
+  align-items: stretch;
+}
+.d1 .kitGrid .card svg {
+  position: absolute;
+}
+.comparison {
+  width: 94%;
+  margin: 42px auto;
+}
+.comparison h1 {
+  font:
+    500 clamp(36px, 4vw, 68px)/1.08 Plex,
+    sans-serif;
+  letter-spacing: -0.045em;
+}
+.columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+.columns article {
+  border: 1px solid #8885;
+  min-height: auto;
+}
+.open {
+  display: block;
+  width: 100%;
+  text-align: left;
+}
+.open > span {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  justify-content: space-between;
+  padding: 15px 20px;
+  background: var(--primary);
+  color: var(--bg);
+}
+.open:hover > span {
+  background: var(--accent);
+}
+.preview {
+  aspect-ratio: 1200/865;
+  overflow: hidden;
+  pointer-events: none;
+}
+.preview iframe {
+  width: 1200px;
+  height: 865px;
+  transform: scale(var(--scale, 0.3));
+  transform-origin: top left;
+  border: 0;
+}
+.compareBody {
+  padding: clamp(16px, 2vw, 36px);
+}
+.compareBody .logo {
+  min-height: 52px;
+  font-size: 24px;
+}
+.compareBody h2 {
+  margin: 20px 0 0;
+  font-size: 30px;
+  min-height: 2.1em;
+}
+.compareBody dl {
+  margin-top: 18px;
+}
+.compareBody dl > div {
+  display: block;
+  min-height: 105px;
+}
+.compareBody dd {
+  text-align: left;
+}
+.compareBody dt {
+  font: 12px var(--mono);
+  text-transform: uppercase;
+  margin-bottom: 8px;
+}

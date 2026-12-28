@@ -4,9 +4,22 @@ Socle de données pour observer le marché des montres neuves et d'occasion.
 
 [![Vérification](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml)
 
-> **État : Phase 03.** CADRAN suit 10 228 prix de montres **neuves** et 305 résultats de ventes d'au moins 250 000 dollars,
+> **Données de Phase 03.** CADRAN suit 10 228 prix de montres **neuves** et 305 résultats de ventes d'au moins 250 000 dollars,
 > issus de trois sources ouvertes. **Aucun prix d'occasion courant n'est disponible** : il faut l'accord écrit d'un vendeur,
 > et aucun n'a encore été contacté. L'historique durable est local ; aucune base distante n'est en service.
+
+## Phase 04A · Laboratoire d’identité
+
+[Comparer les trois directions](identite/README.md) · [Aperçu](identite/reports/comparaison.jpg) · [Rapport](identite/reports/PHASE_04A_FINAL_REPORT.md)
+
+Le laboratoire React, TypeScript et Vite utilise l’instantané public du 28 décembre 2026. Aucune identité finale n’est
+retenue et aucun site public n’est déployé. Depuis la racine du dépôt avec Node.js et npm, lancer les commandes suivantes.
+
+```powershell
+Set-Location identite/prototypes
+npm ci
+npm run dev -- --open
+```
 
 ## Problématique
 
@@ -59,7 +72,7 @@ Aucun site n'est scrapé. Voir la [stratégie pour l'occasion](docs/partnerships
 - SQLite ou PostgreSQL : migrations, transfert vérifié de l'un à l'autre, sauvegardes chiffrées et essayées.
 - Exécution quotidienne sur GitHub Actions, reprise après interruption, indicateurs de fiabilité.
 
-Ne sont pas développés : estimation de prix, détection d'annonces atypiques, tableau de bord, interface.
+Ne sont pas développés : estimation de prix, détection d'annonces atypiques, site public définitif.
 
 ## Installation
 
@@ -159,7 +172,9 @@ reports/          rapports de phase et preuves
 | 01 | Audit, catalogue, connecteurs, pipeline |
 | 02 | Premiers prix réels, droits, historique, statistiques, automatisation |
 | 03 | Catalogue étendu, transfert vers PostgreSQL, fiabilité, dossiers de partenariat, exports versionnés |
-| 04 | Envoi des demandes, base distante, premier flux d'occasion ; interface de consultation des exports |
+| 04A | Identité visuelle et trois prototypes interactifs locaux |
+| 04B | Après le choix explicite de la direction artistique |
+| Données | Envoi des demandes, base distante et premier flux d'occasion à organiser séparément |
 | Ensuite | Annonces atypiques, puis estimation avec incertitude, si les données le permettent |
 
 ## Licence et crédits
