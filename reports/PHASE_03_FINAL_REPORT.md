@@ -194,9 +194,11 @@ résumé. Constats : [DAILY_RELIABILITY_REPORT.md](../docs/operations/DAILY_RELI
 | 52324463772 | Manuel | Réussite | 26 s | Taux et métadonnées |
 | 52345838535 | Manuel | Réussite | 54 s | 10 229 prix |
 | 52346037519 | Manuel | Réussite | 34 s | État relu, aucun doublon |
-| **52361946991**, version publiée | Manuel | Réussite | 75 s | État relu et migré en `0003`, 33 553 lignes ; 305 ventes ajoutées ; aucun doublon |
+| 52361946991 | Manuel | Réussite | 75 s | État relu et migré en `0003`, 33 553 lignes ; 305 ventes ajoutées ; aucun doublon |
+| **52362657396**, version finale | Manuel | Réussite | 72 s | 41 492 lignes relues ; Galerie des Montres relue avec les règles actuelles ; aucun doublon |
 
-Le dernier passage a exécuté les 506 tests avant de collecter, puis reçu les données en 6,7 secondes.
+Le dernier passage a exécuté les 507 tests avant de collecter, puis traité les données en 10,2 secondes. Ses totaux sont
+identiques à ceux du poste : 61 marques, 10 524 références, 16 dans plusieurs sources.
 
 **Aucune exécution planifiée n'a encore eu lieu.** La première est attendue le 29 décembre 2026 à 06 h 15, heure de Paris.
 La réussite de la planification reste donc à constater.
@@ -347,14 +349,16 @@ cette base. Les mises à jour de sécurité automatiques de GitHub (Dependabot) 
 | Commit de la phase | `eb2f85f`, « feat: expand market coverage and persistent infrastructure » |
 | Auteur | Identité Git déjà configurée, sans co-auteur |
 | Envoi | Sans réécriture d'historique ; commit distant identique au commit local |
-| Vérification | [52361702316](https://github.com/Dakarioo/CADRAN/actions/runs/52361702316), réussie au premier passage |
-| dont lint, types et tests | Réussi, 43 s |
-| dont PostgreSQL 17, migrations, transfert et sauvegardes | Réussi, 63 s |
-| dont vulnérabilités des dépendances | Réussi, 14 s |
-| Actualisation manuelle | [52361946991](https://github.com/Dakarioo/CADRAN/actions/runs/52361946991), réussie |
+| Vérification de ce commit | [52361702316](https://github.com/Dakarioo/CADRAN/actions/runs/52361702316), réussie |
+| Correctif | `b958921`, « fix: read a source again when the matching rules change » |
+| Vérification du correctif | [52362625256](https://github.com/Dakarioo/CADRAN/actions/runs/52362625256), réussie |
+| dont lint, types et tests | Réussi, 75 s |
+| dont PostgreSQL 17, migrations, transfert et sauvegardes | Réussi, 55 s |
+| dont vulnérabilités des dépendances | Réussi, 11 s |
+| Actualisations manuelles | [52361946991](https://github.com/Dakarioo/CADRAN/actions/runs/52361946991) et [52362657396](https://github.com/Dakarioo/CADRAN/actions/runs/52362657396), réussies |
 | Secrets et variables du dépôt | Aucun |
 
-Un second commit, limité à la documentation, consigne ces résultats.
+Un dernier commit, limité à la documentation, consigne ces résultats.
 
 ## 25. Recommandations pour la Phase 04
 

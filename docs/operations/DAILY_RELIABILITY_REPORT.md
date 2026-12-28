@@ -38,6 +38,10 @@ Le troisième passage a relu l'état du deuxième, reconnu les mêmes montres et
 état avec une nouvelle version du schéma. C'est la preuve de l'idempotence entre plusieurs machines, pas d'une conservation
 durable. L'allongement du quatrième vient des tests, plus nombreux, exécutés avant la collecte.
 
+Un cinquième passage manuel, 52362657396, a suivi un correctif : une source lue chaque mois est relue une fois quand les
+règles d'identification changent. Réussite en 72 s, 41 492 lignes relues, aucun doublon, et les mêmes totaux que sur le
+poste.
+
 ## Exécutions sur le poste
 
 `uv run cadran reliability` lit l'historique enregistré : onze exécutions, toutes manuelles.
