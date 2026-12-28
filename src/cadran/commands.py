@@ -1,8 +1,10 @@
 """One function per command. Each one prints for people and returns a process exit code."""
 
 import csv
+import json
 import os
 import sys
+import tempfile
 from argparse import Namespace
 from collections import Counter
 from collections.abc import Iterator
@@ -14,17 +16,23 @@ import httpx
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from cadran.analytics.coverage import coverage_snapshot, identities_by_source, overlaps, source_coverage
 from cadran.analytics.statistics import ScopeType
+from cadran.catalog.candidates import extract_candidates, load_candidates
 from cadran.catalog.models import load_catalog
 from cadran.config.settings import PROJECT_ROOT, Settings
 from cadran.contracts.policy import Use, is_allowed, refusal
 from cadran.contracts.registry import load_contracts
-from cadran.exports.public import build_exports, write_exports
+from cadran.exports.models import EXPORT_NAMES, SCHEMA_VERSION, Envelope
+from cadran.exports.public import build_exports
+from cadran.exports.writer import json_schemas, write_exports, write_files
 from cadran.labels import PRICE_TYPES
 from cadran.matching import evaluation
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import DataOrigin, PriceType
 from cadran.monitoring.health import State, measure_health, to_markdown
+from cadran.monitoring.reliability import measure_reliability
+from cadran.monitoring.reliability import to_markdown as reliability_markdown
 from cadran.pipelines.daily import DailyPipeline
 from cadran.pipelines.fixtures import fixture_settings, fixture_transport, load_manifest
 from cadran.pipelines.report import price_statement, write_report
@@ -33,8 +41,11 @@ from cadran.pipelines.results import RunReport, RunStatus
 from cadran.quality.freshness import measure_freshness
 from cadran.storage import backup
 from cadran.storage.database import current_revision, head_revision, migrate, open_database
+from cadran.storage.inspection import inspect_database
 from cadran.storage.repository import delete_listing, purge_source, sources_with_data, sync_sources
 from cadran.storage.schema import PriceStatisticRow, SourceRow
+from cadran.storage.transfer import to_markdown as transfer_markdown
+from cadran.storage.transfer import transfer
 from cadran.utils.clock import Clock, utc_now
 
 SYNTHETIC_OUTPUT = PROJECT_ROOT / "data" / "exports" / "synthetic"
@@ -47,14 +58,16 @@ _EXIT_CODES = {RunStatus.SUCCESS: EXIT_OK, RunStatus.PARTIAL: EXIT_PARTIAL, RunS
 
 
 @contextmanager
-def _pipeline(settings: Settings, fixtures: Path | None = None) -> Iterator[tuple[DailyPipeline, Settings]]:
+def _pipeline(
+    settings: Settings, fixtures: Path | None = None, output: Path = SYNTHETIC_OUTPUT
+) -> Iterator[tuple[DailyPipeline, Settings]]:
     origin = DataOrigin.REAL
     clock: Clock = utc_now
     transport: httpx.BaseTransport | None = None
     if fixtures is not None:
         manifest = load_manifest(fixtures)
         origin, transport = DataOrigin.SYNTHETIC, fixture_transport(fixtures)
-        settings = fixture_settings(settings, fixtures, SYNTHETIC_OUTPUT)
+        settings = fixture_settings(settings, fixtures, output)
         clock = partial(getattr, manifest, "clock")
     engine = open_database(settings.database_url)
     try:
@@ -112,9 +125,16 @@ def sources(settings: Settings, _arguments: Namespace) -> int:
     return EXIT_OK
 
 
-def catalog(settings: Settings, _arguments: Namespace) -> int:
+def catalog(settings: Settings, arguments: Namespace) -> int:
     content = load_catalog(settings.catalog_path)
-    print(f"{len(content.watches)} références valides")
+    path = settings.catalog_path.with_name("candidates.json")
+    if arguments.write_candidates:
+        with _session(settings) as session:
+            extracted = extract_candidates(
+                session, load_contracts(settings.contracts_dir), content.watches, utc_now().date()
+            )
+        path.write_text(extracted.model_dump_json(indent=1) + "\n", encoding="utf-8", newline="\n")
+    print(f"{len(content.watches)} références vérifiées")
     for brand, count in Counter(watch.brand for watch in content.watches).items():
         print(f"  {brand:<10}{count}")
     print("Champs renseignés :")
@@ -128,6 +148,36 @@ def catalog(settings: Settings, _arguments: Namespace) -> int:
     ):
         known = sum(getattr(watch, field) is not None for watch in content.watches)
         print(f"  {field:<20}{known}/{len(content.watches)}")
+    if path.exists():
+        candidates = load_candidates(path).candidates
+        print(f"{len(candidates)} références candidates, en attente de vérification")
+        for brand, count in Counter(candidate.brand for candidate in candidates).items():
+            print(f"  {brand:<10}{count}")
+    return EXIT_OK
+
+
+def coverage(settings: Settings, arguments: Namespace) -> int:
+    with _session(settings) as session:
+        rows, identities = source_coverage(session), identities_by_source(session)
+        counts = coverage_snapshot(session)
+    shared = overlaps(identities)
+    print(f"{'source':<24}{'annonces':>10}{'montres':>9}{'marques':>9}{'références':>12}{'avec prix':>11}")
+    for row in rows:
+        print(
+            f"{row.source_id:<24}{row.listings:>10}{row.watches:>9}{row.brands:>9}{row.references:>12}{row.priced:>11}"
+        )
+        print("  " + ", ".join(f"{field} {share:.1%}" for field, share in row.filled.items()))
+    for pair in shared:
+        print(f"{' et '.join(pair.sources)} : {pair.brands} marques et {pair.references} références communes")
+    print(", ".join(f"{name} {count}" for name, count in counts.items()))
+    if arguments.json:
+        document = {
+            "counts": counts,
+            "sources": [row.model_dump(mode="json") for row in rows],
+            "overlaps": [pair.model_dump(mode="json") for pair in shared],
+        }
+        text = json.dumps(document, ensure_ascii=False, indent=2) + "\n"
+        arguments.json.write_text(text, encoding="utf-8", newline="\n")
     return EXIT_OK
 
 
@@ -160,6 +210,21 @@ def status(settings: Settings, arguments: Namespace) -> int:
     if arguments.summary:
         _append(arguments.summary, text)
     return EXIT_FAILED if health.state is State.FAILED else EXIT_OK
+
+
+def reliability(settings: Settings, arguments: Namespace) -> int:
+    with _session(settings) as session:
+        report = measure_reliability(
+            session, load_contracts(settings.contracts_dir), settings, utc_now(), days=arguments.days
+        )
+    settings.runs_dir.mkdir(parents=True, exist_ok=True)
+    path = settings.runs_dir / "reliability.json"
+    path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    text = reliability_markdown(report)
+    print(text)
+    if arguments.summary:
+        _append(arguments.summary, text)
+    return EXIT_OK
 
 
 def stats(settings: Settings, _arguments: Namespace) -> int:
@@ -197,21 +262,42 @@ def stats(settings: Settings, _arguments: Namespace) -> int:
 def export(settings: Settings, _arguments: Namespace) -> int:
     contracts, now = load_contracts(settings.contracts_dir), utc_now()
     with _session(settings) as session:
-        health = measure_health(session, contracts, settings, now)
         exports = build_exports(
-            session,
-            contracts,
-            load_catalog(settings.catalog_path),
-            health,
-            now,
-            origin=DataOrigin.REAL,
-            max_age_days=settings.stats_window_days,
+            session, contracts, load_catalog(settings.catalog_path), settings, now, origin=DataOrigin.REAL
         )
         checksums = write_exports(session, exports, settings.exports_dir, now)
     for name, envelope in exports.items():
-        print(f"{name:<18}{envelope.status.value:<13}données au {envelope.data_as_of or 'aucune'}")
+        print(f"{name:<18}{envelope.status.value:<19}données au {envelope.data_as_of or 'aucune'}")
     print(f"{len(checksums)} fichiers écrits dans {settings.exports_dir}")
     return EXIT_OK
+
+
+def export_schemas(settings: Settings, arguments: Namespace) -> int:
+    """Schemas always, examples only once for each version: they prove that old files stay readable."""
+    directory = PROJECT_ROOT / "schemas" / "exports" / SCHEMA_VERSION
+    write_files(json_schemas(), directory)
+    missing = [name for name in EXPORT_NAMES if not (directory / f"{name}.example.json").exists()]
+    if missing:
+        with tempfile.TemporaryDirectory(prefix="cadran-examples-", ignore_cleanup_errors=True) as folder:
+            exports = _synthetic_exports(settings, arguments.fixtures, Path(folder))
+        write_files(
+            {f"{name}.example.json": exports[name].model_dump_json(indent=2) + "\n" for name in missing}, directory
+        )
+    print(f"Schémas {SCHEMA_VERSION} à jour, {len(missing)} exemples écrits dans {directory}")
+    return EXIT_OK
+
+
+def _synthetic_exports(settings: Settings, fixtures: Path, folder: Path) -> dict[str, Envelope]:
+    with _pipeline(settings, fixtures, folder) as (pipeline, effective):
+        pipeline.run()
+    engine = open_database(effective.database_url)
+    try:
+        with Session(engine) as session:
+            contracts, catalog = load_contracts(effective.contracts_dir), load_catalog(settings.catalog_path)
+            now = load_manifest(fixtures).clock
+            return build_exports(session, contracts, catalog, effective, now, origin=DataOrigin.SYNTHETIC)
+    finally:
+        engine.dispose()
 
 
 # --- Erasing
@@ -279,6 +365,53 @@ def db_share_check(settings: Settings, arguments: Namespace) -> int:
     return EXIT_OK
 
 
+def db_check(settings: Settings, _arguments: Namespace) -> int:
+    found = inspect_database(settings.database_url)
+    place = "distante" if found.is_remote else "locale"
+    print(f"{found.backend} {found.server_version}, {place}, révision {found.revision or 'absente'}")
+    if found.is_encrypted is not None:
+        print(f"connexion chiffrée : {'oui' if found.is_encrypted else 'non'}")
+    print(", ".join(f"{table} {count}" for table, count in found.rows.items()))
+    print(
+        f"{found.run_days} jours d'exécution, observations du {found.first_observation} au {found.last_observation}, "
+        f"{found.dangling_references} références orphelines"
+    )
+    for problem in found.problems:
+        print(f"À corriger : {problem}", file=sys.stderr)
+    return EXIT_FAILED if found.problems else EXIT_OK
+
+
+def db_transfer(settings: Settings, arguments: Namespace) -> int:
+    report = transfer(
+        settings.database_url,
+        _target(arguments.to),
+        load_contracts(settings.contracts_dir),
+        utc_now,
+        backups_dir=settings.backups_dir,
+        journal=settings.backups_dir / backup.JOURNAL,
+        keep_days=settings.backup_retention_days,
+    )
+    settings.runs_dir.mkdir(parents=True, exist_ok=True)
+    path = settings.runs_dir / f"transfer-{report.started_at:%Y%m%dT%H%M%SZ}.json"
+    path.write_text(report.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
+    text = transfer_markdown(report)
+    path.with_suffix(".md").write_text(text, encoding="utf-8", newline="\n")
+    print(text)
+    return EXIT_OK if report.is_complete else EXIT_FAILED
+
+
+def _target(value: str) -> str:
+    """The URL, or the variable that holds it: this keeps a password out of the shell history."""
+    target = os.environ.get(value[1:], "") if value.startswith("$") else value
+    if not target:
+        raise backup.BackupError("no target database")
+    return target
+
+
+def _passphrase(settings: Settings) -> str | None:
+    return settings.backup_passphrase.get_secret_value() if settings.backup_passphrase else None
+
+
 def db_downgrade(settings: Settings, arguments: Namespace) -> int:
     if not arguments.yes:
         print("Rien n'a été modifié. Sauvegarder la base, puis ajouter --yes.", file=sys.stderr)
@@ -288,6 +421,11 @@ def db_downgrade(settings: Settings, arguments: Namespace) -> int:
 
 
 def backup_create(settings: Settings, _arguments: Namespace) -> int:
+    _create_backup(settings)
+    return EXIT_OK
+
+
+def _create_backup(settings: Settings) -> Path:
     manifest = backup.create_backup(
         settings.database_url,
         settings.backups_dir,
@@ -295,31 +433,47 @@ def backup_create(settings: Settings, _arguments: Namespace) -> int:
         utc_now(),
         keep_days=settings.backup_retention_days,
         pg_bin=settings.pg_bin_dir,
+        passphrase=_passphrase(settings),
     )
-    backup.verify_backup(settings.backups_dir / manifest.file, pg_bin=settings.pg_bin_dir)
-    print(f"{manifest.file} : {manifest.size_bytes} octets, vérifiée, à supprimer après le {manifest.expires_on}")
-    return EXIT_OK
+    path = settings.backups_dir / manifest.file
+    backup.verify_backup(path, pg_bin=settings.pg_bin_dir, passphrase=_passphrase(settings))
+    kind = "chiffrée, vérifiée" if manifest.is_encrypted else "non chiffrée, vérifiée"
+    print(f"{manifest.file} : {manifest.size_bytes} octets, {kind}, à supprimer après le {manifest.expires_on}")
+    return path
+
+
+def backup_run(settings: Settings, arguments: Namespace) -> int:
+    """The command to schedule. Expired backups go only after a new one was verified."""
+    path = _create_backup(settings)
+    if ".sqlite" in path.suffixes:
+        report = backup.rehearse_restore(
+            path,
+            load_contracts(settings.contracts_dir),
+            utc_now(),
+            journal=settings.backups_dir / backup.JOURNAL,
+            passphrase=_passphrase(settings),
+        )
+        print(f"Restauration essayée : {sum(report.rows.values())} lignes relues")
+    else:
+        print("Restauration à essayer dans une base vide : cadran backup restore")
+    return backup_prune(settings, arguments)
 
 
 def backup_verify(settings: Settings, arguments: Namespace) -> int:
-    manifest = backup.verify_backup(arguments.file, pg_bin=settings.pg_bin_dir)
+    manifest = backup.verify_backup(arguments.file, pg_bin=settings.pg_bin_dir, passphrase=_passphrase(settings))
     print(f"{manifest.file} : intègre, {sum(manifest.rows.values())} lignes, révision {manifest.revision}")
     return EXIT_OK
 
 
 def backup_restore(settings: Settings, arguments: Namespace) -> int:
-    target = arguments.to
-    if target.startswith("$"):  # keeps a password out of the shell history
-        target = os.environ.get(target[1:], "")
-    if not target:
-        raise backup.BackupError("no target database")
     report = backup.restore_backup(
         arguments.file,
-        target,
+        _target(arguments.to),
         load_contracts(settings.contracts_dir),
         utc_now(),
         journal=settings.backups_dir / backup.JOURNAL,
         pg_bin=settings.pg_bin_dir,
+        passphrase=_passphrase(settings),
     )
     print(
         f"{sum(report.rows.values())} lignes restaurées, {report.replayed_deletions} annonces effacées de nouveau, "

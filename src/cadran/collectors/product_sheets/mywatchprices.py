@@ -3,7 +3,7 @@
 from datetime import date, datetime
 
 from cadran.collectors.base import HttpFetcher
-from cadran.collectors.product_sheets.reader import Row, collect, read_rows, required_text
+from cadran.collectors.product_sheets.reader import Row, collect, millimetres, read_rows, required_text
 from cadran.models import CollectedListings, ItemKind, PriceType, RawListing
 
 COLUMNS = frozenset({"marque", "modele", "collection", "reference", "prix_public_eur", "prix_public_verifie", "fiche"})
@@ -18,7 +18,7 @@ class MyWatchPricesCollector:
         """Read the current file, or an earlier edition when ``url`` names one."""
         payload = self._http.request("GET", url or self._url).content
         rows = read_rows(payload, source="MyWatchPrices", delimiter=";", required=COLUMNS)
-        return collect(rows, to_raw_listing, at)
+        return collect(rows, to_raw_listing, at, payload=payload)
 
 
 def to_raw_listing(row: Row) -> RawListing:
@@ -38,4 +38,6 @@ def to_raw_listing(row: Row) -> RawListing:
         category_text=row.get("style") or None,
         kind_hint=ItemKind.WATCH,
         identity_from_source=True,
+        gtin=row.get("ean") or None,
+        case_diameter_mm=millimetres(row, "diametre_mm"),
     )

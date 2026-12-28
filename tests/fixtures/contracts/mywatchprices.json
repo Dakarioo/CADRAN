@@ -37,7 +37,9 @@
     "collection_hint",
     "category_text",
     "kind_hint",
-    "identity_from_source"
+    "identity_from_source",
+    "gtin",
+    "case_diameter_mm"
   ],
   "price_types": [
     "retail_list"
@@ -55,5 +57,6 @@
   "refresh_interval_days": 1,
   "last_verified_at": "2026-01-01",
   "expires_at": null,
-  "notes": null
+  "notes": null,
+  "coverage_limits": "Assortiment inventé pour les tests."
 }

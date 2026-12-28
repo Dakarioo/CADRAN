@@ -5,6 +5,7 @@
 ```bash
 uv run cadran status      # état de chaque source ; code de sortie 1 si une source est en échec
 uv run cadran freshness   # âge des données
+uv run cadran reliability # historique : réussites, durées, volumes, déclenchements
 ```
 
 | Sortie | Contenu | Lecteur |
@@ -12,6 +13,7 @@ uv run cadran freshness   # âge des données
 | `reports/runs/<date>-<id>.md` et `.json` | Une exécution : étapes, volumes, anomalies, fraîcheur | Humain, programme |
 | `reports/runs/status.json` | État complet, avec alertes | Programme |
 | `data/exports/public/pipeline_status.json` | Même état, sans les alertes | Futur site |
+| `reports/runs/reliability.json` | Indicateurs de fiabilité sur 30 jours | Programme |
 | Résumé de l'exécution GitHub | Rapport et état | Humain |
 
 ## États d'une source
@@ -52,10 +54,17 @@ marque et référence, il est élevé par construction.
 | `no_record` | Réponse vide | `degraded`, aucune disparition déduite |
 | `collection_shrunk` | Moins de la moitié des annonces attendues | `degraded`, aucune disparition déduite |
 | `collection_truncated` | Quota atteint ou pages restantes | `degraded`, aucune disparition déduite |
+| `collection_grew` | Plus de 1,5 fois le volume habituel | `degraded` |
+| `source_schema_changed` | Colonnes ajoutées ou retirées | `degraded` |
 | `too_many_unmatched` | Plus de la moitié des montres sans identité | Signalé au rapport |
 | `price_jump` | Prix modifié de plus de 40 % | Signalé au rapport, valeur conservée |
 
 Une anomalie est signalée, jamais corrigée en silence.
+
+## Fiabilité dans le temps
+
+L'état dit ce qui se passe aujourd'hui, `cadran reliability` ce qui s'est passé depuis 30 jours. Mesures, seuils et
+constats : [DAILY_RELIABILITY_REPORT.md](DAILY_RELIABILITY_REPORT.md).
 
 ## Alertes
 
@@ -63,7 +72,7 @@ Après trois échecs consécutifs d'une source, l'alerte figure dans `cadran sta
 GitHub. L'exécution GitHub est alors en échec, ce qui déclenche la notification standard de GitHub. Aucun service externe
 n'est utilisé.
 
-## État réel au 28 décembre 2026, base locale
+## État réel au 28 décembre 2026, base locale, Phase 02
 
 | Source | État | Dernier relevé |
 |---|---|---|

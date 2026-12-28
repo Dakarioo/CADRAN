@@ -164,6 +164,6 @@ def test_the_schema_compiles_for_postgresql() -> None:
     )
     Base.metadata.create_all(engine, checkfirst=False)
     ddl = "\n".join(statements)
-    assert ddl.count("CREATE TABLE") == len(Base.metadata.tables) == 12
+    assert ddl.count("CREATE TABLE") == len(Base.metadata.tables) == 13
     assert "NUMERIC(14, 2)" in ddl
     assert "TIMESTAMP WITH TIME ZONE" in ddl

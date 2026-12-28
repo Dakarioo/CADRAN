@@ -12,7 +12,9 @@ from enum import StrEnum
 
 from pydantic import BaseModel, ConfigDict
 
-METHOD_VERSION = "1"
+METHOD_VERSION = "2"
+"""Version 2 adds dispersion and the category, country and condition perimeters. The values of version 1
+are computed in the same way in version 2: a series may go through both."""
 CENT = Decimal("0.01")
 RATIO = Decimal("0.0001")
 CHANGE_TOLERANCE = {7: 2, 30: 5}
@@ -24,6 +26,9 @@ class ScopeType(StrEnum):
     BRAND = "brand"
     MODEL = "model"
     REFERENCE = "reference"
+    CATEGORY = "category"
+    COUNTRY = "country"
+    CONDITION = "condition"
 
 
 class StatisticStatus(StrEnum):
@@ -39,7 +44,10 @@ class PricePoint(BaseModel):
     listing_id: int
     brand: str
     collection: str | None
-    reference_key: str
+    reference_key: str | None
+    category: str | None = None
+    country: str | None = None
+    condition: str | None = None
     day: date
     price_eur: Decimal
     amount: Decimal
@@ -63,6 +71,8 @@ class Statistic(BaseModel):
     q3_eur: Decimal | None = None
     max_eur: Decimal | None = None
     iqr_eur: Decimal | None = None
+    dispersion: Decimal | None = None
+    """Interquartile range divided by the median: comparable between cheap and expensive brands."""
     change_7d: Decimal | None = None
     change_7d_listings: int = 0
     change_30d: Decimal | None = None
@@ -82,7 +92,7 @@ def compute(
 ) -> list[Statistic]:
     """Statistics of every perimeter found in the sample.
 
-    Brands and models below the threshold are listed as ``insufficient_data``, without any value.
+    Perimeters below the threshold are listed as ``insufficient_data``, without any value.
     References are listed only above it: most of them have a single price, by nature.
     """
     history: dict[int, list[PricePoint]] = defaultdict(list)
@@ -108,10 +118,19 @@ def compute(
 
 
 def _scopes(point: PricePoint) -> list[tuple[ScopeType, str]]:
-    scopes = [(ScopeType.ALL, "*"), (ScopeType.BRAND, point.brand)]
-    if point.collection:
-        scopes.append((ScopeType.MODEL, f"{point.brand}|{point.collection}"))
-    return [*scopes, (ScopeType.REFERENCE, f"{point.brand}|{point.reference_key}")]
+    """A watch whose reference, category, country or condition is unknown is left out of that perimeter."""
+    optional = {
+        ScopeType.MODEL: point.collection and f"{point.brand}|{point.collection}",
+        ScopeType.REFERENCE: point.reference_key and f"{point.brand}|{point.reference_key}",
+        ScopeType.CATEGORY: point.category,
+        ScopeType.COUNTRY: point.country,
+        ScopeType.CONDITION: point.condition,
+    }
+    return [
+        (ScopeType.ALL, "*"),
+        (ScopeType.BRAND, point.brand),
+        *((scope, key) for scope, key in optional.items() if key),
+    ]
 
 
 def _describe(
@@ -139,13 +158,14 @@ def _describe(
             "iqr_eur": q3 - q1,
         }
         values = {name: _rounded(value, CENT) for name, value in values.items()}
+        values["dispersion"] = _rounded((q3 - q1) / median, RATIO)
     changes = {days: _changes(group, as_of, days) if with_changes else [] for days in CHANGE_TOLERANCE}
     return Statistic(
         scope_type=scope_type,
         scope_key=scope_key,
         status=StatisticStatus.OK if values else StatisticStatus.INSUFFICIENT_DATA,
         listings=len(latest),
-        references=len({(point.brand, point.reference_key) for point in latest}),
+        references=len({(point.brand, point.reference_key) for point in latest if point.reference_key}),
         observations=sum(point.day > start for series in group for point in series),
         window_days=window_days,
         last_observed_on=max(point.day for point in latest),

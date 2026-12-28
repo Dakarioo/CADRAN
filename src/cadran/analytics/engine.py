@@ -40,10 +40,10 @@ def refresh_statistics(
                 refused[source.code] = reason
             continue
         session.execute(statement.where(PriceStatisticRow.as_of == as_of))
-        for price_type in _price_types(session, source.id):
+        for price_type in price_types(session, source.id):
             is_transaction = price_type in TRANSACTION_TYPES
             window = transaction_window_days if is_transaction else window_days
-            points = _price_points(session, source.id, price_type, as_of, max(window, LONGEST_CHANGE_DAYS))
+            points = price_points(session, source.id, price_type, as_of, max(window, LONGEST_CHANGE_DAYS))
             statistics = compute(
                 points,
                 as_of=as_of,
@@ -70,7 +70,7 @@ def refresh_statistics(
     return {**metrics, "refused": refused} if refused else metrics
 
 
-def _price_types(session: Session, source_id: int) -> list[PriceType]:
+def price_types(session: Session, source_id: int) -> list[PriceType]:
     found = session.scalars(
         select(ListingObservationRow.price_type)
         .join(ListingRow, ListingRow.id == ListingObservationRow.listing_id)
@@ -80,10 +80,13 @@ def _price_types(session: Session, source_id: int) -> list[PriceType]:
     return sorted({PriceType(value) for value in found} - UNUSABLE_TYPES)
 
 
-def _price_points(
+def price_points(
     session: Session, source_id: int, price_type: PriceType, as_of: date, depth_days: int
 ) -> list[PricePoint]:
-    """Complete watches with a known identity and a price in euros. A withdrawn listing is left out."""
+    """Complete watches of a known brand, with a price in euros. A withdrawn listing is left out.
+
+    Every offer kept here has a reference as well; a sale may lack one.
+    """
     observed = ListingObservationRow.observed_on
     # A sale is dated by the sale, not by the day CADRAN read it.
     day = func.coalesce(ListingObservationRow.price_dated_on, observed) if price_type in TRANSACTION_TYPES else observed
@@ -93,6 +96,9 @@ def _price_points(
             ListingRow.brand,
             ListingRow.collection,
             ListingRow.reference_key,
+            ListingRow.category,
+            ListingRow.country,
+            ListingRow.condition_grade,
             ListingObservationRow.observed_on,
             ListingObservationRow.price_dated_on,
             ListingObservationRow.price_eur,
@@ -104,7 +110,7 @@ def _price_points(
             ListingRow.source_id == source_id,
             ListingRow.item_kind == ItemKind.WATCH.value,
             ListingRow.state != ListingState.REMOVED.value,
-            ListingRow.reference_key.is_not(None),
+            ListingRow.brand.is_not(None),
             ListingObservationRow.price_type == price_type.value,
             ListingObservationRow.price_eur.is_not(None),
             day > as_of - timedelta(days=depth_days),
@@ -118,6 +124,9 @@ def _price_points(
             brand=row.brand,
             collection=row.collection,
             reference_key=row.reference_key,
+            category=row.category,
+            country=row.country,
+            condition=row.condition_grade,
             day=(row.price_dated_on or row.observed_on) if is_transaction else row.observed_on,
             price_eur=row.price_eur,
             amount=row.price_amount,

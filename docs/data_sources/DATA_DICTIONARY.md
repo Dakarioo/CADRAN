@@ -42,6 +42,12 @@ Tous les horodatages sont en UTC.
 | `category_text` | texte | Catégorie donnée par la source |
 | `brand`, `collection`, `reference_key`, `reference_display` | texte | Identité retenue ; nulle si elle n'est pas établie |
 | `identity_origin` | liste | `catalog` si elle vient du catalogue, `source` si la source est une base de produits |
+| `gtin` | texte | Code-barres donné par la source, clé de contrôle vérifiée. Indice seulement : un même code peut couvrir plusieurs références |
+| `case_diameter_mm` | décimal | Diamètre donné par la source |
+| `category` | liste | Style normalisé, si la source en donne un : `dress`, `casual`, `diver`, `chronograph`, `pilot`, `field`, `sport`, `digital` |
+| `condition_grade` | liste | État normalisé (`new`, `unworn`, `very_good`, `good`, `fair`, `for_parts`), selon la correspondance déclarée par le fournisseur ; le texte d'origine reste dans `raw_condition` |
+| `production_year` | entier | Année donnée par la source |
+| `has_box`, `has_papers` | booléen | Boîte et papiers ; nul si la source ne le dit pas |
 
 | `item_kind` | Sens |
 |---|---|
@@ -95,11 +101,12 @@ prix n'est ni une enchère en cours ni une mise à prix, et si un montant en eur
 |---|---|---|
 | `as_of`, `computed_at`, `method_version` | date, date, texte | Jour décrit, instant du calcul, version de la méthode |
 | `price_type` | liste | Une seule nature de prix par ligne |
-| `scope_type`, `scope_key` | liste, texte | `all`, `brand`, `model` ou `reference`, et sa valeur |
+| `scope_type`, `scope_key` | liste, texte | `all`, `brand`, `model`, `reference`, `category`, `country` ou `condition`, et sa valeur |
 | `status` | liste | `ok` ou `insufficient_data` |
 | `listings`, `references`, `observations` | entier | Montres comptées une fois, références distinctes, relevés dans la fenêtre |
 | `window_days`, `last_observed_on` | entier, date | Fenêtre appliquée, dernier relevé utilisé |
 | `min_eur`, `q1_eur`, `median_eur`, `q3_eur`, `max_eur`, `iqr_eur` | décimal | Valeurs en euros ; nulles sous le seuil |
+| `dispersion` | décimal | Écart interquartile divisé par la médiane |
 | `change_7d`, `change_30d` | décimal | Médiane des variations, 0,05 pour +5 % ; nulle si le recul manque |
 | `change_7d_listings`, `change_30d_listings` | entier | Montres comparées aux deux dates |
 
@@ -110,6 +117,16 @@ prix n'est ni une enchère en cours ni une mise à prix, et si un montant en eur
 | `providers` | Nom, pays et site de chaque fournisseur |
 | `source_contracts` | Chaque version appliquée d'un contrat : termes complets, empreinte, dates d'effet |
 | `publications` | Chaque jeu d'exports : date, date des données, empreinte des fichiers |
+
+## Exécutions (`pipeline_runs`)
+
+| Champ | Type | Définition |
+|---|---|---|
+| `run_uid`, `started_at`, `finished_at` | texte, date, date | Identité et durée |
+| `trigger` | liste | `schedule`, `workflow_dispatch`, `local` ; `unknown` avant la Phase 03 |
+| `status` | liste | `running`, `success`, `partial`, `failed`, `aborted` |
+| `data_origin` | liste | `real` ou `synthetic` : une base ne contient qu'une origine |
+| `steps`, `metrics` | JSON | Résultat de chaque étape, volumes, couverture |
 
 ## Taux de change (`exchange_rates`)
 
@@ -135,6 +152,8 @@ prix n'est ni une enchère en cours ni une mise à prix, et si un montant en eur
 | `price_jump` | alerte | Variation supérieure à 40 % depuis la dernière observation |
 | `possible_duplicate` | alerte | Même titre, même prix, même pays sous des identifiants différents |
 | `too_many_unmatched` | alerte | Plus de 50 % des montres sans identité établie |
+| `source_schema_changed` | alerte | Colonnes ajoutées ou retirées par la source |
+| `collection_grew` | alerte | Plus de 1,5 fois le volume habituel |
 | `no_record`, `collection_truncated` | alerte | Source vide, ou collecte arrêtée avant la fin |
 | `collection_shrunk` | erreur | Moins de la moitié des annonces attendues ; aucune disparition n'est déduite |
 | `price_format_assumed` | information | « 1.234 » lu comme 1234 |

@@ -43,7 +43,7 @@ _CONVERSION_ISSUES = {
 
 
 def is_usable(listing: NormalizedListing) -> bool:
-    """A complete watch, whose reference is known, with a price in euros that means something.
+    """A complete watch, of known identity, with a price in euros that means something.
 
     A running auction is left out: its current bid says nothing about the final price.
     """
@@ -89,12 +89,27 @@ def check_listing(
     if listing.match.reason in ("brand_conflict", "several_references", "second_reference_not_in_catalog"):
         report("reference_inconsistent", Severity.WARNING, f"référence incohérente : {listing.match.reason}")
 
-    amount, previous = listing.price.amount, stored.previous_price
-    if amount and previous and listing.price.currency == stored.previous_currency:
-        change = abs(amount - previous) / previous
-        if change > Decimal(str(price_jump_ratio)):
-            report("price_jump", Severity.WARNING, f"variation de {change:.0%} depuis la dernière observation")
+    change = price_change(listing, stored)
+    if change is not None and change > Decimal(str(price_jump_ratio)):
+        report("price_jump", Severity.WARNING, f"variation de {change:.0%} depuis la dernière observation")
     return issues
+
+
+def price_change(listing: NormalizedListing, stored: StoredListing) -> Decimal | None:
+    """Relative change since the previous observation, in the same currency."""
+    amount, previous = listing.price.amount, stored.previous_price
+    if not amount or not previous or listing.price.currency != stored.previous_currency:
+        return None
+    return abs(amount - previous) / previous
+
+
+def check_columns(former: Sequence[str] | None, columns: Sequence[str], *, source_code: str) -> list[Issue]:
+    """A source that changed the columns of its file. The columns CADRAN needs are checked by the connector."""
+    added, removed = sorted(set(columns) - set(former or ())), sorted(set(former or ()) - set(columns))
+    if not former or not (added or removed):
+        return []
+    message = f"colonnes ajoutées : {', '.join(added) or 'aucune'} ; retirées : {', '.join(removed) or 'aucune'}"
+    return [Issue(rule="source_schema_changed", severity=Severity.WARNING, message=message, source_code=source_code)]
 
 
 def check_batch(
@@ -104,6 +119,7 @@ def check_batch(
     *,
     source_code: str,
     max_unmatched_ratio: float,
+    max_batch_ratio: float,
     truncated: bool = False,
 ) -> list[Issue]:
     issues = [
@@ -154,8 +170,17 @@ def check_batch(
                 source_code=source_code,
             )
         )
+    if stored.expected and len(listings) > max_batch_ratio * stored.expected:
+        issues.append(
+            Issue(
+                rule="collection_grew",
+                severity=Severity.WARNING,
+                message=f"{len(listings)} annonces reçues pour {stored.expected} attendues",
+                source_code=source_code,
+            )
+        )
     watches = [listing for listing in listings if listing.classification.kind is ItemKind.WATCH]
-    unmatched = sum(listing.identity is None for listing in watches)
+    unmatched = sum(not listing.has_reference for listing in watches)
     if watches and unmatched / len(watches) > max_unmatched_ratio:
         issues.append(
             Issue(

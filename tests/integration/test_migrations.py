@@ -64,14 +64,14 @@ def test_a_new_database_has_the_schema_of_the_models(url: str) -> None:
     with engine.connect() as connection:
         assert compare_metadata(MigrationContext.configure(connection), Base.metadata) == []
     engine.dispose()
-    assert current_revision(url) == head_revision() == "0002"
+    assert current_revision(url) == head_revision() == "0003"
 
 
 def test_a_phase_01_database_is_recognised_and_loses_nothing(url: str) -> None:
     as_left_by_phase_01(url)
     before = counts(url)
     assert current_revision(url) == "0001"
-    assert migrate(url) == "0002"
+    assert migrate(url) == "0003"
     assert counts(url) == before == {"sources": 1, "pipeline_runs": 1, "listings": 1, "listing_observations": 1}
     engine = create_engine(url)
     with engine.connect() as connection:
@@ -84,7 +84,7 @@ def test_migrating_again_changes_nothing(url: str) -> None:
     as_left_by_phase_01(url)
     migrate(url)
     before = counts(url)
-    assert migrate(url) == "0002"
+    assert migrate(url) == "0003"
     assert counts(url) == before
 
 
@@ -97,7 +97,7 @@ def test_going_back_keeps_the_phase_01_data(url: str) -> None:
     engine = create_engine(url)
     assert "listing_events" not in inspect(engine).get_table_names()
     engine.dispose()
-    assert migrate(url) == "0002"
+    assert migrate(url) == "0003"
     assert counts(url) == before
 
 

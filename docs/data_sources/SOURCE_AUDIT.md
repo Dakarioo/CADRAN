@@ -8,6 +8,13 @@ Ce document décrit des conditions contractuelles, il ne constitue pas un avis j
 > [PHASE_02_SOURCE_RESEARCH.md](PHASE_02_SOURCE_RESEARCH.md). Les droits s'expriment désormais dans des contrats, qui
 > remplacent les manifestes de partenaires : voir [DATA_LICENSE_POLICY.md](DATA_LICENSE_POLICY.md).
 
+> **Mise à jour, Phase 03.** Une troisième source ouverte est en service :
+> [MostExpensiveWatches](https://mostexpensivewatches.net/terms), 305 résultats d'enchères et de ventes d'au moins
+> 250 000 dollars, CC BY 4.0 [V]. Contrôle : 16 lots tirés au hasard, 16 montants identiques aux pages des maisons de vente.
+> ALT/FNDATA affiche des jeux gratuits par marque, mais leur contrat ne se lit qu'avec un compte AWS : statut inchangé.
+> Euromontres (Licence Ouverte 2.0) sert à la validation du rapprochement, pas aux prix. Voies étudiées :
+> [SECOND_HAND_DATA_STRATEGY.md](../partnerships/SECOND_HAND_DATA_STRATEGY.md).
+
 ## Lecture
 
 Chaque affirmation importante porte son niveau de preuve.

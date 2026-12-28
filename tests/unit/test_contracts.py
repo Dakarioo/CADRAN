@@ -25,7 +25,7 @@ def altered(contract: SourceContract, **changes: object) -> SourceContract:
 
 def test_the_contracts_in_force(real: ContractRegistry) -> None:
     allowed = {code for code, contract in real.items() if is_allowed(contract, Use.COLLECT, TODAY)}
-    assert allowed == {"ecb", "wikidata", "mywatchprices", "galerie_des_montres"}
+    assert allowed == {"ecb", "wikidata", "mywatchprices", "galerie_des_montres", "mostexpensivewatches"}
     assert set(CONNECTORS) - {"partner_feed"} <= set(real)
     for contract in real.values():
         assert all(evidence.method != "synthetic" for evidence in contract.permission_evidence)

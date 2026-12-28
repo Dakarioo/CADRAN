@@ -6,6 +6,8 @@ from enum import StrEnum
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, Field
 
+from cadran.normalization.attributes import ConditionGrade
+
 
 class DataOrigin(StrEnum):
     """Real and synthetic data never share a database."""
@@ -30,13 +32,17 @@ class PriceType(StrEnum):
     HAMMER = "hammer"
     """Winning bid, buyer's fees excluded."""
     HAMMER_WITH_FEES = "hammer_with_fees"
+    AUCTION_RESULT = "auction_result"
+    """Winning bid whose source does not say whether the buyer's fees are included."""
     SOLD = "sold"
     """Transaction confirmed by its source, outside auctions."""
     PROVIDER_ESTIMATE = "provider_estimate"
 
 
 # Prices that describe an outcome. They are dated by their event, not by the day of collection.
-TRANSACTION_TYPES = frozenset({PriceType.HAMMER, PriceType.HAMMER_WITH_FEES, PriceType.SOLD})
+TRANSACTION_TYPES = frozenset({PriceType.HAMMER, PriceType.HAMMER_WITH_FEES, PriceType.AUCTION_RESULT, PriceType.SOLD})
+# Prices of new watches. They are never compared with a pre-owned price as if the watch were the same.
+RETAIL_TYPES = frozenset({PriceType.RETAIL_LIST, PriceType.RETAIL_OFFER})
 # Never used in statistics: neither an offer nor an outcome.
 UNUSABLE_TYPES = frozenset({PriceType.CURRENT_BID, PriceType.STARTING_PRICE})
 
@@ -124,6 +130,14 @@ class RawListing(FrozenModel):
     identity_from_source: bool = False
     """The source is a product database: its brand and manufacturer reference can be trusted."""
     status_hint: ListingState | None = None
+    gtin: str | None = None
+    """Barcode stated by the source. Evidence only: sellers sometimes give one code to several references."""
+    case_diameter_mm: Decimal | None = Field(default=None, gt=10, lt=70)
+    production_year: int | None = Field(default=None, ge=1850, le=2100)
+    has_box: bool | None = None
+    has_papers: bool | None = None
+    condition_hint: ConditionGrade | None = None
+    """Condition read with the scale of the supplier. The words of the supplier stay in ``condition_text``."""
 
 
 class ExchangeRate(FrozenModel):
@@ -155,3 +169,7 @@ class CollectedListings(FrozenModel):
     """Records left out because they repeat another one exactly."""
     fetched_at: datetime
     truncated: bool = False
+    columns: tuple[str, ...] = ()
+    """Columns of the file that was read: a change is reported before it becomes a silent loss."""
+    content_hash: str | None = None
+    """Tells a source that answers without publishing anything new."""

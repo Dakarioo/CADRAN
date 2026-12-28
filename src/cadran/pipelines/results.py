@@ -20,6 +20,8 @@ class RunStatus(StrEnum):
     SUCCESS = "success"
     PARTIAL = "partial"
     FAILED = "failed"
+    ABORTED = "aborted"
+    """The process was killed before the end of the run."""
 
 
 class StepResult(BaseModel):
@@ -41,6 +43,7 @@ class RunReport(BaseModel):
     run_uid: str
     data_origin: DataOrigin
     mode: str
+    trigger: str = "unknown"
     status: RunStatus
     started_at: datetime
     finished_at: datetime
@@ -50,6 +53,7 @@ class RunReport(BaseModel):
     listings: dict[str, int]
     price_types: dict[str, int] = {}
     issues: dict[str, int]
+    coverage: dict[str, int] = {}
     freshness: tuple[Freshness, ...]
 
     @property

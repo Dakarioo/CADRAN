@@ -2,7 +2,8 @@ from pathlib import Path
 
 import pytest
 
-from cadran.matching.evaluation import EvaluationError, LabelledTitle, evaluate, read_annotations
+from cadran.config.settings import PROJECT_ROOT
+from cadran.matching.evaluation import SAMPLE_COLUMNS, EvaluationError, LabelledTitle, evaluate, read_annotations
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import ItemKind
 
@@ -45,12 +46,25 @@ def test_the_category_is_used_and_measured(matcher: CatalogMatcher) -> None:
 
 def test_annotation_files(tmp_path: Path, matcher: CatalogMatcher) -> None:
     path = tmp_path / "annotations.csv"
-    header = "source,external_id,title,category,url,expected_kind,expected_watch_id,comment\n"
-    path.write_text(header + f"s,1,Omega,,,watch,{OMEGA},\ns,2,Cadran,,,part,none,\n", encoding="utf-8")
+    # The empty sheet given in the documentation is the one the program reads.
+    header = (PROJECT_ROOT / "docs" / "methodology" / "annotation_sheet.csv").read_text(encoding="utf-8-sig")
+    assert header.strip().split(",") == list(SAMPLE_COLUMNS)
+    rows = f"s,1,Omega,,,watch,yes,{OMEGA},\ns,2,Cadran,,,part,no,none,\n"
+    path.write_text(header + rows, encoding="utf-8")
     first, second = read_annotations(path, matcher)
     assert (first.expected_watch_id, first.brand) == (OMEGA, "Omega")
     assert (second.expected_kind, second.expected_watch_id) == (ItemKind.PART, None)
-    for row in ("s,1,Omega,,,watch,,\n", "s,1,Omega,,,,none,\n", "s,1,Omega,,,watch,omega-unknown,\n"):
+    result = evaluate([first, second], matcher)
+    assert {name: scores.titles for name, scores in result.by_reference.items()} == {
+        "identifiable": 1,
+        "not_identifiable": 1,
+    }
+    for row in (
+        "s,1,Omega,,,watch,yes,,\n",
+        "s,1,Omega,,,,yes,none,\n",
+        "s,1,Omega,,,watch,yes,omega-unknown,\n",
+        "s,1,Omega,,,watch,,none,\n",
+    ):
         path.write_text(header + row, encoding="utf-8")
         with pytest.raises(EvaluationError, match="incomplete or invalid"):
             read_annotations(path, matcher)

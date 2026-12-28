@@ -34,6 +34,8 @@ SUSPECT_RULES = {
     "no_record": "réponse vide",
     "collection_shrunk": "volume anormalement bas",
     "collection_truncated": "collecte incomplète",
+    "collection_grew": "volume anormalement élevé",
+    "source_schema_changed": "colonnes modifiées par la source",
 }
 _PREFIXES = {SourceKind.EXCHANGE_RATES: "fx", SourceKind.METADATA: "enrich", SourceKind.LISTINGS: "listings"}
 
@@ -75,15 +77,12 @@ class HealthReport(BaseModel):
     state: State
     last_run_at: datetime | None
     last_run_status: str | None
+    last_run_trigger: str | None
     last_successful_run_at: datetime | None
     last_publication_at: datetime | None
     issues_of_last_run: dict[str, int]
     sources: tuple[SourceHealth, ...]
     alerts: tuple[str, ...]
-
-    def public(self) -> dict[str, Any]:
-        """The same information without the wording of errors, which may quote an infrastructure."""
-        return self.model_dump(mode="json", exclude={"alerts"})
 
 
 def measure_health(session: Session, contracts: ContractRegistry, settings: Settings, now: datetime) -> HealthReport:
@@ -112,6 +111,7 @@ def measure_health(session: Session, contracts: ContractRegistry, settings: Sett
         state=_overall(sources),
         last_run_at=latest.started_at if latest else None,
         last_run_status=latest.status if latest else None,
+        last_run_trigger=latest.trigger if latest else None,
         last_successful_run_at=session.scalar(
             select(func.max(PipelineRunRow.started_at)).where(PipelineRunRow.status == "success")
         ),

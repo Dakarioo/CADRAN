@@ -11,6 +11,8 @@ from cadran.models import ExchangeRate
 
 # Ninety days rather than the latest day: a missed run repairs itself at the next one.
 RATES_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist-90d.xml"
+# Every rate since 1999, several megabytes: read once, to convert sales older than ninety days.
+HISTORY_URL = "https://www.ecb.europa.eu/stats/eurofxref/eurofxref-hist.xml"
 
 _CUBE = "{http://www.ecb.int/vocabulary/2002-08-01/eurofxref}Cube"
 
@@ -21,6 +23,10 @@ class EcbCollector:
 
     def fetch(self) -> list[ExchangeRate]:
         return parse_rates(self._http.request("GET", RATES_URL).content)
+
+    def fetch_history(self, since: date) -> list[ExchangeRate]:
+        rates = parse_rates(self._http.request("GET", HISTORY_URL).content)
+        return [rate for rate in rates if rate.rate_date >= since]
 
 
 def parse_rates(payload: bytes) -> list[ExchangeRate]:

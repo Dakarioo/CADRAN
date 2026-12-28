@@ -65,6 +65,18 @@ class MalformedResponseError(CollectorError):
     code = "malformed_response"
 
 
+class SuspiciousBatchError(CollectorError):
+    """The answer is well formed, but its content cannot be right: nothing of it is stored."""
+
+    code = "suspicious_batch"
+
+
+class StaleFeedError(CollectorError):
+    """The file supplied is too old to stand for the present state of a stock."""
+
+    code = "stale_feed"
+
+
 class HttpFetcher:
     """Thin wrapper around ``httpx.Client``.
 

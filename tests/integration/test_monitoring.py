@@ -38,6 +38,7 @@ def test_after_a_successful_run(harness: Harness, contracts: ContractRegistry) -
         "ebay": "healthy",  # open in these tests only, with a synthetic contract
         "ecb": "healthy",
         "galerie_des_montres": "healthy",
+        "mostexpensivewatches": "healthy",
         "mywatchprices": "healthy",
         "partner-synthetic": "healthy",
         "watchcharts": "waiting_for_permission",
@@ -109,10 +110,6 @@ def test_an_abnormally_small_collection_is_degraded(harness: Harness, contracts:
     assert report.issues["collection_shrunk"] == 1
     source = of(health(harness, contracts), "mywatchprices")
     assert (source.state, source.reasons) == (State.DEGRADED, ("volume anormalement bas",))
-
-
-def test_the_public_form_leaves_alerts_out(harness: Harness, contracts: ContractRegistry) -> None:
-    assert "alerts" not in health(harness, contracts).public()
 
 
 @pytest.mark.parametrize("days", [0, 30])

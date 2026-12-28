@@ -6,7 +6,7 @@ from alembic import command
 from alembic.config import Config
 from alembic.runtime.migration import MigrationContext
 from alembic.script import ScriptDirectory
-from sqlalchemy import Connection, Engine, create_engine, event, inspect, select, text
+from sqlalchemy import URL, Connection, Engine, create_engine, event, inspect, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
@@ -15,6 +15,8 @@ from cadran.storage.schema import PipelineRunRow
 
 MIGRATIONS = Path(__file__).parent / "migrations"
 PHASE_01_REVISION = "0001"
+LOCAL_HOSTS = frozenset({"", "localhost", "127.0.0.1", "::1", "postgres", "db"})
+"""The last two are the usual service names of Docker Compose and GitHub Actions."""
 
 
 class MixedOriginError(Exception):
@@ -32,8 +34,25 @@ def open_database(url: str) -> Engine:
     return create_database_engine(url)
 
 
+def is_remote(url: str) -> bool:
+    parsed = make_url(url)
+    return parsed.get_backend_name() != "sqlite" and (parsed.host or "") not in LOCAL_HOSTS
+
+
+def connection_url(url: str) -> URL:
+    """A remote server is only reached through an encrypted connection.
+
+    Left to itself, the PostgreSQL client falls back to a clear connection without a word. A stricter mode
+    written in the URL is kept.
+    """
+    parsed = make_url(url)
+    if is_remote(url) and parsed.query.get("sslmode") in (None, "disable", "allow", "prefer"):
+        return parsed.update_query_dict({"sslmode": "require"})
+    return parsed
+
+
 def create_database_engine(url: str) -> Engine:
-    engine = create_engine(url)
+    engine = create_engine(connection_url(url))
     if _is_sqlite(url):
         # SQLite ignores foreign keys unless each connection asks for them.
         @event.listens_for(engine, "connect")
@@ -54,7 +73,7 @@ def current_revision(url: str) -> str | None:
     path = _sqlite_path(url)
     if path is not None and not path.exists():
         return None
-    engine = create_engine(url)
+    engine = create_engine(connection_url(url))
     try:
         with engine.connect() as connection:
             return _revision(connection)
@@ -101,7 +120,7 @@ def _migration_engine(url: str) -> Engine:
     therefore left off here (the SQLite default) and checked before the commit. The driver must
     also be told to include schema changes in the transaction.
     """
-    engine = create_engine(url)
+    engine = create_engine(connection_url(url))
     if _is_sqlite(url):
 
         @event.listens_for(engine, "connect")

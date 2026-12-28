@@ -11,6 +11,7 @@ PRICE_TYPES = {
     PriceType.STARTING_PRICE: "mise à prix",
     PriceType.HAMMER: "prix marteau, frais non compris",
     PriceType.HAMMER_WITH_FEES: "prix adjugé, frais compris",
+    PriceType.AUCTION_RESULT: "résultat d'enchère, frais non précisés par la source",
     PriceType.SOLD: "prix de vente confirmé par la source",
     PriceType.PROVIDER_ESTIMATE: "estimation d'un fournisseur",
 }

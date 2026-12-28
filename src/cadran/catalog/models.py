@@ -1,7 +1,8 @@
-"""Catalogue of watch references.
+"""Verified level of the catalogue.
 
-``data/catalog/watches.json`` only holds facts read on an official source; anything not read is
-null. Automatic enrichment lives apart, in ``data/catalog/enrichment/``.
+``data/catalog/watches.json`` only holds facts read on an official source; anything not read is null. What a
+program extracted and nobody confirmed lives apart: see ``cadran.catalog.candidates``. Automatic enrichment
+lives in ``data/catalog/enrichment/``.
 """
 
 from collections import Counter
@@ -12,6 +13,7 @@ from typing import Literal, Self
 
 from pydantic import BaseModel, ConfigDict, Field, HttpUrl, ValidationError, model_validator
 
+from cadran.catalog.brands import watch_identifier
 from cadran.normalization.reference import reference_key
 
 
@@ -51,7 +53,7 @@ class PublishedNames(BaseModel):
 class Watch(BaseModel):
     model_config = ConfigDict(frozen=True, extra="forbid")
 
-    watch_id: str = Field(pattern=r"^[a-z]+-[a-z0-9]+$")
+    watch_id: str = Field(pattern=r"^[a-z0-9]+-[a-z0-9]+$")
     brand: str = Field(min_length=1)
     collection: str = Field(min_length=1)
     model: str = Field(min_length=1)
@@ -75,7 +77,7 @@ class Watch(BaseModel):
 
     @model_validator(mode="after")
     def _consistent(self) -> Self:
-        if self.watch_id != f"{self.brand}-{self.reference_key}".lower():
+        if self.watch_id != watch_identifier(self.brand, self.reference_key):
             raise ValueError(f"{self.watch_id}: identifier does not match brand and reference")
         if reference_key(self.brand, self.as_published.reference) != self.reference_key:
             raise ValueError(f"{self.watch_id}: published reference differs from reference_number")

@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "name": "source_coverage",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T18:35:41Z",
+  "data_as_of": "2026-12-28",
+  "status": "partial",
+  "perimeter": "Sources de prix : ce qu'elles couvrent, ce qu'elles partagent, et celles qui restent fermées",
+  "price_nature": {},
+  "observations": 10698,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode."
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "provider": "MostExpensiveWatches",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)",
+      "terms_url": "https://mostexpensivewatches.net/terms",
+      "coverage_limits": "Résultats d'enchères d'au moins 250 000 USD, relevés dans un choix de ventes de l'année 2026. Le bas et le milieu du marché en sont absents : une médiane de ce fichier n'est pas le prix d'une marque."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+    }
+  ],
+  "methodology": "Références comptées sur les montres complètes dont la marque et la référence sont connues. Taux de remplissage rapportés à toutes les annonces de la source.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode.",
+    "mostexpensivewatches : Résultats d'enchères d'au moins 250 000 USD, relevés dans un choix de ventes de l'année 2026. Le bas et le milieu du marché en sont absents : une médiane de ce fichier n'est pas le prix d'une marque.",
+    "mywatchprices : Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+  ],
+  "warning": "La couverture décrit les sources lues. Elle ne mesure pas la part du marché observée.",
+  "data": {
+    "sources": [
+      {
+        "source_id": "galerie_des_montres",
+        "status": "partial",
+        "listings": 9653,
+        "watches": 9652,
+        "brands": 30,
+        "references": 9652,
+        "priced": 9652,
+        "catalog_references": 9,
+        "first_day": "2026-12-28",
+        "last_day": "2026-12-28",
+        "filled": {
+          "collection": 0.0009,
+          "reference_key": 1.0,
+          "gtin": 0.8701,
+          "case_diameter_mm": 0.9926,
+          "category": 0.0,
+          "country": 0.0,
+          "condition_grade": 0.0
+        }
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "status": "partial",
+        "listings": 305,
+        "watches": 305,
+        "brands": 22,
+        "references": 148,
+        "priced": 305,
+        "catalog_references": 0,
+        "first_day": "2026-12-28",
+        "last_day": "2026-12-28",
+        "filled": {
+          "collection": 0.0,
+          "reference_key": 0.577,
+          "gtin": 0.0,
+          "case_diameter_mm": 0.0,
+          "category": 0.0,
+          "country": 1.0,
+          "condition_grade": 0.0
+        }
+      },
+      {
+        "source_id": "mywatchprices",
+        "status": "partial",
+        "listings": 740,
+        "watches": 740,
+        "brands": 12,
+        "references": 740,
+        "priced": 576,
+        "catalog_references": 173,
+        "first_day": "2026-12-16",
+        "last_day": "2026-12-28",
+        "filled": {
+          "collection": 0.9851,
+          "reference_key": 1.0,
+          "gtin": 0.1892,
+          "case_diameter_mm": 0.9757,
+          "category": 1.0,
+          "country": 0.0,
+          "condition_grade": 0.0
+        }
+      }
+    ],
+    "overlaps": [
+      {
+        "sources": [
+          "galerie_des_montres",
+          "mostexpensivewatches"
+        ],
+        "brands": 0,
+        "references": 0
+      },
+      {
+        "sources": [
+          "galerie_des_montres",
+          "mywatchprices"
+        ],
+        "brands": 3,
+        "references": 16
+      },
+      {
+        "sources": [
+          "mostexpensivewatches",
+          "mywatchprices"
+        ],
+        "brands": 0,
+        "references": 0
+      }
+    ],
+    "closed": [
+      {
+        "source_id": "chrono24",
+        "provider": "Chrono24",
+        "status": "not_authorized",
+        "reason": "permission not_requested"
+      },
+      {
+        "source_id": "ebay",
+        "provider": "eBay",
+        "status": "not_authorized",
+        "reason": "permission not_requested"
+      },
+      {
+        "source_id": "watchcharts",
+        "provider": "WatchCharts",
+        "status": "not_authorized",
+        "reason": "permission not_requested"
+      }
+    ]
+  }
+}

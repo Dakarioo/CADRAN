@@ -1,0 +1,473 @@
+{
+  "schema_version": "2.0",
+  "name": "price_comparison",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T18:35:41Z",
+  "data_as_of": "2026-12-28",
+  "status": "partial",
+  "perimeter": "Montres neuves de même marque et de même référence dans deux sources",
+  "price_nature": {
+    "retail_list": "prix public conseillé par la marque, montre neuve",
+    "retail_offer": "prix affiché par un commerçant, montre neuve"
+  },
+  "observations": 30,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+    }
+  ],
+  "methodology": "Même marque et même référence normalisée. L'écart n'est calculé que si les codes GTIN valides ne se contredisent pas et si les diamètres diffèrent d'un millimètre au plus. Prix le plus bas de la référence dans chaque source. Écart : second prix moins prix conseillé, rapporté au prix conseillé.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode.",
+    "mywatchprices : Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+  ],
+  "warning": "Écart entre un prix public conseillé et un prix affiché, tous deux pour une montre neuve. Ce n'est ni une décote d'occasion, ni un rendement, ni une occasion d'achat.",
+  "data": {
+    "pairs": [
+      {
+        "sources": [
+          "mywatchprices",
+          "galerie_des_montres"
+        ],
+        "status": "partial",
+        "references": 11,
+        "median_gap_ratio": -0.2515
+      }
+    ],
+    "references": [
+      {
+        "brand": "Casio",
+        "reference": "A158WEA-9",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 39.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-a158wea-9/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 25.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-mixte-casio-a158wea-9ef-argent"
+          }
+        ],
+        "gap_eur": -14.1,
+        "gap_ratio": -0.3534,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "A158WETG-9A",
+        "verdict": "diameter_conflict",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 59.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-a158wetg-9a/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 43.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-casio-collection-vintage-a158wetg-9aef-numerique-en-metal-dore-jaune"
+          }
+        ],
+        "gap_eur": null,
+        "gap_ratio": null,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "A168WEM-1",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 49.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-a168wem-1/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 29.4,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-casio-collection-vintage-a168wem-1ef-cadran-noir-digitale-en-metal-gris"
+          }
+        ],
+        "gap_eur": -20.5,
+        "gap_ratio": -0.4108,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "A168WG-9",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 59.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-a168wg-9/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 40.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-casio-vintage-digitale-a168wg-9ef-doree-bracelet-acier-plaque-or"
+          }
+        ],
+        "gap_eur": -19.1,
+        "gap_ratio": -0.3189,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "A700WE-1A",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 49.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-a700we-1a/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 51.6,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-retro-casio-collection-vintage-a700we-affichage-digital-bracelet-metal-a700we-1adf"
+          }
+        ],
+        "gap_eur": 1.7,
+        "gap_ratio": 0.0341,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "LA670WEGA-9",
+        "verdict": "diameter_conflict",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 59.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-la670wega-9/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 43.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-femme-retro-casio-vintage-la670wega-9ef-affichage-digital-en-metal-dore"
+          }
+        ],
+        "gap_eur": null,
+        "gap_ratio": null,
+        "days_apart": 1
+      },
+      {
+        "brand": "Casio",
+        "reference": "LA670WEMY-9",
+        "verdict": "diameter_conflict",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 69.9,
+            "price_dated_on": "2026-12-27",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/casio-la670wemy-9/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 48.6,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-femme-retro-casio-vintage-la670wemy-9ef-affichage-digital-maille-milanaise-doree"
+          }
+        ],
+        "gap_eur": null,
+        "gap_ratio": null,
+        "days_apart": 1
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0150-81E",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0150-81e/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81e-cadran-noir"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0150-81L",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0150-81l/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81l-cadran-bleu"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0150-81X",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0150-81x/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-x-pantone-tsuyosa-nj0150-81x-cadran-vert"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0150-81Z",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0150-81z/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81z-cadran-orange"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0151-88M",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0151-88m/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-tsuyosa-ice-blue-nj0151-88m-cadran-bleu-turquoise"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0151-88W",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0151-88w/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0151-88w-cadran-champagne"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0151-88X",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0151-88x/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 223.8,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-teal-blue-nj0151-88x-cadran-bleu"
+          }
+        ],
+        "gap_eur": -75.2,
+        "gap_ratio": -0.2515,
+        "days_apart": 2
+      },
+      {
+        "brand": "Citizen",
+        "reference": "NJ0153-82X",
+        "verdict": "gtin_conflict",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 349.0,
+            "price_dated_on": "2026-12-26",
+            "observed_on": "2026-12-28",
+            "url": "https://mywatchprices.com/montres/citizen-nj0153-82x/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 261.6,
+            "price_dated_on": null,
+            "observed_on": "2026-12-28",
+            "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0153-82x-bracelet-dore-rose-cadran-rouge"
+          }
+        ],
+        "gap_eur": null,
+        "gap_ratio": null,
+        "days_apart": 2
+      }
+    ]
+  }
+}

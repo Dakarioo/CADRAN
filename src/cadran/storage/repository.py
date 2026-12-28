@@ -23,6 +23,7 @@ from cadran.models import (
     ListingState,
     RawListing,
 )
+from cadran.normalization.attributes import ConditionGrade, WatchCategory
 from cadran.normalization.classify import Classification
 from cadran.normalization.price import ParsedPrice, PriceStatus
 from cadran.normalization.text import words
@@ -31,6 +32,7 @@ from cadran.storage.schema import (
     ListingEventRow,
     ListingObservationRow,
     ListingRow,
+    PipelineRunRow,
     PriceStatisticRow,
     ProviderRow,
     SourceContractRow,
@@ -45,8 +47,9 @@ class ProductIdentity(BaseModel):
     model_config = ConfigDict(frozen=True)
 
     brand: str
-    reference_key: str
-    reference_display: str
+    reference_key: str | None
+    """``None`` for a sale whose source names the brand only: enough for a statistic by brand."""
+    reference_display: str | None
     collection: str | None
     origin: Literal["catalog", "source"]
 
@@ -63,6 +66,12 @@ class NormalizedListing(BaseModel):
     match: MatchResult
     explanation: tuple[str, ...] = ()
     identity: ProductIdentity | None = None
+    condition: ConditionGrade | None = None
+    category: WatchCategory | None = None
+
+    @property
+    def has_reference(self) -> bool:
+        return self.identity is not None and self.identity.reference_key is not None
 
     @property
     def fingerprint(self) -> str:
@@ -229,6 +238,20 @@ def latest_rate_date(session: Session) -> date | None:
     return session.scalar(select(func.max(ExchangeRateRow.rate_date)))
 
 
+def earliest_rate_date(session: Session) -> date | None:
+    return session.scalar(select(func.min(ExchangeRateRow.rate_date)))
+
+
+def last_success(session: Session, step: str, *, depth: int = 60) -> dict[str, Any] | None:
+    """Metrics of the latest successful execution of a step, among the recent runs."""
+    for steps in session.scalars(select(PipelineRunRow.steps).order_by(PipelineRunRow.id.desc()).limit(depth)):
+        for item in steps:
+            if item["name"] == step and item["status"] == "success":
+                metrics: dict[str, Any] = item["metrics"]
+                return metrics
+    return None
+
+
 def save_batch(
     session: Session,
     source: SourceRow,
@@ -359,6 +382,9 @@ def _describe(row: ListingRow, listing: NormalizedListing) -> None:
     row.reference_key = identity.reference_key if identity else None
     row.reference_display = identity.reference_display if identity else None
     row.identity_origin = identity.origin if identity else None
+    row.gtin, row.case_diameter_mm, row.category = raw.gtin, raw.case_diameter_mm, listing.category
+    row.condition_grade, row.production_year = listing.condition, raw.production_year
+    row.has_box, row.has_papers = raw.has_box, raw.has_papers
 
 
 def _fill_observation(

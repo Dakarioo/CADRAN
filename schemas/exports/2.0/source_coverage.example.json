@@ -1,0 +1,204 @@
+{
+  "schema_version": "2.0",
+  "name": "source_coverage",
+  "data_origin": "synthetic",
+  "generated_at": "2026-01-15T05:15:00Z",
+  "data_as_of": "2026-01-15",
+  "status": "partial",
+  "perimeter": "Sources de prix : ce qu'elles couvrent, ce qu'elles partagent, et celles qui restent fermées",
+  "price_nature": {},
+  "observations": 17,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres (test)",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "provider": "MostExpensiveWatches (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)",
+      "terms_url": "https://mostexpensivewatches.net/terms",
+      "coverage_limits": "Résultats inventés pour les tests, d'au moins 1 000 USD."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "partner-synthetic",
+      "provider": "Partenaire inventé",
+      "license": "Données inventées pour les tests",
+      "attribution": "Source : partenaire inventé",
+      "terms_url": "https://example.invalid/terms",
+      "coverage_limits": null
+    }
+  ],
+  "methodology": "Références comptées sur les montres complètes dont la marque et la référence sont connues. Taux de remplissage rapportés à toutes les annonces de la source.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment inventé pour les tests.",
+    "mostexpensivewatches : Résultats inventés pour les tests, d'au moins 1 000 USD.",
+    "mywatchprices : Assortiment inventé pour les tests."
+  ],
+  "warning": "La couverture décrit les sources lues. Elle ne mesure pas la part du marché observée.",
+  "data": {
+    "sources": [
+      {
+        "source_id": "galerie_des_montres",
+        "status": "partial",
+        "listings": 3,
+        "watches": 3,
+        "brands": 2,
+        "references": 3,
+        "priced": 3,
+        "catalog_references": 0,
+        "first_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "filled": {
+          "collection": 0.0,
+          "reference_key": 1.0,
+          "gtin": 0.0,
+          "case_diameter_mm": 0.0,
+          "category": 0.0,
+          "country": 0.0,
+          "condition_grade": 0.0
+        }
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "status": "partial",
+        "listings": 3,
+        "watches": 3,
+        "brands": 2,
+        "references": 2,
+        "priced": 3,
+        "catalog_references": 0,
+        "first_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "filled": {
+          "collection": 0.0,
+          "reference_key": 0.6667,
+          "gtin": 0.0,
+          "case_diameter_mm": 0.0,
+          "category": 0.0,
+          "country": 1.0,
+          "condition_grade": 0.0
+        }
+      },
+      {
+        "source_id": "mywatchprices",
+        "status": "partial",
+        "listings": 7,
+        "watches": 7,
+        "brands": 2,
+        "references": 7,
+        "priced": 6,
+        "catalog_references": 1,
+        "first_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "filled": {
+          "collection": 1.0,
+          "reference_key": 1.0,
+          "gtin": 0.0,
+          "case_diameter_mm": 0.0,
+          "category": 1.0,
+          "country": 0.0,
+          "condition_grade": 0.0
+        }
+      },
+      {
+        "source_id": "partner-synthetic",
+        "status": "available",
+        "listings": 4,
+        "watches": 3,
+        "brands": 2,
+        "references": 3,
+        "priced": 2,
+        "catalog_references": 3,
+        "first_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "filled": {
+          "collection": 0.75,
+          "reference_key": 0.75,
+          "gtin": 0.0,
+          "case_diameter_mm": 0.0,
+          "category": 0.0,
+          "country": 1.0,
+          "condition_grade": 1.0
+        }
+      }
+    ],
+    "overlaps": [
+      {
+        "sources": [
+          "galerie_des_montres",
+          "mostexpensivewatches"
+        ],
+        "brands": 2,
+        "references": 2
+      },
+      {
+        "sources": [
+          "galerie_des_montres",
+          "mywatchprices"
+        ],
+        "brands": 1,
+        "references": 2
+      },
+      {
+        "sources": [
+          "galerie_des_montres",
+          "partner-synthetic"
+        ],
+        "brands": 0,
+        "references": 0
+      },
+      {
+        "sources": [
+          "mostexpensivewatches",
+          "mywatchprices"
+        ],
+        "brands": 1,
+        "references": 1
+      },
+      {
+        "sources": [
+          "mostexpensivewatches",
+          "partner-synthetic"
+        ],
+        "brands": 0,
+        "references": 0
+      },
+      {
+        "sources": [
+          "mywatchprices",
+          "partner-synthetic"
+        ],
+        "brands": 1,
+        "references": 0
+      }
+    ],
+    "closed": [
+      {
+        "source_id": "ebay",
+        "provider": "eBay (test)",
+        "status": "not_authorized",
+        "reason": "historical_analysis_allowed is unknown"
+      },
+      {
+        "source_id": "watchcharts",
+        "provider": "WatchCharts (test)",
+        "status": "not_authorized",
+        "reason": "permission not_requested"
+      }
+    ]
+  }
+}

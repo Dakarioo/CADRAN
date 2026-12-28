@@ -1,0 +1,4250 @@
+{
+  "schema_version": "2.0",
+  "name": "reference_prices",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T18:35:41Z",
+  "data_as_of": "2026-12-28",
+  "status": "partial",
+  "perimeter": "Les 219 références du catalogue vérifié, dont 161 avec un prix",
+  "price_nature": {
+    "retail_list": "prix public conseillé par la marque, montre neuve",
+    "retail_offer": "prix affiché par un commerçant, montre neuve"
+  },
+  "observations": 169,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+    }
+  ],
+  "methodology": "Dernière observation de chaque annonce de la référence, dans sa devise et en euros au taux de la Banque centrale européenne du jour. Statistiques seulement au-dessus du seuil d'annonces.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode.",
+    "mywatchprices : Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+  ],
+  "warning": "Prix relevés par la source citée, avec leur nature. Un prix conseillé ou affiché concerne une montre neuve : ce n'est ni une vente conclue, ni une cote d'occasion. Une référence sans prix autorisé est indiquée comme telle.",
+  "data": [
+    {
+      "watch_id": "rolex-126900",
+      "brand": "Rolex",
+      "collection": "Air-King",
+      "model": "Air-King",
+      "reference": "126900",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126500ln",
+      "brand": "Rolex",
+      "collection": "Cosmograph Daytona",
+      "model": "Cosmograph Daytona",
+      "reference": "126500LN",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126234",
+      "brand": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 36",
+      "reference": "126234",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126334",
+      "brand": "Rolex",
+      "collection": "Datejust",
+      "model": "Datejust 41",
+      "reference": "126334",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-124270",
+      "brand": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer 36",
+      "reference": "124270",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-226570",
+      "brand": "Rolex",
+      "collection": "Explorer",
+      "model": "Explorer II",
+      "reference": "226570",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126710blnr",
+      "brand": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710BLNR",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126710blro",
+      "brand": "Rolex",
+      "collection": "GMT-Master II",
+      "model": "GMT-Master II",
+      "reference": "126710BLRO",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126000",
+      "brand": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 36",
+      "reference": "126000",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-134300",
+      "brand": "Rolex",
+      "collection": "Oyster Perpetual",
+      "model": "Oyster Perpetual 41",
+      "reference": "134300",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126600",
+      "brand": "Rolex",
+      "collection": "Sea-Dweller",
+      "model": "Sea-Dweller",
+      "reference": "126600",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-124060",
+      "brand": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner",
+      "reference": "124060",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126610ln",
+      "brand": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126610LN",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "rolex-126610lv",
+      "brand": "Rolex",
+      "collection": "Submariner",
+      "model": "Submariner Date",
+      "reference": "126610LV",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-13110392001001",
+      "brand": "Omega",
+      "collection": "Constellation",
+      "model": "Constellation 39",
+      "reference": "131.10.39.20.01.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-21030422001001",
+      "brand": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.01.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-21030422003001",
+      "brand": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Diver 300M",
+      "reference": "210.30.42.20.03.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-21530442101001",
+      "brand": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Planet Ocean 600M",
+      "reference": "215.30.44.21.01.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-22010382003001",
+      "brand": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.38.20.03.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-22010412103001",
+      "brand": "Omega",
+      "collection": "Seamaster",
+      "model": "Seamaster Aqua Terra 150M",
+      "reference": "220.10.41.21.03.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-31030425001001",
+      "brand": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Moonwatch Professional",
+      "reference": "310.30.42.50.01.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-31030425001002",
+      "brand": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Moonwatch Professional",
+      "reference": "310.30.42.50.01.002",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-32430385001001",
+      "brand": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster 38",
+      "reference": "324.30.38.50.01.001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "omega-33210415101002",
+      "brand": "Omega",
+      "collection": "Speedmaster",
+      "model": "Speedmaster Pilot",
+      "reference": "332.10.41.51.01.002",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79030n",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay 58",
+      "reference": "79030N",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79360n",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay Chrono",
+      "reference": "79360N",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-7939a1a0nu",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay 58",
+      "reference": "7939A1A0NU",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-7941a1a0ru",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay",
+      "reference": "7941A1A0RU",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79470",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay Pro",
+      "reference": "79470",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79830rb",
+      "brand": "Tudor",
+      "collection": "Black Bay",
+      "model": "Black Bay GMT",
+      "reference": "79830RB",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-25407n",
+      "brand": "Tudor",
+      "collection": "Pelagos",
+      "model": "Pelagos 39",
+      "reference": "25407N",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-25600tn",
+      "brand": "Tudor",
+      "collection": "Pelagos",
+      "model": "Pelagos",
+      "reference": "25600TN",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79930",
+      "brand": "Tudor",
+      "collection": "Ranger",
+      "model": "Ranger 36",
+      "reference": "79930",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tudor-79950",
+      "brand": "Tudor",
+      "collection": "Ranger",
+      "model": "Ranger",
+      "reference": "79950",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd55",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports SKX",
+      "reference": "SRPD55",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd55k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpk29",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports SKX",
+      "reference": "SRPK29",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 360.0,
+          "currency": "EUR",
+          "price_eur": 360.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpk29k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssk001",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports GMT",
+      "reference": "SSK001",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpb41",
+      "brand": "Seiko",
+      "collection": "Presage",
+      "model": "Presage Cocktail Time",
+      "reference": "SRPB41",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 430.0,
+          "currency": "EUR",
+          "price_eur": 430.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-presage-srpb41j1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpb43",
+      "brand": "Seiko",
+      "collection": "Presage",
+      "model": "Presage Cocktail Time",
+      "reference": "SRPB43",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 420.0,
+          "currency": "EUR",
+          "price_eur": 420.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-presage-srpb43j1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-spb121",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Alpinist",
+      "reference": "SPB121",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-spb143",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex 1965 Diver's Re-interpretation",
+      "reference": "SPB143",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpe03",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex King Turtle",
+      "reference": "SRPE03",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpe93",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Turtle",
+      "reference": "SRPE93",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 450.0,
+          "currency": "EUR",
+          "price_eur": 450.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-srpe93k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpl13",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Samurai",
+      "reference": "SRPL13",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssc813",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Speedtimer",
+      "reference": "SSC813",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1274071104100",
+      "brand": "Tissot",
+      "collection": "Gentleman",
+      "model": "Gentleman Powermatic 80",
+      "reference": "T127.407.11.041.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1274101104100",
+      "brand": "Tissot",
+      "collection": "Gentleman",
+      "model": "Gentleman Quartz",
+      "reference": "T127.410.11.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 475.0,
+          "currency": "EUR",
+          "price_eur": 475.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-gentleman-t1274101104100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t0064071105300",
+      "brand": "Tissot",
+      "collection": "Le Locle",
+      "model": "Le Locle",
+      "reference": "T006.407.11.053.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1372071104100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX Powermatic 80 35mm",
+      "reference": "T137.207.11.041.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1374071104100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX Powermatic 80",
+      "reference": "T137.407.11.041.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1374101104100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX Quartz",
+      "reference": "T137.410.11.041.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1202101105100",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 Quartz 36mm",
+      "reference": "T120.210.11.051.00",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204071704100",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 Powermatic 80",
+      "reference": "T120.407.17.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 845.0,
+          "currency": "EUR",
+          "price_eur": 845.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204071704100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0322071105600",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Lady Powermatic 80",
+      "reference": "C032.207.11.056.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 905.0,
+          "currency": "EUR",
+          "price_eur": 905.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0322071105600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0322071111600",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Lady Powermatic 80",
+      "reference": "C032.207.11.116.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 905.0,
+          "currency": "EUR",
+          "price_eur": 905.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0322071111600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0322072211600",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Lady Powermatic 80",
+      "reference": "C032.207.22.116.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 960.0,
+          "currency": "EUR",
+          "price_eur": 960.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0322072211600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0322072229600",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Lady Powermatic 80",
+      "reference": "C032.207.22.296.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 960.0,
+          "currency": "EUR",
+          "price_eur": 960.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0322072229600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0324301104100",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Day Date Powermatic 80",
+      "reference": "C032.430.11.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 825.0,
+          "currency": "EUR",
+          "price_eur": 825.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0324301104100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0324301604100",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Day Date Powermatic 80",
+      "reference": "C032.430.16.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 785.0,
+          "currency": "EUR",
+          "price_eur": 785.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0324301604100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0484071101100",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Diver 40,5 mm Powermatic 80",
+      "reference": "C048.407.11.011.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 945.0,
+          "currency": "EUR",
+          "price_eur": 945.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0484071101100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "certina-c0484071805101",
+      "brand": "Certina",
+      "collection": "DS Action",
+      "model": "DS Action Diver 40,5 mm Powermatic 80",
+      "reference": "C048.407.18.051.01",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 895.0,
+          "currency": "EUR",
+          "price_eur": 895.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/certina-c0484071805101/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nh839020lc",
+      "brand": "Citizen",
+      "collection": "Automatique",
+      "model": "Automatique",
+      "reference": "NH8390-20LC",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 199.0,
+          "currency": "EUR",
+          "price_eur": 199.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nh8390-20lc/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nh913114e",
+      "brand": "Citizen",
+      "collection": "Automatique",
+      "model": "Automatique",
+      "reference": "NH9131-14E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 189.0,
+          "currency": "EUR",
+          "price_eur": 189.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nh9131-14e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nh913173a",
+      "brand": "Citizen",
+      "collection": "Automatique",
+      "model": "Automatique",
+      "reference": "NH9131-73A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 199.0,
+          "currency": "EUR",
+          "price_eur": 199.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nh9131-73a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nh913173l",
+      "brand": "Citizen",
+      "collection": "Automatique",
+      "model": "Automatique",
+      "reference": "NH9131-73L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 199.0,
+          "currency": "EUR",
+          "price_eur": 199.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nh9131-73l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk002055e",
+      "brand": "Citizen",
+      "collection": "Automatique 60 heures",
+      "model": "Automatique 60 heures",
+      "reference": "NK0020-55E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 379.0,
+          "currency": "EUR",
+          "price_eur": 379.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0020-55e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk002454x",
+      "brand": "Citizen",
+      "collection": "Automatique 60 heures bicolore",
+      "model": "Automatique 60 heures bicolore",
+      "reference": "NK0024-54X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 399.0,
+          "currency": "EUR",
+          "price_eur": 399.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0024-54x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk002357l",
+      "brand": "Citizen",
+      "collection": "Automatique 60 heures doré rose",
+      "model": "Automatique 60 heures doré rose",
+      "reference": "NK0023-57L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0023-57l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-aw015185ec",
+      "brand": "Citizen",
+      "collection": "Eco-Drive",
+      "model": "Eco-Drive",
+      "reference": "AW0151-85EC",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bm762083y",
+      "brand": "Citizen",
+      "collection": "Eco-Drive",
+      "model": "Eco-Drive",
+      "reference": "BM7620-83Y",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em099081a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive",
+      "model": "Eco-Drive",
+      "reference": "EM0990-81A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 229.0,
+          "currency": "EUR",
+          "price_eur": 229.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em0990-81a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ca077072x",
+      "brand": "Citizen",
+      "collection": "Eco-Drive Chronographe",
+      "model": "Eco-Drive Chronographe",
+      "reference": "CA0770-72X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 239.0,
+          "currency": "EUR",
+          "price_eur": 239.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ca0770-72x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ca463002a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive Chronographe",
+      "model": "Eco-Drive Chronographe",
+      "reference": "CA4630-02A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 249.0,
+          "currency": "EUR",
+          "price_eur": 249.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ca4630-02a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ca471404a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive Chronographe Racing",
+      "model": "Eco-Drive Chronographe Racing",
+      "reference": "CA4714-04A",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ca471455e",
+      "brand": "Citizen",
+      "collection": "Eco-Drive Chronographe Racing",
+      "model": "Eco-Drive Chronographe Racing",
+      "reference": "CA4714-55E",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em116252a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive femme acier",
+      "model": "Eco-Drive femme acier",
+      "reference": "EM1162-52A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 379.0,
+          "currency": "EUR",
+          "price_eur": 379.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1162-52a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-fe612167a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive femme acier",
+      "model": "Eco-Drive femme acier",
+      "reference": "FE6121-67A",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-fe612167x",
+      "brand": "Citizen",
+      "collection": "Eco-Drive femme acier",
+      "model": "Eco-Drive femme acier",
+      "reference": "FE6121-67X",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-fe612264a",
+      "brand": "Citizen",
+      "collection": "Eco-Drive femme dorée",
+      "model": "Eco-Drive femme dorée",
+      "reference": "FE6122-64A",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em115086d",
+      "brand": "Citizen",
+      "collection": "Eco-Drive femme milanais",
+      "model": "Eco-Drive femme milanais",
+      "reference": "EM1150-86D",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 199.0,
+          "currency": "EUR",
+          "price_eur": 199.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1150-86d/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em106087y",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L",
+      "reference": "EM1060-87Y",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em107083a",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L",
+      "reference": "EM1070-83A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 269.0,
+          "currency": "EUR",
+          "price_eur": 269.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1070-83a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em107083l",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L",
+      "reference": "EM1070-83L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 269.0,
+          "currency": "EUR",
+          "price_eur": 269.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1070-83l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em120055x",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L Rainell",
+      "reference": "EM1200-55X",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em120152l",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L Rainell",
+      "reference": "EM1201-52L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 349.0,
+          "currency": "EUR",
+          "price_eur": 349.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1201-52l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-em120853a",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L Rainell dorée",
+      "reference": "EM1208-53A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 399.0,
+          "currency": "EUR",
+          "price_eur": 399.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-em1208-53a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ew562055a",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L",
+      "reference": "EW5620-55A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 349.0,
+          "currency": "EUR",
+          "price_eur": 349.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ew5620-55a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ew562209p",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L",
+      "reference": "EW5622-09P",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ew5622-09p/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ex155054a",
+      "brand": "Citizen",
+      "collection": "L",
+      "model": "Citizen L Rainell mini",
+      "reference": "EX1550-54A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 349.0,
+          "currency": "EUR",
+          "price_eur": 349.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ex1550-54a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn015010e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Eco-Drive Diver",
+      "reference": "BN0150-10E",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn016806l",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Eco-Drive Diver",
+      "reference": "BN0168-06L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 249.0,
+          "currency": "EUR",
+          "price_eur": 249.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-bn0168-06l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn026500a",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Dive Eco-Drive",
+      "reference": "BN0265-00A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-bn0265-00a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn026607e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Dive Eco-Drive",
+      "reference": "BN0266-07E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-bn0266-07e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn026704l",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Dive Eco-Drive",
+      "reference": "BN0267-04L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-bn0267-04l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-bn026801e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Dive Eco-Drive",
+      "reference": "BN0268-01E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-bn0268-01e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ca466460x",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Eco-Drive Chronographe",
+      "reference": "CA4664-60X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 399.0,
+          "currency": "EUR",
+          "price_eur": 399.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ca4664-60x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-jp200008e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Diver",
+      "reference": "JP2000-08E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 470.0,
+          "currency": "EUR",
+          "price_eur": 470.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-jp2000-08e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-jv300013e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Wave Tracker",
+      "reference": "JV3000-13E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 549.0,
+          "currency": "EUR",
+          "price_eur": 549.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-jv3000-13e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-jv300153e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Wave Tracker",
+      "reference": "JV3001-53E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 599.0,
+          "currency": "EUR",
+          "price_eur": 599.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-jv3001-53e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-jv300650l",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Wave Tracker",
+      "reference": "JV3006-50L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 599.0,
+          "currency": "EUR",
+          "price_eur": 599.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-jv3006-50l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk004058l",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Sky Navihawk",
+      "reference": "NK0040-58L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 599.0,
+          "currency": "EUR",
+          "price_eur": 599.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0040-58l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk004457e",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Sky Navihawk",
+      "reference": "NK0044-57E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 599.0,
+          "currency": "EUR",
+          "price_eur": 599.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0044-57e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ny008489ec",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Mechanical Diver",
+      "reference": "NY0084-89EC",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 279.0,
+          "currency": "EUR",
+          "price_eur": 279.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ny0084-89ec/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ny012001zc",
+      "brand": "Citizen",
+      "collection": "Promaster",
+      "model": "Promaster Mechanical Diver",
+      "reference": "NY0120-01ZC",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 269.0,
+          "currency": "EUR",
+          "price_eur": 269.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ny0120-01zc/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nb608051w",
+      "brand": "Citizen",
+      "collection": "Series 8",
+      "model": "Series 8 Automatique",
+      "reference": "NB6080-51W",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 895.0,
+          "currency": "EUR",
+          "price_eur": 895.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nb6080-51w/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nb608450a",
+      "brand": "Citizen",
+      "collection": "Series 8",
+      "model": "Series 8 Automatique",
+      "reference": "NB6084-50A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 945.0,
+          "currency": "EUR",
+          "price_eur": 945.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nb6084-50a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-at839055e",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Chronographe radiopiloté Super Titanium",
+      "reference": "AT8390-55E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 695.0,
+          "currency": "EUR",
+          "price_eur": 695.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-at8390-55e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-at839659l",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Chronographe radiopiloté Super Titanium",
+      "reference": "AT8396-59L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 695.0,
+          "currency": "EUR",
+          "price_eur": 695.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-at8396-59l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-at839853x",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Chronographe radiopiloté Super Titanium",
+      "reference": "AT8398-53X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 695.0,
+          "currency": "EUR",
+          "price_eur": 695.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-at8398-53x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj018080a",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Super Titanium Automatique",
+      "reference": "NJ0180-80A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0180-80a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj018080l",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Super Titanium Automatique",
+      "reference": "NJ0180-80L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0180-80l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj018080x",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Super Titanium Automatique",
+      "reference": "NJ0180-80X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0180-80x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk502058l",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Zenshin 60 Super Titanium",
+      "reference": "NK5020-58L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 499.0,
+          "currency": "EUR",
+          "price_eur": 499.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk5020-58l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk502058m",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Zenshin 60 Super Titanium",
+      "reference": "NK5020-58M",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 499.0,
+          "currency": "EUR",
+          "price_eur": 499.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk5020-58m/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk502058p",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Zenshin 60 Super Titanium",
+      "reference": "NK5020-58P",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 499.0,
+          "currency": "EUR",
+          "price_eur": 499.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk5020-58p/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk502058x",
+      "brand": "Citizen",
+      "collection": "Super Titanium",
+      "model": "Zenshin 60 Super Titanium",
+      "reference": "NK5020-58X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 499.0,
+          "currency": "EUR",
+          "price_eur": 499.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk5020-58x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ar312016a",
+      "brand": "Citizen",
+      "collection": "Suratto",
+      "model": "Eco-Drive Suratto",
+      "reference": "AR3120-16A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ar3120-16a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-ar312024l",
+      "brand": "Citizen",
+      "collection": "Suratto",
+      "model": "Eco-Drive Suratto",
+      "reference": "AR3120-24L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-ar3120-24l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-an366081a",
+      "brand": "Citizen",
+      "collection": "Tsuno Chrono",
+      "model": "Tsuno Chrono",
+      "reference": "AN3660-81A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 229.0,
+          "currency": "EUR",
+          "price_eur": 229.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-an3660-81a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015081e",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0150-81E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0150-81e/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81e-cadran-noir"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015081l",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0150-81L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0150-81l/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81l-cadran-bleu"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015081x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0150-81X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0150-81x/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-x-pantone-tsuyosa-nj0150-81x-cadran-vert"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015081z",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0150-81Z",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0150-81z/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0150-81z-cadran-orange"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015188m",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0151-88M",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0151-88m/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-tsuyosa-ice-blue-nj0151-88m-cadran-bleu-turquoise"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015188w",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0151-88W",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0151-88w/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0151-88w-cadran-champagne"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015188x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa",
+      "reference": "NJ0151-88X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0151-88x/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 223.8,
+          "currency": "EUR",
+          "price_eur": 223.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-teal-blue-nj0151-88x-cadran-bleu"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj015382x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa dorée",
+      "reference": "NJ0153-82X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 349.0,
+          "currency": "EUR",
+          "price_eur": 349.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0153-82x/"
+        },
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 261.6,
+          "currency": "EUR",
+          "price_eur": 261.6,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-automatique-citizen-tsuyosa-nj0153-82x-bracelet-dore-rose-cadran-rouge"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj020050l",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 37 mm",
+      "reference": "NJ0200-50L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0200-50l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj020050m",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 37 mm",
+      "reference": "NJ0200-50M",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0200-50m/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj020050w",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 37 mm",
+      "reference": "NJ0200-50W",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0200-50w/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj020050x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 37 mm",
+      "reference": "NJ0200-50X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0200-50x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj020050z",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 37 mm",
+      "reference": "NJ0200-50Z",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 299.0,
+          "currency": "EUR",
+          "price_eur": 299.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0200-50z/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj023059l",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa Shore",
+      "reference": "NJ0230-59L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 329.0,
+          "currency": "EUR",
+          "price_eur": 329.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0230-59l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj023156l",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa Shore",
+      "reference": "NJ0231-56L",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 329.0,
+          "currency": "EUR",
+          "price_eur": 329.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0231-56l/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj023253x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa Shore dorée",
+      "reference": "NJ0232-53X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 359.0,
+          "currency": "EUR",
+          "price_eur": 359.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0232-53x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj023458x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa Shore bicolore",
+      "reference": "NJ0234-58X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 349.0,
+          "currency": "EUR",
+          "price_eur": 349.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0234-58x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nj023857e",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa Shore édition limitée",
+      "reference": "NJ0238-57E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 379.0,
+          "currency": "EUR",
+          "price_eur": 379.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nj0238-57e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk002250a",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 60 Automatique",
+      "reference": "NK0022-50A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0022-50a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk003051e",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 60 37 mm",
+      "reference": "NK0030-51E",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 379.0,
+          "currency": "EUR",
+          "price_eur": 379.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0030-51e/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk003051x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 60 37 mm",
+      "reference": "NK0030-51X",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 379.0,
+          "currency": "EUR",
+          "price_eur": 379.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0030-51x/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk003256a",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa 60 37 mm dorée",
+      "reference": "NK0032-56A",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 429.0,
+          "currency": "EUR",
+          "price_eur": 429.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/citizen-nk0032-56a/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk501001h",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa automatique saphir 40 mm cuir",
+      "reference": "NK5010-01H",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "galerie_des_montres",
+          "price_type": "retail_offer",
+          "price_label": "prix affiché par un commerçant, montre neuve",
+          "amount": 268.8,
+          "currency": "EUR",
+          "price_eur": 268.8,
+          "price_dated_on": null,
+          "observed_on": "2026-12-28",
+          "url": "https://galerie-des-montres.fr/montres/montre-homme-citizen-tsuyosa-automatique-nk5010-01h-bracelet-cuir"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk501051l",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa automatique saphir 40 mm acier",
+      "reference": "NK5010-51L",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "citizen-nk501051x",
+      "brand": "Citizen",
+      "collection": "Tsuyosa",
+      "model": "Tsuyosa automatique saphir 40 mm acier",
+      "reference": "NK5010-51X",
+      "status": "insufficient_data",
+      "prices": [],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hdb001",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports Field GMT",
+      "reference": "HDB001K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 470.0,
+          "currency": "EUR",
+          "price_eur": 470.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-hdb001k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hdb006",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports Field",
+      "reference": "HDB006K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 420.0,
+          "currency": "EUR",
+          "price_eur": 420.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-hdb006k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hdb009",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports Field",
+      "reference": "HDB009K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 400.0,
+          "currency": "EUR",
+          "price_eur": 400.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-hdb009k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sre023",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports SNXS",
+      "reference": "SRE023K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 380.0,
+          "currency": "EUR",
+          "price_eur": 380.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-sre023k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sre024",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports SNXS",
+      "reference": "SRE024K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 420.0,
+          "currency": "EUR",
+          "price_eur": 420.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-sre024k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd51",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD51K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd51k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd53",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD53K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd53k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd57",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD57",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd57/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd61",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD61K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd61k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd63",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD63K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 330.0,
+          "currency": "EUR",
+          "price_eur": 330.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd63k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpd65",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPD65",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 390.0,
+          "currency": "EUR",
+          "price_eur": 390.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpd65/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpe51",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPE51K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 310.0,
+          "currency": "EUR",
+          "price_eur": 310.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpe51k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpe53",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPE53K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpe53k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpe55",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPE55K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 295.0,
+          "currency": "EUR",
+          "price_eur": 295.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpe55k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpg27",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPG27K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 320.0,
+          "currency": "EUR",
+          "price_eur": 320.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpg27k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpg41",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPG41",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 350.0,
+          "currency": "EUR",
+          "price_eur": 350.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpg41/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpj45",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPJ45K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 350.0,
+          "currency": "EUR",
+          "price_eur": 350.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpj45k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpk33",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPK33K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 360.0,
+          "currency": "EUR",
+          "price_eur": 360.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpk33k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-srpl83",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports",
+      "reference": "SRPL83K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 450.0,
+          "currency": "EUR",
+          "price_eur": 450.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-srpl83k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssk003",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports GMT",
+      "reference": "SSK003K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-27",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-ssk003k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssk005",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports GMT",
+      "reference": "SSK005K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-ssk005k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssk033",
+      "brand": "Seiko",
+      "collection": "5 Sports",
+      "model": "5 Sports GMT",
+      "reference": "SSK033K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-5-sports-ssk033k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb347",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB347P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 290.0,
+          "currency": "EUR",
+          "price_eur": 290.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb347p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb413",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB413P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 370.0,
+          "currency": "EUR",
+          "price_eur": 370.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb413p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb417",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB417P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 390.0,
+          "currency": "EUR",
+          "price_eur": 390.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb417p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb425",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB425P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb425p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb427",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB427P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb427p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb429",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB429P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb429p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb453",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB453P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 440.0,
+          "currency": "EUR",
+          "price_eur": 440.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb453p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb477",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB477P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb477p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb479",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB479P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb479p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb481",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz",
+      "model": "Chronographe quartz",
+      "reference": "SSB481P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 490.0,
+          "currency": "EUR",
+          "price_eur": 490.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb481p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssb393",
+      "brand": "Seiko",
+      "collection": "Chronographe quartz titane",
+      "model": "Chronographe quartz titane",
+      "reference": "SSB393P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 390.0,
+          "currency": "EUR",
+          "price_eur": 390.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ssb393p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sur311",
+      "brand": "Seiko",
+      "collection": "Classique quartz",
+      "model": "Classique quartz",
+      "reference": "SUR311P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-sur311p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sur525",
+      "brand": "Seiko",
+      "collection": "Classique quartz",
+      "model": "Classique quartz",
+      "reference": "SUR525P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-sur525p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sur527",
+      "brand": "Seiko",
+      "collection": "Classique quartz",
+      "model": "Classique quartz",
+      "reference": "SUR527P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 270.0,
+          "currency": "EUR",
+          "price_eur": 270.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-sur527p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-sur575",
+      "brand": "Seiko",
+      "collection": "Classique quartz",
+      "model": "Classique quartz",
+      "reference": "SUR575P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 340.0,
+          "currency": "EUR",
+          "price_eur": 340.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-sur575p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ska783",
+      "brand": "Seiko",
+      "collection": "Kinetic",
+      "model": "Kinetic",
+      "reference": "SKA783P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 380.0,
+          "currency": "EUR",
+          "price_eur": 380.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ska783p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ska785",
+      "brand": "Seiko",
+      "collection": "Kinetic",
+      "model": "Kinetic",
+      "reference": "SKA785P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 380.0,
+          "currency": "EUR",
+          "price_eur": 380.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ska785p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ska791",
+      "brand": "Seiko",
+      "collection": "Kinetic",
+      "model": "Kinetic",
+      "reference": "SKA791P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 360.0,
+          "currency": "EUR",
+          "price_eur": 360.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-ska791p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hbb001",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Diver's",
+      "reference": "HBB001K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 650.0,
+          "currency": "EUR",
+          "price_eur": 650.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-hbb001k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hbb002",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Diver's",
+      "reference": "HBB002K1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 750.0,
+          "currency": "EUR",
+          "price_eur": 750.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-hbb002k1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-hbj003",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Speedtimer",
+      "reference": "HBJ003P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 790.0,
+          "currency": "EUR",
+          "price_eur": 790.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-hbj003p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssc911",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Speedtimer",
+      "reference": "SSC911P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 770.0,
+          "currency": "EUR",
+          "price_eur": 770.0,
+          "price_dated_on": "2026-12-27",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-ssc911p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "seiko-ssc913",
+      "brand": "Seiko",
+      "collection": "Prospex",
+      "model": "Prospex Speedtimer",
+      "reference": "SSC913P1",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 770.0,
+          "currency": "EUR",
+          "price_eur": 770.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/seiko-prospex-ssc913p1/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1564101104100",
+      "brand": "Tissot",
+      "collection": "Ballade",
+      "model": "Ballade 40 mm",
+      "reference": "T156.410.11.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 345.0,
+          "currency": "EUR",
+          "price_eur": 345.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-ballade-t1564101104100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1222101103300",
+      "brand": "Tissot",
+      "collection": "Carson",
+      "model": "Carson Premium 30 mm",
+      "reference": "T122.210.11.033.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-carson-t1222101103300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1222102203301",
+      "brand": "Tissot",
+      "collection": "Carson",
+      "model": "Carson Premium 30 mm",
+      "reference": "T122.210.22.033.01",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-carson-t1222102203301/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1224101103300",
+      "brand": "Tissot",
+      "collection": "Carson",
+      "model": "Carson Premium 40 mm",
+      "reference": "T122.410.11.033.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-carson-t1224101103300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1394071604100",
+      "brand": "Tissot",
+      "collection": "Chemin des Tourelles",
+      "model": "Chemin des Tourelles 42 mm Automatique",
+      "reference": "T139.407.16.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 845.0,
+          "currency": "EUR",
+          "price_eur": 845.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-chemin-des-tourelles-t1394071604100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1294101101300",
+      "brand": "Tissot",
+      "collection": "Classic Dream",
+      "model": "Classic Dream 42 mm",
+      "reference": "T129.410.11.013.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 345.0,
+          "currency": "EUR",
+          "price_eur": 345.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-classic-dream-t1294101101300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1294101105300",
+      "brand": "Tissot",
+      "collection": "Classic Dream",
+      "model": "Classic Dream 42 mm",
+      "reference": "T129.410.11.053.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 345.0,
+          "currency": "EUR",
+          "price_eur": 345.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-classic-dream-t1294101105300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1294101605300",
+      "brand": "Tissot",
+      "collection": "Classic Dream",
+      "model": "Classic Dream 42 mm",
+      "reference": "T129.410.16.053.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 295.0,
+          "currency": "EUR",
+          "price_eur": 295.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-classic-dream-t1294101605300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1274101105100",
+      "brand": "Tissot",
+      "collection": "Gentleman",
+      "model": "Gentleman 40 mm",
+      "reference": "T127.410.11.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 475.0,
+          "currency": "EUR",
+          "price_eur": 475.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-gentleman-t1274101105100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t0064072203300",
+      "brand": "Tissot",
+      "collection": "Le Locle",
+      "model": "Le Locle 39,3 mm Automatique",
+      "reference": "T006.407.22.033.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 795.0,
+          "currency": "EUR",
+          "price_eur": 795.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-le-locle-t0064072203300/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1014172306100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 41 mm Chronographe",
+      "reference": "T101.417.23.061.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1014172306100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1014173305100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 41 mm Chronographe",
+      "reference": "T101.417.33.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1014173305100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1019101111600",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 Sport Chic 36 mm",
+      "reference": "T101.910.11.116.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 575.0,
+          "currency": "EUR",
+          "price_eur": 575.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1019101111600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1019101135100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 Sport Chic 36 mm",
+      "reference": "T101.910.11.351.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1019101135100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1502102103100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 34 mm",
+      "reference": "T150.210.21.031.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 345.0,
+          "currency": "EUR",
+          "price_eur": 345.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1502102103100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1502103302100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 34 mm",
+      "reference": "T150.210.33.021.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1502103302100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1504171135100",
+      "brand": "Tissot",
+      "collection": "PR 100",
+      "model": "PR 100 40 mm Chronographe",
+      "reference": "T150.417.11.351.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-pr-100-t1504171135100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1372101109100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX 35 mm",
+      "reference": "T137.210.11.091.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-prx-t1372101109100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1372103302100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX 35 mm",
+      "reference": "T137.210.33.021.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-prx-t1372103302100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1374101103100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX 40 mm",
+      "reference": "T137.410.11.031.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-prx-t1374101103100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1374101105100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX 40 mm",
+      "reference": "T137.410.11.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-prx-t1374101105100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1374101109100",
+      "brand": "Tissot",
+      "collection": "PRX",
+      "model": "PRX 40 mm",
+      "reference": "T137.410.11.091.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 395.0,
+          "currency": "EUR",
+          "price_eur": 395.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-prx-t1374101109100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1202101711600",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 36 mm",
+      "reference": "T120.210.17.116.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 545.0,
+          "currency": "EUR",
+          "price_eur": 545.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1202101711600/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1202102105100",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 36 mm",
+      "reference": "T120.210.21.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1202102105100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204071105100",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 43 mm Automatique",
+      "reference": "T120.407.11.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 895.0,
+          "currency": "EUR",
+          "price_eur": 895.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204071105100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204101104100",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 40 mm",
+      "reference": "T120.410.11.041.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 495.0,
+          "currency": "EUR",
+          "price_eur": 495.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204101104100/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204171104101",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 45,5 mm Chronographe",
+      "reference": "T120.417.11.041.01",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 645.0,
+          "currency": "EUR",
+          "price_eur": 645.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204171104101/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204171104103",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 45,5 mm Chronographe",
+      "reference": "T120.417.11.041.03",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 645.0,
+          "currency": "EUR",
+          "price_eur": 645.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204171104103/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1204171109101",
+      "brand": "Tissot",
+      "collection": "Seastar",
+      "model": "Seastar 1000 45,5 mm Chronographe",
+      "reference": "T120.417.11.091.01",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 645.0,
+          "currency": "EUR",
+          "price_eur": 645.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-seastar-t1204171109101/"
+        }
+      ],
+      "statistics": []
+    },
+    {
+      "watch_id": "tissot-t1256173305100",
+      "brand": "Tissot",
+      "collection": "Supersport Chrono",
+      "model": "Supersport Chrono 45,5 mm Chronographe",
+      "reference": "T125.617.33.051.00",
+      "status": "available",
+      "prices": [
+        {
+          "source_id": "mywatchprices",
+          "price_type": "retail_list",
+          "price_label": "prix public conseillé par la marque, montre neuve",
+          "amount": 575.0,
+          "currency": "EUR",
+          "price_eur": 575.0,
+          "price_dated_on": "2026-12-26",
+          "observed_on": "2026-12-28",
+          "url": "https://mywatchprices.com/montres/tissot-supersport-t1256173305100/"
+        }
+      ],
+      "statistics": []
+    }
+  ]
+}

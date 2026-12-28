@@ -11,6 +11,7 @@ from collections.abc import Iterable
 
 from pydantic import BaseModel, ConfigDict
 
+from cadran.catalog.brands import spellings
 from cadran.catalog.models import Watch
 from cadran.models import ItemKind, MatchMethod, MatchStatus
 from cadran.normalization.reference import compact, reference_key
@@ -24,14 +25,14 @@ CONFIDENCE = {
     MatchMethod.NONE: 0.0,
 }
 AMBIGUOUS_CONFIDENCE = 0.3
-MATCHER_VERSION = "2"
+MATCHER_VERSION = "3"
 """Stored with each result, so that an old decision is never compared with a new rule unknowingly."""
 
 _TOKEN = re.compile(r"[A-Z0-9]+(?:[.\-/][A-Z0-9]+)*")
 # References whose groups may be separated by spaces: "310 30 42 50 01 001", "T137 407 11 041 00".
 _SPACED = re.compile(
     r"(?<![A-Z0-9])(?:\d{3}(?:[ .\-]?\d{2}){4}[ .\-]?\d{3}"
-    r"|T ?\d{3}[ .\-]?\d{3}[ .\-]?\d{2}[ .\-]?\d{3}[ .\-]?\d{2})(?![A-Z0-9])"
+    r"|[CT] ?\d{3}[ .\-]?\d{3}[ .\-]?\d{2}[ .\-]?\d{3}[ .\-]?\d{2})(?![A-Z0-9])"
 )
 # Digits and letters typed apart: "126610 LN".
 _SPLIT_SUFFIX = re.compile(r"(?<![A-Z0-9.\-])(M?\d{5,6})[ \-]([A-Z]{1,4})(?![A-Z0-9])")
@@ -42,8 +43,22 @@ _LOOKS_LIKE_REFERENCE = {
     "Omega": re.compile(r"^\d{3}\.?(?:\d{2}\.?){4}\d{3}$|^\d{4}\.\d{2}(?:\.\d{2})?$"),
     "Seiko": re.compile(r"^[A-Z]{3}[A-Z0-9]\d{2}(?:[A-Z]\d)?$"),
     "Tissot": re.compile(r"^T\d{3}\.?\d{3}\.?\d{2}\.?\d{3}\.?\d{2}$"),
+    "Certina": re.compile(r"^C\d{3}\.?\d{3}\.?\d{2}\.?\d{3}\.?\d{2}$"),
+    "Citizen": re.compile(r"^[A-Z]{2}\d{4}-?\d{2}[A-Z]{1,2}$"),
+    "Casio": re.compile(r"^[A-Z]{1,4}(?:-[A-Z]{0,2})?\d{2,5}[A-Z]{0,6}-\d[0-9A-Z]{0,7}$"),
+    "Timex": re.compile(r"^T(?:W\d[A-Z]\d{5}|\d[A-Z]\d{3})[0-9A-Z]{0,2}$"),
 }
+
+
+def looks_like_reference(brand: str, text: str) -> bool | None:
+    """Whether a text has the shape of a reference of this brand, ``None`` when the shape is not known."""
+    shape = _LOOKS_LIKE_REFERENCE.get(brand)
+    return None if shape is None else bool(shape.match(text.upper()))
+
+
 _YEAR = re.compile(r"^(?:19|20)\d{2}$")
+# Brands of their own, although their name holds the one of another manufacturer.
+_SISTER_BRANDS = re.compile(r"(?<= )(?:grand|king) seiko(?= )")
 # Rolex and Tudor references are short numbers: alone, they could be anything.
 _NEEDS_BRAND = frozenset({"Rolex", "Tudor"})
 _DIAMETER = re.compile(r"(?<![\d.,])(\d{2}(?:[.,]\d{1,2})?) ?mm\b", re.IGNORECASE)
@@ -103,16 +118,26 @@ class ReferenceEvidence(BaseModel):
     """How each reference found was written in the listing."""
 
 
+# "Automatique 60 heures" describes a hundred watches: a title made of such words names none of them.
+_GENERIC = frozenset(
+    {"acier", "automatic", "automatique", "bicolore", "bracelet", "chrono", "chronograph", "chronographe"}
+    | {"classique", "cuir", "dore", "doree", "drive", "eco", "femme", "h", "heures", "homme", "j", "mm", "or"}
+    | {"quartz", "racing", "rose", "solaire", "solar"}
+)
+
+
 class CatalogMatcher:
     def __init__(self, watches: Iterable[Watch]) -> None:
         self._watches = {watch.watch_id: watch for watch in watches}
         self.brands = tuple(dict.fromkeys(watch.brand for watch in self._watches.values()))
+        self._names = {brand: spellings(brand) for brand in self.brands}
         self._by_key: dict[tuple[str, str], str] = {}
         self._by_digits: dict[str, list[str]] = defaultdict(list)
         self._models: dict[str, list[tuple[frozenset[str], set[str], Watch]]] = defaultdict(list)
         for watch in self._watches.values():
             model_words = frozenset(words(watch.model).split())
-            self._models[watch.brand].append((model_words, self._qualifiers(watch.model), watch))
+            if any(word not in _GENERIC and not word.isdigit() for word in model_words):
+                self._models[watch.brand].append((model_words, self._qualifiers(watch.model), watch))
             self._by_key[watch.brand, watch.reference_key] = watch.watch_id
             root = re.match(r"^(\d{5,6})[A-Z]", watch.reference_key)
             if root:
@@ -130,8 +155,8 @@ class CatalogMatcher:
         upper = clean(title).upper()
         if reference_hint:
             upper = f"{clean(reference_hint).upper()} | {upper}"
-        folded = f" {words(title)} {words(brand_hint or '')} "
-        brands = tuple(brand for brand in self.brands if f" {words(brand)} " in folded)
+        folded = _SISTER_BRANDS.sub(" ", f" {words(title)} {words(brand_hint or '')} ")
+        brands = tuple(brand for brand, names in self._names.items() if any(f" {name} " in folded for name in names))
 
         found: dict[str, MatchMethod] = {}
         spelled: dict[str, str] = {}

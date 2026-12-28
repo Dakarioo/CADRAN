@@ -46,6 +46,13 @@ def test_workflows_cannot_write_to_the_repository(name: str) -> None:
     assert all(re.search(r"@[0-9a-f]{40} # v", line) for line in text.splitlines() if "uses:" in line)
 
 
+def test_a_scheduled_start_is_never_confused_with_a_manual_one() -> None:
+    # GitHub names the event itself: "schedule" or "workflow_dispatch".
+    assert re.findall(r"^  CADRAN_TRIGGER: (.+)$", DAILY, re.MULTILINE) == ["${{ github.event_name }}"]
+    assert "cadran reliability --summary" in step("Fiabilité des collectes")
+    assert "!cancelled()" in step("Fiabilité des collectes")  # measured after a failure too
+
+
 def test_the_database_is_shared_only_after_the_contracts_were_checked() -> None:
     assert "cadran db share-check" in step("Copie de l'état")
     assert "env.CADRAN_DATABASE_URL == ''" in step("Copie de l'état")

@@ -7,14 +7,12 @@ Workflow : `.github/workflows/daily.yml`. Il remplace la procédure de la Phase 
 | Élément | État au 28 décembre 2026 |
 |---|---|
 | Déclenchement quotidien à 06 h 15, heure de Paris | **Actif** dès la publication du workflow ; premier passage prévu le 29 décembre 2026 |
-| Déclenchement manuel | Exécuté deux fois avec succès ; le second passage a relu l'état du premier |
+| Déclenchement manuel | Exécuté avec succès ; détail et comparaison : [DAILY_RELIABILITY_REPORT.md](DAILY_RELIABILITY_REPORT.md) |
 | Taux BCE, métadonnées Wikidata | Actifs, sans identifiant |
 | MyWatchPrices, Galerie des Montres | Actifs, sans identifiant : prix de montres neuves sous licence ouverte |
+| MostExpensiveWatches | Actif, sans identifiant : résultats de ventes d'au moins 250 000 dollars, sous licence ouverte |
 | eBay, vendeurs partenaires | Fermés, faute d'autorisation |
 | Historique durable | Local seulement ; sur GitHub, relais temporaire |
-
-Les exécutions réellement observées sont consignées dans la section 22 du
-[rapport de phase](../../reports/PHASE_02_FINAL_REPORT.md#22-état-github).
 
 **Une exécution réussie ne signifie pas qu'un prix a été collecté.** Le résumé de chaque exécution donne le nombre de prix
 reçus, par nature. Une exécution limitée aux taux et aux métadonnées l'indique.
@@ -49,7 +47,7 @@ Settings, Secrets and variables, Actions, onglet Variables :
 | 5 | Migration du schéma | Arrêt avant collecte |
 | 6 | Pipeline : taux, métadonnées, prix, conservation, statistiques | Seconde tentative |
 | 7 | Seconde tentative après deux minutes, limitée aux étapes en échec | Exécution en échec |
-| 8 | Exports publiables et état des sources | Exécution en échec |
+| 8 | Exports publiables, état des sources, fiabilité des collectes | Exécution en échec |
 | 9 | Copie de l'état, si toutes les licences permettent la redistribution | Historique non relayé |
 | 10 | Dépôt des rapports et des exports, conservés 30 jours | Exécution en échec |
 
@@ -60,7 +58,7 @@ Un échec apparaît dans l'onglet Actions et GitHub prévient l'auteur par courr
 | | Avec `CADRAN_DATABASE_URL` | Sans (situation actuelle) |
 |---|---|---|
 | Où est l'état | Base PostgreSQL privée | Artefact GitHub `etat-temporaire` |
-| Durable | Oui | **Non** |
+| Durable | Oui, une fois la [preuve de persistance](../infrastructure/POSTGRESQL_DEPLOYMENT.md#preuve-de-persistance) apportée | **Non** |
 | Durée | Celle de la base | 30 jours ; perdu si le workflow s'arrête plus longtemps |
 | Accès | Privé | Téléchargeable par tout utilisateur connecté à GitHub |
 
@@ -75,9 +73,10 @@ crée aucun commit.
 
 | Source | Fréquence | Raison |
 |---|---|---|
-| BCE | Chaque jour | Publication vers 16 h les jours ouvrés ; 90 jours relus, ce qui comble les jours manqués |
+| BCE | Chaque jour | Publication vers 16 h les jours ouvrés ; 90 jours relus, ce qui comble les jours manqués. L'historique de 400 jours est lu une fois, pour convertir les ventes passées |
 | Wikidata | Chaque jour | Contrôle ; le fichier versionné n'est réécrit que si le contenu change |
 | MyWatchPrices | Chaque jour | Fichier mis à jour chaque jour par l'éditeur |
+| MostExpensiveWatches | Tous les 7 jours | Fichier annuel complété au fil des ventes |
 | Galerie des Montres | Tous les 30 jours | Fichier sans rythme annoncé ; entre-temps l'étape indique `not_due` |
 | eBay, partenaires | Aucune | Pas d'autorisation |
 
@@ -93,6 +92,8 @@ crée aucun commit.
 | Durée de l'exécution | 25 minutes au plus |
 | Isolement | Une source en échec n'empêche pas les autres et n'écrit rien |
 | Collecte vide ou effondrée | Signalée ; aucune annonce n'est déclarée disparue |
+| Plus de 30 % de prix modifiés brutalement | Lot refusé en entier, rien n'est écrit |
+| Exécution tuée | Étapes terminées conservées, reprise par `--retry-failed`, verrou libéré après 60 minutes |
 
 Journaux au format JSON, sans secret ni adresse de connexion. Après une interruption longue, relancer suffit : les taux
 manquants sont relus et les prix reprennent au jour présent. Un prix non relevé un jour donné ne se reconstitue pas, sauf
@@ -107,6 +108,7 @@ uv run cadran run --retry-failed                  # étapes en échec du dernier
 uv run cadran backfill mywatchprices              # éditions antérieures publiées par la source
 uv run cadran status                              # état de chaque source
 uv run cadran freshness                           # âge des données
+uv run cadran reliability                         # taux de réussite, durées, volumes, planification
 ```
 
 | Code de sortie | Sens |
@@ -128,6 +130,8 @@ uv run cadran freshness                           # âge des données
 | `timeout`, `source_unavailable` | Panne temporaire après trois réessais | `--retry-failed` |
 | `malformed_response` | Le format de la source a changé | Adapter le connecteur et ses tests |
 | `http_error` | Réponse inattendue | Vérifier l'adresse de la source |
+| `suspicious_batch` | Trop de prix ont changé d'un coup | Contrôler le fichier de la source avant de relancer |
+| `stale_feed` | Fichier partenaire trop ancien | Demander un export récent |
 | `storage_error` | Base inaccessible ou contrainte violée | Consulter les journaux ; l'étape a été annulée |
 
 ## Secrets

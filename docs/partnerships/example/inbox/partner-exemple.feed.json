@@ -1,0 +1,25 @@
+{
+  "format": "xml",
+  "records": "stock/montre",
+  "fields": {
+    "external_id": "@ref",
+    "title": "titre",
+    "price_text": "prix",
+    "brand_hint": "marque",
+    "reference_hint": "reference",
+    "condition_text": "etat",
+    "production_year": "annee",
+    "has_box": "accessoires/@boite",
+    "has_papers": "accessoires/@papiers"
+  },
+  "constants": {
+    "currency_text": "EUR",
+    "price_type": "asking"
+  },
+  "conditions": {
+    "Grade A": "unworn",
+    "Grade B": "very_good",
+    "Grade C": "good"
+  },
+  "max_age_days": 7
+}

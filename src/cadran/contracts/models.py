@@ -94,6 +94,8 @@ class SourceContract(BaseModel):
 
     allowed_fields: tuple[str, ...] = ()
     price_types: tuple[PriceType, ...] = ()
+    coverage_limits: str | None = None
+    """What the source leaves out by construction. Every statistic drawn from it repeats this sentence."""
     storage_allowed: Permission = Permission.UNKNOWN
     retention_days: int | None = Field(ge=0)
     """Days an observation may be kept. ``null`` states that the provider sets no limit."""

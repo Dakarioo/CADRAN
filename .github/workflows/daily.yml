@@ -16,6 +16,7 @@ on:
           - enrich:wikidata
           - listings:mywatchprices
           - listings:galerie_des_montres
+          - listings:mostexpensivewatches
           - listings:ebay
           - listings:partner_feed
           - analytics
@@ -33,6 +34,8 @@ concurrency:
 
 env:
   CADRAN_MODE: ci
+  # Un départ planifié et un départ manuel sont distingués dans la base et dans les rapports.
+  CADRAN_TRIGGER: ${{ github.event_name }}
   STATE_ARTIFACT: etat-temporaire
 
 jobs:
@@ -120,6 +123,10 @@ jobs:
       - name: État des sources
         if: ${{ !cancelled() && steps.schema.outcome == 'success' }}
         run: uv run --no-sync cadran status --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Fiabilité des collectes
+        if: ${{ !cancelled() && steps.schema.outcome == 'success' }}
+        run: uv run --no-sync cadran reliability --summary "$GITHUB_STEP_SUMMARY"
 
       # Un artefact de dépôt public est téléchargeable : la base n'y est déposée que si le contrat de
       # chaque source présente autorise la redistribution de ses enregistrements.

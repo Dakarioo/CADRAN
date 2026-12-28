@@ -1,0 +1,171 @@
+{
+  "schema_version": "2.0",
+  "name": "pipeline_status",
+  "data_origin": "real",
+  "generated_at": "2026-12-28T18:35:41Z",
+  "data_as_of": "2026-12-28",
+  "status": "available",
+  "perimeter": "Toutes les sources connues, y compris celles qui restent fermées",
+  "price_nature": {},
+  "observations": 19205,
+  "sources": [],
+  "methodology": "Taux de réussite sur 30 jours, tentatives réelles seulement. Une exécution manuelle n'est jamais comptée comme planifiée.",
+  "restrictions": [],
+  "warning": "Information technique : une exécution réussie ne signifie pas qu'un prix a été collecté.",
+  "data": {
+    "state": "failed",
+    "last_run_at": "2026-12-28T18:28:32.664891Z",
+    "last_run_status": "success",
+    "last_run_trigger": "local",
+    "last_successful_run_at": "2026-12-28T18:28:32.664891Z",
+    "first_scheduled_run_at": null,
+    "issues_of_last_run": {
+      "possible_duplicate": 4
+    },
+    "persistence": {
+      "kind": "local_file",
+      "is_long_term": false,
+      "guarantee": "Fichier sur un poste : conservé tant que le poste et ses sauvegardes le sont.",
+      "run_days": 1,
+      "observation_days": 2
+    },
+    "sources": [
+      {
+        "source_id": "chrono24",
+        "provider": "Chrono24",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "success_rate": null,
+        "attempts": 0,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0
+      },
+      {
+        "source_id": "ebay",
+        "provider": "eBay",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "success_rate": null,
+        "attempts": 0,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0
+      },
+      {
+        "source_id": "ecb",
+        "provider": "Banque centrale européenne",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T18:20:42.436073Z",
+        "last_success_at": "2026-12-28T18:20:42.436073Z",
+        "consecutive_failures": 0,
+        "success_rate": 1.0,
+        "attempts": 8,
+        "fetched": 1827,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 8117
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "provider": "Galerie des Montres",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T18:20:42.436073Z",
+        "last_success_at": "2026-12-28T18:20:42.436073Z",
+        "consecutive_failures": 0,
+        "success_rate": 1.0,
+        "attempts": 2,
+        "fetched": 9801,
+        "valid_prices": 9652,
+        "rejected": 35,
+        "matching_rate": 0.9849,
+        "observations": 9653
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "provider": "MostExpensiveWatches",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T18:28:32.664891Z",
+        "last_success_at": "2026-12-28T18:28:32.664891Z",
+        "consecutive_failures": 0,
+        "success_rate": 1.0,
+        "attempts": 2,
+        "fetched": 305,
+        "valid_prices": 305,
+        "rejected": 0,
+        "matching_rate": 0.577,
+        "observations": 305
+      },
+      {
+        "source_id": "mywatchprices",
+        "provider": "MyWatchPrices",
+        "state": "healthy",
+        "reasons": [],
+        "last_attempt_at": "2026-12-28T18:20:42.436073Z",
+        "last_success_at": "2026-12-28T18:20:42.436073Z",
+        "consecutive_failures": 0,
+        "success_rate": 1.0,
+        "attempts": 4,
+        "fetched": 740,
+        "valid_prices": 576,
+        "rejected": 0,
+        "matching_rate": 1.0,
+        "observations": 1130
+      },
+      {
+        "source_id": "watchcharts",
+        "provider": "WatchCharts",
+        "state": "waiting_for_permission",
+        "reasons": [
+          "permission not_requested"
+        ],
+        "last_attempt_at": null,
+        "last_success_at": null,
+        "consecutive_failures": 0,
+        "success_rate": null,
+        "attempts": 0,
+        "fetched": null,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0
+      },
+      {
+        "source_id": "wikidata",
+        "provider": "Wikidata",
+        "state": "failed",
+        "reasons": [
+          "3 échec(s) consécutif(s)"
+        ],
+        "last_attempt_at": "2026-12-28T17:14:08.508577Z",
+        "last_success_at": "2026-12-28T16:58:49.922005Z",
+        "consecutive_failures": 3,
+        "success_rate": 0.625,
+        "attempts": 8,
+        "fetched": 18,
+        "valid_prices": null,
+        "rejected": null,
+        "matching_rate": null,
+        "observations": 0
+      }
+    ]
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "schema_version": "2.0",
+  "name": "data_freshness",
+  "data_origin": "synthetic",
+  "generated_at": "2026-01-15T05:15:00Z",
+  "data_as_of": "2026-01-15",
+  "status": "available",
+  "perimeter": "Sources qui ont fourni des données et dont le contrat autorise la publication de mesures agrégées",
+  "price_nature": {},
+  "observations": 29,
+  "sources": [
+    {
+      "source_id": "ecb",
+      "provider": "Banque centrale européenne (test)",
+      "license": "Réutilisation gratuite avec mention de la source",
+      "attribution": "Source : Banque centrale européenne",
+      "terms_url": "https://www.ecb.europa.eu/services/using-our-site/disclaimer/html/index.en.html",
+      "coverage_limits": null
+    },
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres (test)",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "provider": "MostExpensiveWatches (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)",
+      "terms_url": "https://mostexpensivewatches.net/terms",
+      "coverage_limits": "Résultats inventés pour les tests, d'au moins 1 000 USD."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "partner-synthetic",
+      "provider": "Partenaire inventé",
+      "license": "Données inventées pour les tests",
+      "attribution": "Source : partenaire inventé",
+      "terms_url": "https://example.invalid/terms",
+      "coverage_limits": null
+    }
+  ],
+  "methodology": "Âge : jours écoulés depuis la dernière donnée. Une source est périmée au-delà de son propre intervalle de lecture, augmenté d'une marge.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment inventé pour les tests.",
+    "mostexpensivewatches : Résultats inventés pour les tests, d'au moins 1 000 USD.",
+    "mywatchprices : Assortiment inventé pour les tests."
+  ],
+  "warning": "Information technique : une exécution réussie ne signifie pas qu'un prix a été collecté.",
+  "data": [
+    {
+      "source_id": "ecb",
+      "kind": "exchange_rates",
+      "status": "available",
+      "first_day": "2025-06-10",
+      "last_day": "2026-01-14",
+      "age_days": 1,
+      "observations": 12
+    },
+    {
+      "source_id": "galerie_des_montres",
+      "kind": "listings",
+      "status": "available",
+      "first_day": "2026-01-15",
+      "last_day": "2026-01-15",
+      "age_days": 0,
+      "observations": 3
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "kind": "listings",
+      "status": "available",
+      "first_day": "2026-01-15",
+      "last_day": "2026-01-15",
+      "age_days": 0,
+      "observations": 3
+    },
+    {
+      "source_id": "mywatchprices",
+      "kind": "listings",
+      "status": "available",
+      "first_day": "2026-01-15",
+      "last_day": "2026-01-15",
+      "age_days": 0,
+      "observations": 7
+    },
+    {
+      "source_id": "partner-synthetic",
+      "kind": "listings",
+      "status": "available",
+      "first_day": "2026-01-15",
+      "last_day": "2026-01-15",
+      "age_days": 0,
+      "observations": 4
+    }
+  ]
+}

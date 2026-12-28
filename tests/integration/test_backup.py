@@ -11,9 +11,10 @@ from sqlalchemy import create_engine, func, select, text
 from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
+from cadran.cli import main
 from cadran.config.settings import Settings
 from cadran.contracts.registry import ContractRegistry
-from cadran.storage import backup
+from cadran.storage import backup, encryption
 from cadran.storage.backup import BackupError, BackupManifest
 from cadran.storage.database import migrate, open_database
 from cadran.storage.repository import delete_listing, purge_source
@@ -95,8 +96,14 @@ def _recreate(url: str, name: str) -> None:
 
 def test_a_backup_can_be_verified_and_restored(vault: Vault) -> None:
     path, manifest = vault.create()
-    assert manifest.rows["listings"] == 29
-    assert manifest.sources == {"ebay": 15, "galerie_des_montres": 3, "mywatchprices": 7, PARTNER: 4}
+    assert manifest.rows["listings"] == 32
+    assert manifest.sources == {
+        "ebay": 15,
+        "galerie_des_montres": 3,
+        "mostexpensivewatches": 3,
+        "mywatchprices": 7,
+        PARTNER: 4,
+    }
     assert vault.verify(path) == manifest
     report = vault.restore(path)
     assert report.rows == manifest.rows
@@ -122,7 +129,12 @@ def test_a_restoration_applies_the_deletions_decided_since(vault: Vault) -> None
         session.commit()
     assert "P-1" not in vault.journal.read_text(encoding="utf-8")  # only a hash is kept
     assert vault.restore(path, after=timedelta(hours=1)).replayed_deletions == 16
-    assert vault.restored() == {"galerie_des_montres": 3, "mywatchprices": 7, PARTNER: 3}
+    assert vault.restored() == {
+        "galerie_des_montres": 3,
+        "mostexpensivewatches": 3,
+        "mywatchprices": 7,
+        PARTNER: 3,
+    }
 
 
 def test_a_deletion_older_than_the_backup_is_not_applied(vault: Vault) -> None:
@@ -233,3 +245,65 @@ def test_the_password_never_reaches_the_command_line(monkeypatch: pytest.MonkeyP
     assert "s@cret" not in " ".join(command)
     assert (received["PGPASSWORD"], received["PGHOST"], received["PGPORT"]) == ("s@cret", "db.invalid", "6543")
     assert (received["PGDATABASE"], received["PGSSLMODE"]) == ("cadran", "require")
+
+
+# --- Encryption and scheduled command
+
+
+def test_an_encrypted_backup_needs_its_passphrase(vault: Vault, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setattr(encryption, "_COST", {"n": 2**4, "r": 8, "p": 1})
+    secret = "a synthetic passphrase"
+    manifest = backup.create_backup(
+        vault.url, vault.directory, vault.contracts, NOW, keep_days=30, pg_bin=vault.pg_bin, passphrase=secret
+    )
+    path = vault.directory / manifest.file
+    assert (manifest.is_encrypted, path.suffix) == (True, ".enc")
+    assert b"Montre" not in path.read_bytes()
+    assert [item.name for item in vault.directory.iterdir() if "partial" in item.name] == []
+    with pytest.raises(BackupError, match="is encrypted"):
+        vault.verify(path)
+    with pytest.raises(BackupError, match="wrong passphrase"):
+        backup.verify_backup(path, pg_bin=vault.pg_bin, passphrase=secret + "x")
+    report = backup.restore_backup(
+        path, vault.target, vault.contracts, NOW, journal=vault.journal, pg_bin=vault.pg_bin, passphrase=secret
+    )
+    assert report.rows == manifest.rows
+    assert vault.restored() == manifest.sources
+
+
+def test_the_scheduled_command_proves_the_restoration_and_rotates(
+    harness: Harness, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    harness.run()
+    monkeypatch.setattr(encryption, "_COST", {"n": 2**4, "r": 8, "p": 1})
+    old = backup.create_backup(
+        harness.settings.database_url, tmp_path / "vault", ContractRegistry({}), NOW - timedelta(days=60), keep_days=30
+    )
+    monkeypatch.setenv("CADRAN_DATABASE_URL", harness.settings.database_url)
+    monkeypatch.setenv("CADRAN_CONTRACTS_DIR", str(harness.settings.contracts_dir))
+    monkeypatch.setenv("CADRAN_BACKUPS_DIR", str(tmp_path / "vault"))
+    monkeypatch.setenv("CADRAN_BACKUP_PASSPHRASE", "a synthetic passphrase")
+    assert main(["backup", "run"]) == 0
+    output = capsys.readouterr().out
+    assert "chiffrée, vérifiée" in output
+    assert "Restauration essayée" in output
+    assert old.file in output
+    assert [path.suffix for path in (tmp_path / "vault").glob("cadran-*") if "manifest" not in path.name] == [".enc"]
+
+
+def test_a_failed_backup_deletes_nothing(harness: Harness, monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    harness.run()
+    vault = tmp_path / "vault"
+    expired = backup.create_backup(
+        harness.settings.database_url, vault, ContractRegistry({}), NOW - timedelta(days=60), keep_days=30
+    )
+    monkeypatch.setenv("CADRAN_DATABASE_URL", harness.settings.database_url)
+    monkeypatch.setenv("CADRAN_CONTRACTS_DIR", str(harness.settings.contracts_dir))
+    monkeypatch.setenv("CADRAN_BACKUPS_DIR", str(vault))
+    monkeypatch.setattr(backup, "verify_backup", _refuse)
+    assert main(["backup", "run"]) == 1
+    assert (vault / expired.file).exists()
+
+
+def _refuse(*_arguments: object, **_options: object) -> None:
+    raise backup.BackupError("unreadable copy")

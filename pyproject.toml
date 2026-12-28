@@ -1,6 +1,6 @@
 [project]
 name = "cadran"
-version = "0.2.0"
+version = "0.3.0"
 description = "CADRAN : socle de données pour l'observation du marché horloger"
 readme = "README.md"
 requires-python = ">=3.12"
@@ -16,12 +16,15 @@ dependencies = [
 
 [project.optional-dependencies]
 postgres = ["psycopg[binary]>=3.2"]
+encryption = ["cryptography>=45"]
 
 [project.scripts]
 cadran = "cadran.cli:main"
 
 [dependency-groups]
 dev = [
+    "cryptography>=45",
+    "jsonschema>=4.25",
     "mypy>=1.17",
     "pytest>=8.4",
     "pytest-cov>=7.0",

@@ -10,7 +10,8 @@ import os
 import shutil
 import sqlite3
 import subprocess
-from collections.abc import Iterator
+import tempfile
+from collections.abc import Callable, Iterator
 from contextlib import closing, contextmanager
 from datetime import date, datetime, timedelta
 from pathlib import Path
@@ -21,11 +22,13 @@ from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from cadran.contracts.registry import ContractRegistry
-from cadran.storage.database import create_database_engine, current_revision, open_database
+from cadran.storage import encryption
+from cadran.storage.database import connection_url, create_database_engine, current_revision, open_database
 from cadran.storage.repository import apply_retention, delete_listing, purge_source
 from cadran.storage.schema import Base, ListingRow, SourceRow
 
 MANIFEST_SUFFIX = ".manifest.json"
+ENCRYPTED_SUFFIX = ".enc"
 JOURNAL = "deletions.jsonl"
 _LIBPQ_OPTIONS = {"sslmode": "PGSSLMODE", "sslrootcert": "PGSSLROOTCERT", "channel_binding": "PGCHANNELBINDING"}
 
@@ -47,6 +50,7 @@ class BackupManifest(BaseModel):
     rows: dict[str, int]
     sources: dict[str, int]
     """Listings held for each source: tells which backups a withdrawal concerns."""
+    is_encrypted: bool = False
 
 
 class Deletion(BaseModel):
@@ -69,14 +73,22 @@ class RestoreReport(BaseModel):
 
 
 def create_backup(
-    url: str, directory: Path, contracts: ContractRegistry, now: datetime, *, keep_days: int, pg_bin: Path | None = None
+    url: str,
+    directory: Path,
+    contracts: ContractRegistry,
+    now: datetime,
+    *,
+    keep_days: int,
+    pg_bin: Path | None = None,
+    passphrase: str | None = None,
 ) -> BackupManifest:
     revision = current_revision(url)
     if revision is None:
         raise BackupError("the database is empty: nothing to back up")
     directory.mkdir(parents=True, exist_ok=True)
     backend = make_url(url).get_backend_name()
-    path = directory / f"cadran-{now:%Y%m%dT%H%M%SZ}{'.sqlite' if backend == 'sqlite' else '.dump'}"
+    suffix = (".sqlite" if backend == "sqlite" else ".dump") + (ENCRYPTED_SUFFIX if passphrase else "")
+    path = directory / f"cadran-{now:%Y%m%dT%H%M%SZ}{suffix}"
     if path.exists():
         raise BackupError(f"{path.name} already exists")
     temporary = path.with_name(f"{path.name}.partial")
@@ -88,6 +100,9 @@ def create_backup(
                 rows, sources = _count(connection), _sources(connection)
         else:
             rows, sources = _dump_postgresql(engine, url, temporary, pg_bin)
+        if passphrase:
+            # Loaded whole in memory: suited to databases of a few hundred megabytes.
+            temporary.write_bytes(_sealed(encryption.encrypt, temporary.read_bytes(), passphrase))
         temporary.replace(path)
     finally:
         engine.dispose()
@@ -108,18 +123,46 @@ def create_backup(
         sha256=_checksum(path),
         rows=rows,
         sources=sources,
+        is_encrypted=passphrase is not None,
     )
     _manifest_path(path).write_text(manifest.model_dump_json(indent=2) + "\n", encoding="utf-8", newline="\n")
     return manifest
 
 
-def verify_backup(path: Path, *, pg_bin: Path | None = None) -> BackupManifest:
+def verify_backup(path: Path, *, pg_bin: Path | None = None, passphrase: str | None = None) -> BackupManifest:
     """Check the file against its manifest, then that the database inside is readable."""
+    with _opened(path, passphrase) as (manifest, readable):
+        _check_content(readable, manifest, pg_bin)
+    return manifest
+
+
+@contextmanager
+def _opened(path: Path, passphrase: str | None) -> Iterator[tuple[BackupManifest, Path]]:
+    """The manifest and a readable file: the backup itself, or a deciphered copy that does not outlive the check."""
     manifest = read_manifest(path)
     if not path.exists():
         raise BackupError(f"{path.name}: missing file")
     if _checksum(path) != manifest.sha256:
         raise BackupError(f"{path.name}: checksum differs from the manifest")
+    if not manifest.is_encrypted:
+        yield manifest, path
+        return
+    if not passphrase:
+        raise BackupError(f"{path.name} is encrypted: set CADRAN_BACKUP_PASSPHRASE")
+    with tempfile.TemporaryDirectory(prefix="cadran-backup-") as folder:
+        readable = Path(folder) / path.name.removesuffix(ENCRYPTED_SUFFIX)
+        readable.write_bytes(_sealed(encryption.decrypt, path.read_bytes(), passphrase))
+        yield manifest, readable
+
+
+def _sealed(operation: Callable[[bytes, str], bytes], content: bytes, passphrase: str) -> bytes:
+    try:
+        return operation(content, passphrase)
+    except encryption.EncryptionError as error:
+        raise BackupError(str(error)) from error
+
+
+def _check_content(path: Path, manifest: BackupManifest, pg_bin: Path | None) -> None:
     if manifest.backend == "sqlite":
         with _sqlite_engine(path) as engine, engine.connect() as connection:
             if connection.scalar(text("PRAGMA integrity_check")) != "ok":
@@ -133,7 +176,6 @@ def verify_backup(path: Path, *, pg_bin: Path | None = None) -> BackupManifest:
         missing = [table for table in manifest.rows if f" TABLE DATA public {table} " not in listing]
         if missing:
             raise BackupError(f"{path.name}: missing tables: {', '.join(missing)}")
-    return manifest
 
 
 def restore_backup(
@@ -144,9 +186,10 @@ def restore_backup(
     *,
     journal: Path,
     pg_bin: Path | None = None,
+    passphrase: str | None = None,
 ) -> RestoreReport:
     """Restore into an empty database, migrate it, then apply what was deleted since the backup."""
-    manifest = verify_backup(path, pg_bin=pg_bin)
+    manifest = verify_backup(path, pg_bin=pg_bin, passphrase=passphrase)
     backend = make_url(target_url).get_backend_name()
     if backend != manifest.backend:
         raise BackupError(f"a {manifest.backend} backup cannot be restored into {backend}")
@@ -157,13 +200,14 @@ def restore_backup(
     if backend == "sqlite":
         target = Path(make_url(target_url).database or "")
         target.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(path, target)
+        with _opened(path, passphrase) as (_, readable):
+            shutil.copyfile(readable, target)
     else:
         arguments = ("--exit-on-error", "--no-owner", "--no-privileges", "--single-transaction")
         environment = _libpq_environment(target_url)
-        _run(
-            pg_bin, "pg_restore", *arguments, "--dbname", environment["PGDATABASE"], str(path), environment=environment
-        )
+        with _opened(path, passphrase) as (_, readable):
+            options = (*arguments, "--dbname", environment["PGDATABASE"], str(readable))
+            _run(pg_bin, "pg_restore", *options, environment=environment)
 
     engine = open_database(target_url)
     try:
@@ -178,6 +222,15 @@ def restore_backup(
     finally:
         engine.dispose()
     return RestoreReport(rows=rows, replayed_deletions=replayed, expired_observations=sum(expired.values()))
+
+
+def rehearse_restore(
+    path: Path, contracts: ContractRegistry, now: datetime, *, journal: Path, passphrase: str | None = None
+) -> RestoreReport:
+    """Restore a SQLite backup into a temporary database. A backup never restored proves nothing."""
+    with tempfile.TemporaryDirectory(prefix="cadran-rehearsal-") as folder:
+        target = f"sqlite:///{(Path(folder) / 'rehearsal.db').as_posix()}"
+        return restore_backup(path, target, contracts, now, journal=journal, passphrase=passphrase)
 
 
 def prune_backups(directory: Path, today: date) -> list[str]:
@@ -279,7 +332,7 @@ def _dump_postgresql(
 
 def _libpq_environment(url: str) -> dict[str, str]:
     """Connection settings go through the environment: a command line is visible to every process."""
-    parsed = make_url(url)
+    parsed = connection_url(url)
     values = {
         "PGHOST": parsed.host,
         "PGPORT": str(parsed.port) if parsed.port else None,

@@ -41,9 +41,9 @@ et des pages de contact de chaque site. **Aucune n'a été contactée.**
 
 | N° | Vendeur | Coordonnées professionnelles | Intérêt pour CADRAN | Statut |
 |---|---|---|---|---|
-| 1 | Cresus | 04 72 32 20 00 ; page contact du site | Élevé : large stock français, marques du catalogue pilote | Non contacté |
-| 2 | Collector Square | contact@collectorsquare.com ; +33 1 85 39 06 30 | Élevé : pratique déjà l'analyse de résultats d'enchères | Non contacté |
-| 3 | Kronos 360 | 01 82 83 36 92 ; formulaire du site | Élevé : spécialiste français de l'occasion | Non contacté |
+| 1 | Cresus, enseigne éditée par Maty | 04 72 32 20 00 ; [formulaire](https://www.cresus.fr/contact.html) | Élevé : statut « vendu » affiché, marques du catalogue pilote | Demande rédigée, non envoyée |
+| 2 | Collector Square | contact@collectorsquare.com ; +33 1 46 34 35 30 | Élevé : état décrit en détail, analyse déjà des résultats d'enchères | Demande rédigée, non envoyée |
+| 3 | Kronos 360 | 01 82 83 36 92 ; [formulaire](https://www.kronos360.com/fr/nous-contacter) | Élevé : son indice repose sur des prix de vente constatés | Demande rédigée, non envoyée |
 | 4 | Romain Réa | contact@romainrea.com ; +33 1 42 61 43 44 | Moyen : petites séries anciennes, expertise utile | Non contacté |
 | 5 | Chronext | support@chronext.com ; +49 221 98259056 | Élevé : couvre les cinq marques du catalogue pilote | Non contacté |
 | 6 | Watchmaster | contact@watchmaster.com ; +41 52 2299 576 | Élevé : occasion uniquement | Non contacté |
@@ -64,7 +64,8 @@ et des pages de contact de chaque site. **Aucune n'a été contactée.**
 
 ## Ordre conseillé
 
-1. **Kronos 360, Cresus et Collector Square** : occasion, France, échanges en français.
+1. **Kronos 360, Collector Square, puis Cresus** : occasion, France, échanges en français. Coordonnées relues et messages
+   personnalisés : [PARTNER_CONTACTS_PHASE_03.md](../partnerships/PARTNER_CONTACTS_PHASE_03.md).
 2. **Zeitauktion, Watchmaster et Bachmann & Scher** : occasion, marques du catalogue pilote.
 3. **Montredo, Chronext et Uhrinstinkt** : les plus larges, donc sans doute les plus sollicités.
 
@@ -74,12 +75,18 @@ Un seul accord suffit pour commencer. Deux ou trois demandes personnalisées val
 
 | Statut | Sens | Effet dans CADRAN |
 |---|---|---|
-| Non contacté | Aucune demande envoyée | Aucun contrat |
+| Non contacté, demande rédigée | Aucune demande envoyée | Aucun contrat |
 | Demande envoyée | Date et canal notés ici | Contrat `pending`, source fermée |
 | Accord écrit | Périmètre et durée signés | Contrat `granted`, preuve `written_agreement` |
 | Refus | Réponse négative | Contrat `denied` |
 | Sans réponse | Une relance au plus, puis abandon | Aucun contrat |
 
-L'absence de réponse n'est pas un accord. Modèles : [français](../partnerships/PARTNERSHIP_REQUEST_FR.md),
+## Repéré en Phase 03
+
+[Bernard Watch](https://www.bernardwatch.com/contact) (États-Unis, occasion) publie un fichier produit quotidien, mais aucune
+licence de réutilisation, et ses pages refusent les clients automatiques. À interroger, pas à collecter.
+
+L'absence de réponse n'est pas un accord. Comparaison des voies :
+[SECOND_HAND_DATA_STRATEGY.md](../partnerships/SECOND_HAND_DATA_STRATEGY.md). Modèles : [français](../partnerships/PARTNERSHIP_REQUEST_FR.md),
 [anglais](../partnerships/PARTNERSHIP_REQUEST_EN.md). Mise en service d'un flux :
 [data/inbox/README.md](../../data/inbox/README.md).

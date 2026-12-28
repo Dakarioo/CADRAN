@@ -45,6 +45,8 @@ _NOUNS: dict[ItemKind, str] = {
         "|handleiding|anleitung|manual de uso|libretto"
     ),
 }
+# "Pile neuve" describes a watch that works: a battery is for sale only when the title starts with it.
+_BATTERY = "|piles?|batteries?|battery"
 _KINDS = tuple(_NOUNS)
 _ANY_NOUN = "|".join(_NOUNS.values())
 
@@ -109,13 +111,23 @@ _WEAK_WATCH = re.compile(
 )
 _PEOPLE = (
     r"(?:hommes?|femmes?|dames?|lui|elle|men|women|him|her|ladies|herren|damen|heren"
-    r"|hombre|mujer|uomo|donna)"
+    r"|hombre|mujer|uomo|donna|poignets?|wrists?)"
 )
 _INTENDED_FOR = "for|pour|fur|voor|para|per|fits?|compatible|passend|adaptable"
 _LEADING_QUALIFIERS = (
     r"(?:(?:genuine|originale?|authentic|authentique|oem|new|neuf|neuve|nos|used|vintage|rare|lot de"
     r"|\d{1,2}) )*"
 )
+
+
+def leading_accessory(title: str) -> ItemKind | None:
+    """Kind of a title that opens with the name of an accessory: "Batterie Citizen 295-5100"."""
+    text = words(title)
+    for kind in _KINDS:
+        nouns = _NOUNS[kind] + (_BATTERY if kind is ItemKind.PART else "")
+        if re.match(rf"(?:{nouns})\b", text):
+            return kind
+    return None
 
 
 def classify(title: str, *, has_reference: bool = False, brands: tuple[str, ...] = ()) -> Classification:
@@ -149,7 +161,8 @@ def classify(title: str, *, has_reference: bool = False, brands: tuple[str, ...]
             return Classification(kind, "accessory_for_watch")
     for kind in _KINDS:
         # "Cadran Rolex 126610LN", "Rolex dial 126610LN", "Genuine Omega bracelet ...": head noun first.
-        head = rf"{_LEADING_QUALIFIERS}{brand_prefix}{_LEADING_QUALIFIERS}(?:{_NOUNS[kind]})\b"
+        nouns = _NOUNS[kind] + (_BATTERY if kind is ItemKind.PART else "")
+        head = rf"{_LEADING_QUALIFIERS}{brand_prefix}{_LEADING_QUALIFIERS}(?:{nouns})\b"
         if re.match(head, text):
             return Classification(kind, "leading_accessory_noun")
 

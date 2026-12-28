@@ -12,13 +12,15 @@ OFFICIAL_HOSTS = {
     "Tudor": "tudorwatch.com",
     "Seiko": "seikowatches.com",
     "Tissot": "tissotwatches.com",
+    "Certina": "certina.com",
+    "Citizen": "citizenwatch.eu",
 }
 
 
-def test_the_catalogue_covers_the_five_brands(catalog: Catalog) -> None:
+def test_the_verified_catalogue_covers_seven_brands(catalog: Catalog) -> None:
     counts = Counter(watch.brand for watch in catalog.watches)
     assert set(counts) == set(OFFICIAL_HOSTS)
-    assert len(catalog.watches) >= 50
+    assert len(catalog.watches) >= 200
     assert min(counts.values()) >= 8
 
 
@@ -31,7 +33,7 @@ def test_every_reference_quotes_its_manufacturer(catalog: Catalog) -> None:
 
 def test_only_sites_open_to_automated_clients_are_declared_as_read_directly(catalog: Catalog) -> None:
     direct = {w.brand for w in catalog.watches if w.verification_method is VerificationMethod.OFFICIAL_PAGE}
-    assert direct == {"Seiko", "Tissot"}
+    assert direct == {"Seiko", "Tissot", "Certina", "Citizen"}
 
 
 def _write(path: Path, **changes: object) -> Path:

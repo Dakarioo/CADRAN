@@ -38,11 +38,14 @@
     "collection_hint",
     "category_text",
     "kind_hint",
-    "identity_from_source"
+    "identity_from_source",
+    "gtin",
+    "case_diameter_mm"
   ],
   "price_types": [
     "retail_offer"
   ],
+  "coverage_limits": "Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode.",
   "storage_allowed": "granted",
   "retention_days": null,
   "historical_analysis_allowed": "granted",

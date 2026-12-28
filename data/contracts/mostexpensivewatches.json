@@ -1,0 +1,68 @@
+{
+  "source_id": "mostexpensivewatches",
+  "provider_name": "MostExpensiveWatches",
+  "provider_country": null,
+  "provider_url": "https://mostexpensivewatches.net/",
+  "kind": "listings",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://mostexpensivewatches.net/data/watch-auction-results-2026.csv",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Our auction record ledger, as identified by its Dataset license, is offered under Creative Commons Attribution 4.0 International (CC BY 4.0). You may share and adapt that licensed material, including commercially",
+      "location": "https://mostexpensivewatches.net/terms",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Download the full dataset (CSV or JSON, CC BY 4.0)",
+      "location": "https://mostexpensivewatches.net/auctions/reports/watch-auction-results-2026/explorer",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "En-tête HTTP du fichier : link: <https://creativecommons.org/licenses/by/4.0/>; rel=\"license\"",
+      "location": "https://mostexpensivewatches.net/data/watch-auction-results-2026.csv",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "terms_url": "https://mostexpensivewatches.net/terms",
+  "allowed_fields": [
+    "external_id",
+    "title",
+    "url",
+    "price_text",
+    "currency_text",
+    "price_type",
+    "price_dated_on",
+    "country",
+    "brand_hint",
+    "reference_hint",
+    "kind_hint",
+    "identity_from_source"
+  ],
+  "price_types": [
+    "hammer_with_fees",
+    "auction_result",
+    "sold"
+  ],
+  "coverage_limits": "Résultats d'enchères d'au moins 250 000 USD, relevés dans un choix de ventes de l'année 2026. Le bas et le milieu du marché en sont absents : une médiane de ce fichier n'est pas le prix d'une marque.",
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)",
+  "refresh_interval_days": 7,
+  "last_verified_at": "2026-12-28",
+  "expires_at": null,
+  "notes": "Seul le fichier de résultats est lu. Les annonces de marchands visibles sur le site ne sont pas couvertes par la licence. Contrôle du 28 décembre 2026 : 16 lots tirés au hasard, 16 prix identiques à ceux publiés par Phillips, Christie's et Bonhams. L'adresse porte l'année : vérifier en janvier 2027 si un nouveau fichier est publié."
+}

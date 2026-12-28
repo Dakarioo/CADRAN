@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- DONNÉES FICTIVES : montres, prix et numéros inventés pour montrer le format -->
+<stock>
+  <montre ref="EX-001">
+    <titre>Montre Rolex Submariner 124060</titre>
+    <marque>Rolex</marque>
+    <reference>124060</reference>
+    <prix>1111</prix>
+    <etat>Grade B</etat>
+    <annee>2022</annee>
+    <accessoires boite="oui" papiers="oui"/>
+  </montre>
+  <montre ref="EX-002">
+    <titre>Montre Tissot PRX Powermatic 80</titre>
+    <marque>Tissot</marque>
+    <reference>T137.407.11.041.00</reference>
+    <prix>222</prix>
+    <etat>Grade C</etat>
+    <annee>2021</annee>
+    <accessoires boite="non" papiers="non précisé"/>
+  </montre>
+  <montre ref="EX-003">
+    <titre>Lunette pour Omega Seamaster 210.30.42.20.01.001</titre>
+    <marque>Omega</marque>
+    <reference>210.30.42.20.01.001</reference>
+    <prix>33</prix>
+    <etat>Grade A</etat>
+    <accessoires boite="non" papiers="non"/>
+  </montre>
+</stock>

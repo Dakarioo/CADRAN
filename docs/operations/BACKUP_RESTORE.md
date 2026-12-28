@@ -1,8 +1,12 @@
 # Sauvegarde et restauration
 
+Commandes et restauration pas à pas. Quoi copier, où et à quel rythme :
+[BACKUP_STRATEGY.md](../infrastructure/BACKUP_STRATEGY.md).
+
 ## Commandes
 
 ```bash
+uv run cadran backup run                                  # à planifier : copie, contrôle, essai de restauration, rotation
 uv run cadran backup create                               # copie, contrôle, manifeste
 uv run cadran backup verify data/backups/<fichier>        # empreinte, structure, nombre de lignes
 uv run cadran backup restore data/backups/<fichier> --to '$CIBLE'
@@ -14,19 +18,11 @@ uv run cadran backup prune                                # supprime les sauvega
 | SQLite | Copie en ligne, cohérente même pendant une écriture | Aucun |
 | PostgreSQL | `pg_dump` au format « custom », sur un instantané unique | `pg_dump` et `pg_restore` au moins aussi récents que le serveur ; sinon `CADRAN_PG_BIN_DIR` |
 
-Une sauvegarde se compose de `cadran-<date UTC>.sqlite` ou `.dump` et de son manifeste : moteur, révision du schéma,
+Une sauvegarde se compose de `cadran-<date UTC>.sqlite` ou `.dump`, suivi de `.enc` si elle est chiffrée, et de son manifeste : moteur, révision du schéma,
 taille, empreinte SHA-256, nombre de lignes par table, annonces par source, date d'expiration.
 
-## Quand sauvegarder
-
-| Moment | Raison |
-|---|---|
-| Avant une mise à jour du code ou un `db downgrade` | Toute commande qui ouvre la base peut la migrer |
-| Chaque semaine, si la base sert d'historique | Les observations passées ne se reconstituent pas |
-| Après `forget` ou `purge-source` | La nouvelle copie permet de supprimer les anciennes |
-
-Aucune sauvegarde n'est planifiée automatiquement en local. Sous Windows, le Planificateur de tâches peut lancer
-`uv run cadran backup create` puis `uv run cadran backup prune`.
+Sauvegarder aussi avant une mise à jour du code ou un `db downgrade`, car toute commande qui ouvre la base peut la migrer, et
+après `forget` ou `purge-source`, pour que les anciennes copies puissent être supprimées.
 
 ## Restaurer
 
@@ -70,12 +66,16 @@ sauvegardes : sans lui, un effacement ne peut pas être rejoué.
 ## Protection
 
 - `data/backups/` est ignoré par Git. Une sauvegarde contient toute la base : la traiter comme la base elle-même.
-- Les fichiers ne sont **pas chiffrés**. Pour une copie hors du poste, utiliser un support chiffré.
+- Les fichiers sont chiffrés si `CADRAN_BACKUP_PASSPHRASE` est défini, **en clair sinon**. Ne jamais sortir une copie en clair
+  du poste.
 - L'adresse de connexion et le mot de passe n'apparaissent ni dans le manifeste, ni dans les messages d'erreur, ni sur la
   ligne de commande de `pg_dump`.
 - Une copie sur le même disque ne protège pas d'une panne du disque.
 
-## Vérifié le 28 décembre 2026
+## Vérifié le 28 décembre 2026, Phase 02
+
+Essais de la Phase 03, avec chiffrement :
+[BACKUP_STRATEGY.md](../infrastructure/BACKUP_STRATEGY.md#essais-du-28-décembre-2026).
 
 | Essai | Résultat |
 |---|---|

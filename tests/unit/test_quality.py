@@ -38,7 +38,9 @@ def test_controls_of_a_listing(matcher: CatalogMatcher) -> None:
 
 def test_controls_of_a_batch(matcher: CatalogMatcher) -> None:
     def found(listings: list[NormalizedListing], stored: StoredBatch, **options: bool) -> list[str]:
-        issues = check_batch(listings, stored, [], source_code="s", max_unmatched_ratio=0.5, **options)
+        issues = check_batch(
+            listings, stored, [], source_code="s", max_unmatched_ratio=0.5, max_batch_ratio=1.5, **options
+        )
         return [issue.rule for issue in issues]
 
     unknown = listing(matcher, "Montre Rolex 16610")
@@ -47,6 +49,8 @@ def test_controls_of_a_batch(matcher: CatalogMatcher) -> None:
     assert found([], batch()) == ["no_record"]
     assert found([known], batch(1), truncated=True) == ["collection_truncated"]
     assert found([known], batch(1, expected=10, shrunk=True)) == ["collection_shrunk"]
+    assert found([known], batch(1, expected=1)) == []
+    assert found([known] * 4, batch(4, expected=2))[-1] == "collection_grew"
     assert found([unknown], batch(1)) == ["too_many_unmatched"]
     assert found([known, known], batch(2)) == ["possible_duplicate"] * 2
 

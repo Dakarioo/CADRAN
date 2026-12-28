@@ -1,0 +1,147 @@
+{
+  "schema_version": "2.0",
+  "name": "price_history",
+  "data_origin": "synthetic",
+  "generated_at": "2026-01-15T05:15:00Z",
+  "data_as_of": "2026-01-15",
+  "status": "insufficient_data",
+  "perimeter": "Médianes par source et par marque, prix successifs des références vérifiées, indices à composition constante",
+  "price_nature": {
+    "retail_list": "prix public conseillé par la marque, montre neuve"
+  },
+  "observations": 3,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres (test)",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "partner-synthetic",
+      "provider": "Partenaire inventé",
+      "license": "Données inventées pour les tests",
+      "attribution": "Source : partenaire inventé",
+      "terms_url": "https://example.invalid/terms",
+      "coverage_limits": null
+    }
+  ],
+  "methodology": "Un point par jour de relevé, puis un par semaine au-delà de trente-cinq jours. Une série d'un seul point est insuffisante. Indice : moyenne géométrique non pondérée des rapports de prix des mêmes références, base 100.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment inventé pour les tests.",
+    "mywatchprices : Assortiment inventé pour les tests."
+  ],
+  "warning": "Une médiane peut varier parce que l'assortiment de la source change, sans qu'aucun prix ait bougé. Seul l'indice à composition constante isole les prix, et il n'est publié que si ses conditions sont réunies.",
+  "data": {
+    "series": [
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": null,
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-01-15",
+            "listings": 6,
+            "q1_eur": 225.0,
+            "median_eur": 300.0,
+            "q3_eur": 375.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Testora",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-01-15",
+            "listings": 5,
+            "q1_eur": 200.0,
+            "median_eur": 300.0,
+            "q3_eur": 400.0
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "watch_id": "seiko-srpd55",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-01-15",
+            "price_dated_on": "2026-01-14",
+            "amount": 300.0
+          }
+        ]
+      }
+    ],
+    "constant_indexes": [
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "status": "insufficient_data",
+        "index_version": "1",
+        "reasons": [
+          "1 dates hebdomadaires sur 5 nécessaires",
+          "0 jours d'historique sur 90 nécessaires",
+          "3 références suivies de bout en bout sur 30 nécessaires"
+        ],
+        "base_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "dates": 1,
+        "panel": 3,
+        "coverage": 1.0,
+        "points": []
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "status": "insufficient_data",
+        "index_version": "1",
+        "reasons": [
+          "1 dates hebdomadaires sur 5 nécessaires",
+          "0 jours d'historique sur 90 nécessaires",
+          "6 références suivies de bout en bout sur 30 nécessaires"
+        ],
+        "base_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "dates": 1,
+        "panel": 6,
+        "coverage": 1.0,
+        "points": []
+      },
+      {
+        "source_id": "partner-synthetic",
+        "price_type": "asking",
+        "status": "insufficient_data",
+        "index_version": "1",
+        "reasons": [
+          "1 dates hebdomadaires sur 5 nécessaires",
+          "0 jours d'historique sur 90 nécessaires",
+          "2 références suivies de bout en bout sur 30 nécessaires"
+        ],
+        "base_day": "2026-01-15",
+        "last_day": "2026-01-15",
+        "dates": 1,
+        "panel": 2,
+        "coverage": 1.0,
+        "points": []
+      }
+    ]
+  }
+}

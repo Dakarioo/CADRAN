@@ -4,9 +4,9 @@ Socle de données pour observer le marché des montres neuves et d'occasion.
 
 [![Vérification](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml)
 
-> **État : Phase 02, premières données réelles.** CADRAN collecte 10 229 prix de montres **neuves**, issus de deux
-> sources ouvertes, en garde l'historique et en tire des statistiques. **Aucun prix d'occasion ni de vente conclue n'est
-> disponible** : aucune source étudiée ne l'autorise sans accord écrit.
+> **État : Phase 03.** CADRAN suit 10 228 prix de montres **neuves** et 305 résultats de ventes d'au moins 250 000 dollars,
+> issus de trois sources ouvertes. **Aucun prix d'occasion courant n'est disponible** : il faut l'accord écrit d'un vendeur,
+> et aucun n'a encore été contacté. L'historique durable est local ; aucune base distante n'est en service.
 
 ## Problématique
 
@@ -25,30 +25,39 @@ Relevé du 28 décembre 2026.
 | Source | Nature du prix | Montres avec prix | Licence |
 |---|---|---|---|
 | [MyWatchPrices](https://mywatchprices.com/presse/) | Prix public conseillé par la marque, neuf | 576 | CC BY 4.0 |
-| [Galerie des Montres](https://galerie-des-montres.fr/observatoire-montres) | Prix affiché par un commerçant, neuf | 9 653 | Licence Ouverte 2.0 |
+| [Galerie des Montres](https://galerie-des-montres.fr/observatoire-montres) | Prix affiché par un commerçant, neuf | 9 652 | Licence Ouverte 2.0 |
+| [MostExpensiveWatches](https://mostexpensivewatches.net/terms) | Résultat d'enchère ou de vente, au moins 250 000 dollars | 305 | CC BY 4.0 |
 
 S'y ajoutent les taux de change de la Banque centrale européenne et les métadonnées de marques de Wikidata.
-Sur les 53 références du catalogue pilote, 7 ont un prix. Un instantané des résultats publiables est disponible dans
-[reports/phase_02/exports](reports/phase_02/exports/README.md).
+
+| Catalogue | Références | Usage |
+|---|---|---|
+| Vérifié | 219, sept marques, dont 161 avec un prix | Identifie les annonces |
+| Candidat | 627, Casio et Timex surtout | En attente de vérification, **jamais présenté comme validé** |
+
+Instantané des résultats publiables : [reports/phase_03](reports/phase_03/README.md).
 
 | Source fermée | Raison |
 |---|---|
 | eBay | Licence contraire à l'usage prévu sans accord écrit ; connecteur prêt, jamais utilisé |
-| Vendeurs partenaires | Aucun accord à ce jour ; connecteur prêt |
+| Vendeurs partenaires | Aucun accord à ce jour ; connecteur prêt, trois demandes rédigées et non envoyées |
 | WatchCharts, Chrono24 | Licence payante inadaptée ; aucun accès officiel |
 
-Aucun site n'est scrapé. Voir la [recherche de sources](docs/data_sources/PHASE_02_SOURCE_RESEARCH.md) et la
+Aucun site n'est scrapé. Voir la [stratégie pour l'occasion](docs/partnerships/SECOND_HAND_DATA_STRATEGY.md), la
+[recherche de sources](docs/data_sources/PHASE_02_SOURCE_RESEARCH.md) et la
 [politique de droits](docs/data_sources/DATA_LICENSE_POLICY.md).
 
 ## Fonctionnalités
 
 - Contrat lisible par le programme pour chaque source : ce qui n'est pas accordé est refusé.
 - Historique des prix par montre : apparition, changement, disparition, retrait, vente confirmée.
-- Statistiques par source, marque, modèle et référence : médiane, quartiles, étendue, variations à 7 et 30 jours.
-- Exports JSON et CSV avec provenance, périmètre et avertissement.
-- Rapprochement explicable avec un catalogue de 53 références vérifiées.
-- SQLite ou PostgreSQL, migrations, sauvegardes contrôlées, durée de conservation par source.
-- Exécution quotidienne sur GitHub Actions, état de chaque source, rapport à chaque passage.
+- Statistiques par source, marque, modèle, référence, catégorie et pays : médiane, quartiles, dispersion, variations.
+- Écart entre prix conseillé et prix affiché d'une même montre neuve ; indice à composition constante, publié seulement
+  quand l'historique suffit.
+- Exports JSON et CSV au schéma versionné, avec provenance, périmètre et avertissement.
+- Rapprochement explicable avec un catalogue à deux niveaux, vérifié et candidat.
+- SQLite ou PostgreSQL : migrations, transfert vérifié de l'un à l'autre, sauvegardes chiffrées et essayées.
+- Exécution quotidienne sur GitHub Actions, reprise après interruption, indicateurs de fiabilité.
 
 Ne sont pas développés : estimation de prix, détection d'annonces atypiques, tableau de bord, interface.
 
@@ -68,9 +77,11 @@ uv sync
 uv run cadran run                # collecte, statistiques, rapport
 uv run cadran stats              # statistiques par marque
 uv run cadran status             # état de chaque source
+uv run cadran coverage           # ce que couvre chaque source
+uv run cadran reliability        # réussites, durées et volumes dans le temps
 uv run cadran sources            # droits de chaque source
 uv run cadran export             # fichiers JSON et CSV publiables
-uv run cadran backup create      # sauvegarde contrôlée de la base
+uv run cadran backup run         # sauvegarde, contrôle, essai de restauration, rotation
 uv run cadran run --fixtures     # démonstration hors ligne, sur données inventées
 ```
 
@@ -80,14 +91,14 @@ et ne rejoignent jamais les données réelles.
 ## Configuration
 
 Aucune configuration n'est nécessaire pour les sources ouvertes. Pour le reste, copier `.env.example` vers `.env`, que
-Git ignore. La base est un fichier SQLite par défaut. PostgreSQL s'active avec `CADRAN_DATABASE_URL`, et `compose.yaml`
-en démarre un en local.
+Git ignore. La base est un fichier SQLite par défaut. PostgreSQL s'active avec `CADRAN_DATABASE_URL` : installation
+locale et hébergements étudiés dans [POSTGRESQL_DEPLOYMENT.md](docs/infrastructure/POSTGRESQL_DEPLOYMENT.md).
 
 ## Tests
 
 ```bash
 uv run pytest -n auto            # tests hors ligne
-uv run pytest -m network         # requêtes réelles aux quatre sources ouvertes
+uv run pytest -m network         # requêtes réelles aux cinq sources ouvertes
 uv run ruff check . && uv run ruff format --check . && uv run mypy
 ```
 
@@ -104,13 +115,15 @@ src/cadran/
   normalization/  texte, prix, devises, nature de l'objet
   matching/       rapprochement avec le catalogue et mesure
   storage/        schéma, migrations, historique, sauvegardes
-  analytics/      statistiques descriptives
+  analytics/      statistiques, couverture, comparaison, indice
   exports/        fichiers publiables
   quality/        contrôles et fraîcheur
-  monitoring/     état des sources
+  monitoring/     état des sources, fiabilité
   pipelines/      enchaînement quotidien, rapport, mode hors ligne
-data/catalog/     références vérifiées et enrichissement
+data/catalog/     références vérifiées, candidates, enrichissement
 data/contracts/   contrats des sources
+schemas/          schémas des exports et exemples synthétiques
+scripts/          vérification du catalogue, évaluation indépendante
 docs/             architecture, sources, méthode, exploitation
 reports/          rapports de phase et preuves
 ```
@@ -119,20 +132,23 @@ reports/          rapports de phase et preuves
 |---|---|
 | [Architecture](docs/architecture/ARCHITECTURE.md) | Modules et décisions |
 | [Stockage](docs/architecture/PERSISTENT_STORAGE.md), [modèle de données](docs/architecture/DATA_MODEL.md) | Bases, migrations, historique, tables |
+| [PostgreSQL](docs/infrastructure/POSTGRESQL_DEPLOYMENT.md), [transfert](docs/infrastructure/DATABASE_MIGRATION.md), [sauvegardes](docs/infrastructure/BACKUP_STRATEGY.md) | Installation, hébergement, migration, copies |
+| [Extension du catalogue](docs/catalog/CATALOG_EXPANSION_REPORT.md) | Couverture, références ajoutées, comparaison entre sources |
 | [Dictionnaire](docs/data_sources/DATA_DICTIONARY.md) | Définition des champs et des contrôles |
 | [Méthode statistique](docs/methodology/PRICE_STATISTICS.md) | Formules, seuils, limites, évaluation du rapprochement |
-| [Moteur statistique](docs/architecture/ANALYTICS_ENGINE.md) | Calcul et exports |
-| [Automatisation](docs/operations/DAILY_AUTOMATION.md), [suivi](docs/operations/MONITORING.md) | Exécution quotidienne, états, pannes |
-| [Mise en service](docs/operations/DEPLOYMENT_GUIDE.md), [sauvegardes](docs/operations/BACKUP_RESTORE.md) | Installation, restauration |
-| [Vendeurs à contacter](docs/data_sources/PARTNER_PROSPECTS.md) | Prospects ; demandes en [français](docs/partnerships/PARTNERSHIP_REQUEST_FR.md) et en [anglais](docs/partnerships/PARTNERSHIP_REQUEST_EN.md) |
-| [Rapport de la Phase 02](reports/PHASE_02_FINAL_REPORT.md), [de la Phase 01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
+| [Analyse, version 2](docs/analytics/ANALYTICS_V2.md), [moteur](docs/architecture/ANALYTICS_ENGINE.md) | Dimensions, états, indice ; calcul et exports |
+| [Automatisation](docs/operations/DAILY_AUTOMATION.md), [fiabilité](docs/operations/DAILY_RELIABILITY_REPORT.md), [suivi](docs/operations/MONITORING.md) | Exécution quotidienne, constats, états, pannes |
+| [Mise en service](docs/operations/DEPLOYMENT_GUIDE.md), [restauration](docs/operations/BACKUP_RESTORE.md) | Installation, publication des exports, restauration |
+| [Stratégie pour l'occasion](docs/partnerships/SECOND_HAND_DATA_STRATEGY.md), [proposition d'essai](docs/partnerships/PARTNER_PILOT_PROPOSAL.md), [prospects](docs/data_sources/PARTNER_PROSPECTS.md) | Voies étudiées, dossier pour un vendeur, contacts |
+| Rapports de phase : [03](reports/PHASE_03_FINAL_REPORT.md), [02](reports/PHASE_02_FINAL_REPORT.md), [01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
 
 ## Limites
 
-- Toutes les données de prix portent sur des montres neuves. Elles ne disent rien de l'occasion ni des ventes réelles.
-- Chaque source décrit un catalogue choisi par son éditeur, pas le marché. Les deux ne se comparent pas.
+- Les prix portent sur des montres neuves, ou sur des ventes d'au moins 250 000 dollars. Ils ne disent rien de l'occasion
+  courante.
+- Chaque source décrit un catalogue choisi par son éditeur, pas le marché. Seules 16 références figurent dans deux sources.
 - Aucune des 34 références Rolex, Omega et Tudor du catalogue n'a de prix.
-- L'historique commence en décembre 2026 : les variations à 7 et 30 jours ne sont pas encore calculables.
+- L'historique commence en décembre 2026 : ni les variations à 7 et 30 jours, ni l'indice ne sont encore calculables.
 - Sans base distante, l'état gardé par GitHub Actions est temporaire. L'historique durable est local.
 - Le rapprochement est mesuré sur des fiches produit, pas sur des annonces de particuliers.
 
@@ -142,8 +158,9 @@ reports/          rapports de phase et preuves
 |---|---|
 | 01 | Audit, catalogue, connecteurs, pipeline |
 | 02 | Premiers prix réels, droits, historique, statistiques, automatisation |
-| 03 | Premier accord avec un vendeur d'occasion, mesure du rapprochement sur ses annonces, base distante |
-| Ensuite | Comparaison, annonces atypiques, estimation avec incertitude, interface |
+| 03 | Catalogue étendu, transfert vers PostgreSQL, fiabilité, dossiers de partenariat, exports versionnés |
+| 04 | Envoi des demandes, base distante, premier flux d'occasion ; interface de consultation des exports |
+| Ensuite | Annonces atypiques, puis estimation avec incertitude, si les données le permettent |
 
 ## Licence et crédits
 
@@ -153,6 +170,7 @@ La licence couvre le code, pas les données des tiers :
 
 - Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)
 - Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)
+- Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)
 - Source : Banque centrale européenne
 - Source : Wikidata (CC0)
 

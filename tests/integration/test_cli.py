@@ -29,7 +29,11 @@ def test_database_commands(workspace: Path, capsys: pytest.CaptureFixture[str]) 
 def test_export_and_status_before_any_collection(workspace: Path, capsys: pytest.CaptureFixture[str]) -> None:
     assert main(["export"]) == 0
     overview = json.loads((workspace / "exports" / "market_overview.json").read_text(encoding="utf-8"))
-    assert (overview["status"], overview["data"], overview["data_origin"]) == ("unavailable", [], "real")
+    assert (overview["status"], overview["data"]["statistics"], overview["data_origin"]) == (
+        "insufficient_data",
+        [],
+        "real",
+    )
     summary = workspace / "summary.md"
     assert main(["status", "--summary", str(summary)]) == 0
     assert "| ebay | waiting_for_permission |" in summary.read_text(encoding="utf-8")

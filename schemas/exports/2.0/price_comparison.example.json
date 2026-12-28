@@ -1,0 +1,109 @@
+{
+  "schema_version": "2.0",
+  "name": "price_comparison",
+  "data_origin": "synthetic",
+  "generated_at": "2026-01-15T05:15:00Z",
+  "data_as_of": "2026-01-15",
+  "status": "insufficient_data",
+  "perimeter": "Montres neuves de même marque et de même référence dans deux sources",
+  "price_nature": {
+    "retail_list": "prix public conseillé par la marque, montre neuve",
+    "retail_offer": "prix affiché par un commerçant, montre neuve"
+  },
+  "observations": 4,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres (test)",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices (test)",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Assortiment inventé pour les tests."
+    }
+  ],
+  "methodology": "Même marque et même référence normalisée. L'écart n'est calculé que si les codes GTIN valides ne se contredisent pas et si les diamètres diffèrent d'un millimètre au plus. Prix le plus bas de la référence dans chaque source. Écart : second prix moins prix conseillé, rapporté au prix conseillé.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment inventé pour les tests.",
+    "mywatchprices : Assortiment inventé pour les tests."
+  ],
+  "warning": "Écart entre un prix public conseillé et un prix affiché, tous deux pour une montre neuve. Ce n'est ni une décote d'occasion, ni un rendement, ni une occasion d'achat.",
+  "data": {
+    "pairs": [
+      {
+        "sources": [
+          "mywatchprices",
+          "galerie_des_montres"
+        ],
+        "status": "insufficient_data",
+        "references": 2,
+        "median_gap_ratio": null
+      }
+    ],
+    "references": [
+      {
+        "brand": "Testora",
+        "reference": "TA-100",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 100.0,
+            "price_dated_on": "2026-01-14",
+            "observed_on": "2026-01-15",
+            "url": "https://example.invalid/ta-100/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 89.9,
+            "price_dated_on": null,
+            "observed_on": "2026-01-15",
+            "url": "https://example.invalid/g/ta-100"
+          }
+        ],
+        "gap_eur": -10.1,
+        "gap_ratio": -0.101,
+        "days_apart": 1
+      },
+      {
+        "brand": "Testora",
+        "reference": "TA-300",
+        "verdict": "comparable",
+        "prices": [
+          {
+            "source_id": "mywatchprices",
+            "price_type": "retail_list",
+            "price_label": "prix public conseillé par la marque, montre neuve",
+            "price_eur": 300.0,
+            "price_dated_on": "2026-01-14",
+            "observed_on": "2026-01-15",
+            "url": "https://example.invalid/ta-300/"
+          },
+          {
+            "source_id": "galerie_des_montres",
+            "price_type": "retail_offer",
+            "price_label": "prix affiché par un commerçant, montre neuve",
+            "price_eur": 299.0,
+            "price_dated_on": null,
+            "observed_on": "2026-01-15",
+            "url": "https://example.invalid/g/ta-300"
+          }
+        ],
+        "gap_eur": -1.0,
+        "gap_ratio": -0.0033,
+        "days_apart": 1
+      }
+    ]
+  }
+}

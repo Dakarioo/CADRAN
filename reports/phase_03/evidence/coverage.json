@@ -1,0 +1,94 @@
+{
+  "counts": {
+    "brands": 61,
+    "references": 10524,
+    "references_in_several_sources": 16,
+    "catalog_references": 219,
+    "catalog_references_observed": 173
+  },
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "listings": 9653,
+      "watches": 9652,
+      "brands": 30,
+      "references": 9652,
+      "priced": 9652,
+      "first_day": "2026-12-28",
+      "last_day": "2026-12-28",
+      "filled": {
+        "collection": 0.0009,
+        "reference_key": 1.0,
+        "gtin": 0.8701,
+        "case_diameter_mm": 0.9926,
+        "category": 0.0,
+        "country": 0.0,
+        "condition_grade": 0.0
+      }
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "listings": 305,
+      "watches": 305,
+      "brands": 22,
+      "references": 148,
+      "priced": 305,
+      "first_day": "2026-12-28",
+      "last_day": "2026-12-28",
+      "filled": {
+        "collection": 0.0,
+        "reference_key": 0.577,
+        "gtin": 0.0,
+        "case_diameter_mm": 0.0,
+        "category": 0.0,
+        "country": 1.0,
+        "condition_grade": 0.0
+      }
+    },
+    {
+      "source_id": "mywatchprices",
+      "listings": 740,
+      "watches": 740,
+      "brands": 12,
+      "references": 740,
+      "priced": 576,
+      "first_day": "2026-12-16",
+      "last_day": "2026-12-28",
+      "filled": {
+        "collection": 0.9851,
+        "reference_key": 1.0,
+        "gtin": 0.1892,
+        "case_diameter_mm": 0.9757,
+        "category": 1.0,
+        "country": 0.0,
+        "condition_grade": 0.0
+      }
+    }
+  ],
+  "overlaps": [
+    {
+      "sources": [
+        "galerie_des_montres",
+        "mostexpensivewatches"
+      ],
+      "brands": 0,
+      "references": 0
+    },
+    {
+      "sources": [
+        "galerie_des_montres",
+        "mywatchprices"
+      ],
+      "brands": 3,
+      "references": 16
+    },
+    {
+      "sources": [
+        "mostexpensivewatches",
+        "mywatchprices"
+      ],
+      "brands": 0,
+      "references": 0
+    }
+  ]
+}

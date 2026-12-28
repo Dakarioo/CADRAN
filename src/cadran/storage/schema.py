@@ -156,6 +156,8 @@ class PipelineRunRow(Base):
     status: Mapped[str] = mapped_column(String(10))
     started_at: Mapped[datetime] = mapped_column(UtcDateTime)
     finished_at: Mapped[datetime | None] = mapped_column(UtcDateTime)
+    trigger: Mapped[str] = mapped_column(String(20), server_default="unknown")
+    """What started the run. A run asked for by hand never counts as a scheduled success."""
     steps: Mapped[list[dict[str, Any]]] = mapped_column(JSON, default=list)
     metrics: Mapped[dict[str, Any]] = mapped_column(JSON, default=dict)
 
@@ -208,6 +210,15 @@ class ListingRow(Base):
     reference_key: Mapped[str | None] = mapped_column(String(60))
     reference_display: Mapped[str | None] = mapped_column(String(80))
     identity_origin: Mapped[str | None] = mapped_column(String(10))
+    gtin: Mapped[str | None] = mapped_column(String(14), index=True)
+    case_diameter_mm: Mapped[Decimal | None] = mapped_column(FixedDecimal(5, 2))
+    category: Mapped[str | None] = mapped_column(String(20))
+
+    # What makes two pre-owned watches of one reference differ.
+    condition_grade: Mapped[str | None] = mapped_column(String(20))
+    production_year: Mapped[int | None]
+    has_box: Mapped[bool | None]
+    has_papers: Mapped[bool | None]
 
     item_kind: Mapped[str] = mapped_column(String(20), index=True)
     item_kind_rule: Mapped[str] = mapped_column(String(60))
@@ -308,6 +319,8 @@ class PriceStatisticRow(Base):
     q3_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
     max_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
     iqr_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    dispersion: Mapped[Decimal | None] = mapped_column(FixedDecimal(9, 4))
+    """Interquartile range divided by the median."""
     change_7d: Mapped[Decimal | None] = mapped_column(FixedDecimal(9, 4))
     change_7d_listings: Mapped[int]
     change_30d: Mapped[Decimal | None] = mapped_column(FixedDecimal(9, 4))
@@ -323,6 +336,17 @@ class PublicationRow(Base):
     published_at: Mapped[datetime] = mapped_column(UtcDateTime, index=True)
     data_as_of: Mapped[date | None] = mapped_column(Date)
     files: Mapped[dict[str, Any]] = mapped_column(JSON)
+
+
+class RunLockRow(Base):
+    """Held by the run in progress. Two runs on one database would write the same day twice."""
+
+    __tablename__ = "run_locks"
+
+    name: Mapped[str] = mapped_column(String(40), primary_key=True)
+    holder: Mapped[str] = mapped_column(String(36))
+    acquired_at: Mapped[datetime] = mapped_column(UtcDateTime)
+    expires_at: Mapped[datetime] = mapped_column(UtcDateTime)
 
 
 class QualityIssueRow(Base):

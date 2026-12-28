@@ -1,0 +1,4 @@
+id,house,city,sale_name,sale_date,lot_number,maker,model,reference,price,currency,buyers_premium,source_url
+lot-1,Maison inventée,Geneva,Vente inventée,2025-06-10,1,Testora,Alpha ancienne,TA-100,1000,USD,included,https://example.invalid/lot-1
+lot-2,Maison inventée,Paris,Vente inventée,2025-06-10,2,Testora,Beta ancienne,No. 007,2000,CHF,not_stated,https://example.invalid/lot-2
+lot-3,Maison inventée,London,Vente inventée,2026-01-13,3,Voidex,Gamma,V/1,3000,GBP,not_applicable,https://example.invalid/lot-3

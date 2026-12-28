@@ -75,5 +75,7 @@ def test_a_real_report_names_the_nature_of_the_prices(harness: Harness) -> None:
     report = harness.run().model_copy(update={"data_origin": DataOrigin.REAL})
     assert price_statement(report) == (
         "Prix réels acquis pendant cette exécution : 8 × prix demandé par un vendeur ; "
-        "6 × prix public conseillé par la marque, montre neuve ; 3 × prix affiché par un commerçant, montre neuve."
+        "1 × résultat d'enchère, frais non précisés par la source ; 1 × prix adjugé, frais compris ; "
+        "6 × prix public conseillé par la marque, montre neuve ; "
+        "3 × prix affiché par un commerçant, montre neuve ; 1 × prix de vente confirmé par la source."
     )

@@ -20,6 +20,8 @@ from cadran.pipelines.daily import STEPS, UnknownStepError
 from cadran.pipelines.fixtures import FixtureError
 from cadran.storage.backup import BackupError
 from cadran.storage.database import MigrationError, MixedOriginError
+from cadran.storage.locks import RunInProgressError
+from cadran.storage.transfer import TransferError
 from cadran.utils.logging import configure_logging
 
 if TYPE_CHECKING:
@@ -35,6 +37,8 @@ EXPECTED_ERRORS = (
     ForbiddenUseError,
     MigrationError,
     MixedOriginError,
+    RunInProgressError,
+    TransferError,
     UnknownStepError,
 )
 
@@ -66,12 +70,20 @@ def build_parser() -> argparse.ArgumentParser:
     backfill.add_argument("source")
 
     command(top, "sources", "sources", "afficher les sources, leurs permissions et leurs usages autorisés")
-    command(top, "catalog", "catalog", "vérifier le catalogue et mesurer sa complétude")
+    entries = command(top, "catalog", "catalog", "vérifier le catalogue et mesurer sa complétude")
+    entries.add_argument("--write-candidates", action="store_true", help="extraire les références à vérifier")
+    covered = command(top, "coverage", "coverage", "ce que couvre chaque source et ce qu'elles ont en commun")
+    covered.add_argument("--json", type=Path, help="écrire la mesure complète dans ce fichier")
     command(top, "freshness", "freshness", "contrôler la fraîcheur des données stockées")
     status = command(top, "status", "status", "état de chaque source et de la dernière exécution")
     status.add_argument("--summary", type=Path, help="ajouter l'état en Markdown à ce fichier")
+    reliable = command(top, "reliability", "reliability", "indicateurs de fiabilité calculés sur l'historique")
+    reliable.add_argument("--days", type=int, default=30, help="période étudiée")
+    reliable.add_argument("--summary", type=Path, help="ajouter les indicateurs en Markdown à ce fichier")
     command(top, "stats", "stats", "afficher les dernières statistiques calculées")
     command(top, "export", "export", "écrire les exports JSON et CSV publiables")
+    schemas = command(top, "export-schemas", "export_schemas", "écrire les schémas JSON des exports et leurs exemples")
+    schemas.add_argument("--fixtures", type=Path, default=DEFAULT_FIXTURES, help="données synthétiques des exemples")
 
     forget = command(top, "forget", "forget", "effacer une annonce et son historique")
     forget.add_argument("source")
@@ -85,12 +97,16 @@ def build_parser() -> argparse.ArgumentParser:
     command(database, "upgrade", "db_upgrade", "appliquer les migrations manquantes")
     share = command(database, "share-check", "db_share_check", "vérifier que toute la base peut être redistribuée")
     share.add_argument("--notice", type=Path, help="écrire les mentions de source dans ce fichier")
+    command(database, "check", "db_check", "contrôler schéma, liens, chiffrement et ancienneté de la base")
+    move = command(database, "transfer", "db_transfer", "copier l'historique SQLite vers PostgreSQL")
+    move.add_argument("--to", required=True, metavar="URL", help="base de destination, ou $VARIABLE qui la contient")
     downgrade = command(database, "downgrade", "db_downgrade", "revenir à une révision antérieure")
     downgrade.add_argument("revision")
     downgrade.add_argument("--yes", action="store_true", help="confirmer : les colonnes ajoutées depuis sont perdues")
 
     backup = top.add_parser("backup", help="sauvegardes").add_subparsers(dest="subcommand", required=True)
     command(backup, "create", "backup_create", "sauvegarder la base et vérifier la copie")
+    command(backup, "run", "backup_run", "sauvegarder, vérifier, essayer la restauration et supprimer les expirées")
     verify = command(backup, "verify", "backup_verify", "contrôler l'intégrité d'une sauvegarde")
     verify.add_argument("file", type=Path)
     restore = command(backup, "restore", "backup_restore", "restaurer dans une base vide")

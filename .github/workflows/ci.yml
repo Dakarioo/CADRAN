@@ -33,7 +33,21 @@ jobs:
       - name: Le paquet construit contient les migrations
         run: |
           uv build --wheel --out-dir "$RUNNER_TEMP/dist"
-          unzip -l "$RUNNER_TEMP"/dist/*.whl | grep migrations/versions/0002_market_history.py
+          for file in src/cadran/storage/migrations/versions/0*.py; do
+            unzip -l "$RUNNER_TEMP"/dist/*.whl | grep "${file#src/}"
+          done
+
+  dependencies:
+    name: Vulnérabilités connues des dépendances
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv export --quiet --locked --all-extras --no-emit-project --output-file "$RUNNER_TEMP/requirements.txt"
+      - run: uvx pip-audit==2.10.1 --requirement "$RUNNER_TEMP/requirements.txt" --require-hashes --disable-pip
 
   postgresql:
     name: PostgreSQL, migrations et sauvegardes

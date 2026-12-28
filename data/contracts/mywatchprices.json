@@ -49,11 +49,14 @@
     "collection_hint",
     "category_text",
     "kind_hint",
-    "identity_from_source"
+    "identity_from_source",
+    "gtin",
+    "case_diameter_mm"
   ],
   "price_types": [
     "retail_list"
   ],
+  "coverage_limits": "Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques.",
   "storage_allowed": "granted",
   "retention_days": null,
   "historical_analysis_allowed": "granted",

@@ -1,7 +1,7 @@
 # Moteur statistique
 
-Définitions, formules et interprétation : [PRICE_STATISTICS.md](../methodology/PRICE_STATISTICS.md). Ce document décrit
-l'organisation du code. Le moteur ne dépend d'aucune interface.
+Organisation du code. Dimensions, états et indice : [ANALYTICS_V2.md](../analytics/ANALYTICS_V2.md). Formules :
+[PRICE_STATISTICS.md](../methodology/PRICE_STATISTICS.md). Le moteur ne dépend d'aucune interface.
 
 ```mermaid
 flowchart LR
@@ -18,14 +18,20 @@ flowchart LR
 |---|---|---|
 | `analytics/statistics.py` | Quantiles, seuil, variations. Fonctions pures | Aucune base, aucune horloge |
 | `analytics/engine.py` | Lit les observations, vérifie le contrat, enregistre les résultats du jour | Base, contrats |
-| `exports/public.py` | Écrit les fichiers publiables | Base, contrats, état des sources |
+| `analytics/coverage.py` | Marques et références par source, taux de remplissage, recoupements | Base |
+| `analytics/comparison.py` | Écart entre deux sources pour une même montre neuve | Base |
+| `analytics/index.py` | Indice à composition constante, ou la liste des conditions manquantes | Aucune base |
+| `exports/models.py` | Forme des fichiers publics, version du schéma | Aucune |
+| `exports/public.py` | Remplit ces modèles | Base, contrats, état des sources |
+| `exports/writer.py` | Écrit JSON, CSV et schémas | Fichiers |
 
 ## Déroulement
 
 1. Pour chaque source d'annonces, le contrat est interrogé. S'il n'autorise plus l'analyse, ses statistiques sont
    supprimées et le motif figure au rapport.
 2. Les prix sont lus **par source et par nature**. Aucun calcul ne réunit deux sources ou deux natures.
-3. Quatre périmètres sont calculés : ensemble, marque, modèle (collection), référence.
+3. Sept périmètres sont calculés : ensemble, marque, modèle (collection), référence, catégorie, pays, état. Une vente
+   documentée sans référence compte pour sa marque, jamais pour une référence.
 4. Les statistiques du jour remplacent celles du même jour. Celles des jours précédents restent : elles forment
    l'évolution quotidienne.
 
@@ -37,7 +43,8 @@ Unicité : jour, source, nature de prix, type et clé de périmètre. Chaque lig
 version de la méthode, la dernière observation utilisée et l'exécution qui l'a produite. Une contrainte interdit une
 médiane sur une ligne `insufficient_data`.
 
-`METHOD_VERSION` change dès qu'une formule change : deux versions ne se comparent pas.
+`METHOD_VERSION` vaut `2`. Elle change dès qu'une formule ou un périmètre change ; la note de version dit si une série peut
+traverser le changement.
 
 ## Réglages
 
@@ -53,15 +60,27 @@ médiane sur une ligne `insufficient_data`.
 
 | Fichier | Contenu |
 |---|---|
-| `market_overview.json` | Ensemble des montres, par source et nature de prix |
+| `market_overview.json` | Couverture, puis statistiques d'ensemble, par catégorie, pays et état |
 | `brands_summary.json`, `.csv` | Marques, puis modèles |
-| `reference_prices.json`, `.csv` | Les 53 références du catalogue, avec leur prix ou `unavailable` |
+| `reference_prices.json`, `.csv` | Les 219 références vérifiées, avec leurs prix ou `insufficient_data` |
+| `price_history.json` | Médianes par jour, prix successifs des références, indices |
+| `price_comparison.json` | Écart entre prix conseillé et prix affiché |
+| `source_coverage.json` | Ce que couvre chaque source, recoupements, sources fermées et raison |
 | `data_freshness.json` | Premier et dernier jour, nombre d'observations par source |
-| `pipeline_status.json` | État de chaque source et de la dernière exécution |
+| `pipeline_status.json` | État de chaque source, dernière exécution, nature de la conservation |
 
-Chaque JSON contient la date de génération, la date des dernières données, le périmètre, les sources avec licence et
-mention, la nature des prix, le nombre d'observations, un avertissement et un statut : `available`, `partial` ou
-`unavailable`. Un fichier sans rien à publier garde sa structure et dit `unavailable`.
+Chaque JSON contient la version du schéma, l'origine des données, la date de génération, la date des dernières données, le
+périmètre, les sources avec licence et mention, la nature des prix, le nombre d'observations, la méthode, les restrictions,
+un avertissement et un état. Un fichier sans rien à publier garde sa structure et dit `insufficient_data`.
 
+### Schéma 2.0
+
+`schemas/exports/2.0/` contient un schéma JSON et un exemple par fichier. Les exemples sont **synthétiques**
+(`data_origin: synthetic`) : un site doit refuser de les afficher comme des données réelles. Un champ facultatif de plus
+augmente le second chiffre ; un champ retiré, renommé ou changé de type augmente le premier. `uv run cadran export-schemas`
+les régénère, et un test échoue si le code et les schémas divergent.
+
+Par rapport à la Phase 02 : trois fichiers nouveaux, `unavailable` remplacé par des états plus précis.
 Le contrat est relu à l'écriture. Un prix individuel n'apparaît que si `public_display_allowed` est accordé, une
-statistique que si `public_aggregation_allowed` l'est. Les données synthétiques sont refusées.
+statistique que si `public_aggregation_allowed` l'est. Les données synthétiques sont refusées. Une cellule CSV qui commencerait par
+`=`, `+`, `-` ou `@` est neutralisée : un tableur ne l'exécute pas.

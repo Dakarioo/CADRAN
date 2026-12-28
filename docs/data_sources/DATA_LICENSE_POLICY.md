@@ -18,6 +18,7 @@ Un fichier JSON par source, dans `data/contracts/`. Modèle : `src/cadran/contra
 | `historical_analysis_allowed`, `price_modeling_allowed` | Analyse dans le temps, statistiques de prix |
 | `public_aggregation_allowed`, `public_display_allowed`, `redistribution_allowed` | Publication d'agrégats, d'un prix individuel, des enregistrements |
 | `commercial_use_allowed`, `attribution_required`, `attribution` | Usage commercial, mention à afficher |
+| `coverage_limits` | Ce que la source ne couvre pas, repris dans chaque export |
 | `last_verified_at`, `expires_at` | Date de relecture, fin de l'autorisation |
 
 Une permission vaut `granted`, `denied` ou `unknown`. Une inconnue bloque autant qu'un refus. Un contrat accordé sans
@@ -52,6 +53,7 @@ La base garde chaque version d'un contrat avec ses dates d'effet (`source_contra
 | `wikidata` | Accordé | Oui | Oui | Oui | Oui | Oui | CC0 1.0 |
 | `mywatchprices` | Accordé | Oui | Oui | Oui | Oui | Oui | CC BY 4.0 |
 | `galerie_des_montres` | Accordé | Oui | Oui | Oui | Oui | Oui | Licence Ouverte 2.0 |
+| `mostexpensivewatches` | Accordé | Oui | Oui | Oui | Oui | Oui | CC BY 4.0 |
 | `ebay` | Non demandé | Inconnu | Non | Non | Inconnu | Non | Contrat eBay |
 | `watchcharts` | Non demandé | Inconnu | Inconnu | Non | Non | Non | Contrat commercial |
 | `chrono24` | Non demandé | Non | Non | Non | Non | Non | Aucune |
@@ -62,6 +64,7 @@ La base garde chaque version d'un contrat avec ses dates d'effet (`source_contra
 
 - Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)
 - Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)
+- Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)
 - Source : Banque centrale européenne
 
 Elles accompagnent chaque export JSON et chaque ligne CSV. Les statistiques sont des transformations faites par CADRAN,

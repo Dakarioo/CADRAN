@@ -5,10 +5,12 @@ their own, so the identity of the product comes from the source and not from the
 """
 
 import csv
+import hashlib
 import io
 from collections import defaultdict
 from collections.abc import Callable
 from datetime import datetime
+from decimal import Decimal, InvalidOperation
 
 from pydantic import ValidationError
 
@@ -32,7 +34,9 @@ def read_rows(payload: bytes, *, source: str, delimiter: str, required: frozense
     return rows
 
 
-def collect(rows: list[Row], to_listing: Callable[[Row], RawListing], fetched_at: datetime) -> CollectedListings:
+def collect(
+    rows: list[Row], to_listing: Callable[[Row], RawListing], fetched_at: datetime, *, payload: bytes = b""
+) -> CollectedListings:
     """One listing per reference. A reference published with two prices is refused, not guessed."""
     grouped: dict[str, list[RawListing]] = defaultdict(list)
     rejected: list[RejectedRecord] = []
@@ -56,8 +60,27 @@ def collect(rows: list[Row], to_listing: Callable[[Row], RawListing], fetched_at
         listings.append(group[0])
         duplicates += len(group) - 1
     return CollectedListings(
-        listings=tuple(listings), rejected=tuple(rejected), duplicates=duplicates, fetched_at=fetched_at
+        listings=tuple(listings),
+        rejected=tuple(rejected),
+        duplicates=duplicates,
+        fetched_at=fetched_at,
+        columns=tuple(rows[0]),
+        content_hash=content_hash(payload) if payload else None,
     )
+
+
+def content_hash(payload: bytes) -> str:
+    """Tells a file published again without any change from a new edition."""
+    return hashlib.sha256(payload).hexdigest()
+
+
+def millimetres(row: Row, column: str) -> Decimal | None:
+    """A diameter that a wristwatch can have. Anything else counts as not stated: it never rejects the row."""
+    try:
+        value = Decimal(row.get(column, "").replace(",", "."))
+    except InvalidOperation:
+        return None
+    return value if 10 < value < 70 else None
 
 
 def required_text(row: Row, column: str) -> str:

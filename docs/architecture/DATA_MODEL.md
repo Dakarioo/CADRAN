@@ -53,6 +53,13 @@ erDiagram
         text watch_id FK
         text item_kind
         text match_status
+        text gtin
+        text condition_grade
+    }
+    run_locks {
+        text name PK
+        text holder
+        datetime expires_at
     }
     listing_observations {
         int id PK
@@ -96,6 +103,7 @@ erDiagram
     pipeline_runs {
         int id PK
         text run_uid UK
+        text trigger
         text data_origin
         text status
         json steps
@@ -120,7 +128,8 @@ erDiagram
 | `exchange_rates` | `source_id`, `currency`, `rate_date` | Un taux corrigé par la BCE remplace l'ancien |
 | `price_statistics` | `as_of`, `source_id`, `price_type`, `scope_type`, `scope_key` | Un calcul refait le même jour remplace le précédent |
 
-Le jour d'observation est le jour UTC.
+Le jour d'observation est le jour UTC. `run_locks` contient au plus une ligne, le temps d'une exécution : ce n'est pas une
+donnée d'historique et elle n'est pas transférée.
 
 ## Contraintes
 
@@ -133,7 +142,7 @@ Le jour d'observation est le jour UTC.
 
 ## Index
 
-`listings` : référence, marque et clé de référence, nature, statut, état, empreinte, dernière observation.
+`listings` : référence, marque et clé de référence, GTIN, nature, statut, état, empreinte, dernière observation.
 `listing_events` : annonce et date, type. `price_statistics` : périmètre. `source_contracts` : source et date de fin. `listing_observations` : jour, exécution.
 `quality_issues` : exécution et contrôle, annonce. `watches` : clé de référence. `pipeline_runs` : début.
 
@@ -151,5 +160,5 @@ Le jour d'observation est le jour UTC.
 Le schéma n'emploie que des types portables, et les écritures n'utilisent aucune syntaxe propre à un moteur. Sous
 SQLite, les décimaux sont stockés en flottants puis arrondis à l'échelle déclarée ; PostgreSQL utilise `NUMERIC`.
 
-Le workflow de vérification exécute le pipeline, les migrations et les sauvegardes sur PostgreSQL 17. Changer de moteur :
-[PERSISTENT_STORAGE.md](PERSISTENT_STORAGE.md).
+Le workflow de vérification exécute le pipeline, les migrations, le transfert et les sauvegardes sur PostgreSQL 17.
+Changer de moteur : [DATABASE_MIGRATION.md](../infrastructure/DATABASE_MIGRATION.md).

@@ -20,14 +20,17 @@ from sqlalchemy import Engine, select
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
+from cadran.analytics.coverage import coverage_snapshot
 from cadran.analytics.engine import refresh_statistics
 from cadran.catalog.models import Catalog, load_catalog
+from cadran.collectors.auction_results.collector import AuctionResultsCollector
 from cadran.collectors.base import (
     CollectorError,
     HttpFetcher,
     NotDueError,
     PermissionMissingError,
     SourceNotConfiguredError,
+    SuspiciousBatchError,
 )
 from cadran.collectors.ebay.collector import EbayCollector
 from cadran.collectors.ecb.collector import EcbCollector
@@ -45,12 +48,17 @@ from cadran.normalization.fx import RateTable
 from cadran.normalization.price import PriceStatus
 from cadran.pipelines.results import RunReport, RunStatus, StepResult, StepStatus
 from cadran.pipelines.transform import normalize, restrict
-from cadran.quality.checks import Issue, check_batch, check_listing, is_usable
+from cadran.quality.checks import Issue, check_batch, check_columns, check_listing, is_usable, price_change
 from cadran.quality.freshness import measure_freshness
 from cadran.storage.database import ensure_origin
+from cadran.storage.locks import exclusive_run
 from cadran.storage.repository import (
+    NormalizedListing,
+    StoredListing,
     apply_retention,
+    earliest_rate_date,
     last_collection,
+    last_success,
     load_rates,
     save_batch,
     save_rates,
@@ -70,11 +78,16 @@ STEPS = (
     "enrich:wikidata",
     "listings:mywatchprices",
     "listings:galerie_des_montres",
+    "listings:mostexpensivewatches",
     "listings:ebay",
     PARTNER_STEP,
     *MAINTENANCE_STEPS,
 )
 ARCHIVE_TIME = clock_time(12, 0)
+# Sales are analysed over one year: the rates of their day must be stored.
+RATES_DEPTH = timedelta(days=400)
+MIN_COMPARABLE = 20
+"""Under this number of listings already known, a share of price jumps means nothing."""
 
 Action = Callable[[Session], dict[str, Any]]
 
@@ -130,6 +143,10 @@ class DailyPipeline:
         )
 
     def _execute(self, plan: Callable[[int, Catalog], list[tuple[str, Action]]]) -> RunReport:
+        with exclusive_run(self._engine, self._clock, minutes=self._settings.run_lock_minutes):
+            return self._run_steps(plan)
+
+    def _run_steps(self, plan: Callable[[int, Catalog], list[tuple[str, Action]]]) -> RunReport:
         catalog = load_catalog(self._settings.catalog_path)
         started_at, timer = self._clock(), time.monotonic()
         self._issues, self._totals, self._price_types = [], Counter(), Counter()
@@ -142,13 +159,19 @@ class DailyPipeline:
                 run_uid=str(uuid.uuid4()),
                 data_origin=self._origin.value,
                 mode=self._settings.mode.value,
+                trigger=self._settings.trigger,
                 status="running",
                 started_at=started_at,
             )
             session.add(run)
             session.commit()
 
-            steps = [self._step(session, name, action) for name, action in plan(run.id, catalog)]
+            steps: list[StepResult] = []
+            for name, action in plan(run.id, catalog):
+                steps.append(self._step(session, name, action))
+                # Written step by step: a run killed halfway can be resumed where it stopped.
+                run.steps = [step.model_dump(mode="json") for step in steps]
+                session.commit()
             now = self._clock()
             freshness = measure_freshness(
                 session,
@@ -161,6 +184,7 @@ class DailyPipeline:
                 run_uid=run.run_uid,
                 data_origin=self._origin,
                 mode=self._settings.mode.value,
+                trigger=self._settings.trigger,
                 status=_run_status(steps),
                 started_at=started_at,
                 finished_at=now,
@@ -170,12 +194,12 @@ class DailyPipeline:
                 listings=dict(sorted(self._totals.items())),
                 price_types=dict(sorted(self._price_types.items())),
                 issues=dict(sorted(Counter(issue.rule for issue in self._issues).items())),
+                coverage=coverage_snapshot(session),
                 freshness=tuple(freshness),
             )
             run.status, run.finished_at = report.status.value, now
-            run.steps = [step.model_dump(mode="json") for step in steps]
             run.metrics = report.model_dump(
-                mode="json", include={"listings", "price_types", "issues", "freshness", "duration_s"}
+                mode="json", include={"listings", "price_types", "issues", "coverage", "freshness", "duration_s"}
             )
             session.add_all(
                 QualityIssueRow(run_id=run.id, created_at=now, **issue.model_dump(mode="json"))
@@ -186,11 +210,14 @@ class DailyPipeline:
         return report
 
     def failed_steps(self) -> tuple[str, ...]:
-        """Steps that failed in the latest run of this database."""
+        """Steps to run again: those that failed in the latest run, and those it never reached."""
         with Session(self._engine) as session:
             run = session.scalar(select(PipelineRunRow).order_by(PipelineRunRow.id.desc()).limit(1))
-            steps = run.steps if run else []
-        return tuple(step["name"] for step in steps if step["status"] == StepStatus.FAILED.value)
+            steps = {step["name"]: step["status"] for step in run.steps} if run else {}
+            was_killed = run is not None and run.status in ("running", RunStatus.ABORTED.value)
+        failed = [name for name, status in steps.items() if status == StepStatus.FAILED.value]
+        unreached = [name for name in self._select(None) if name not in steps] if was_killed else []
+        return (*failed, *unreached)
 
     @property
     def steps(self) -> tuple[str, ...]:
@@ -301,11 +328,22 @@ class DailyPipeline:
         )
 
     def _update_rates(self, session: Session) -> dict[str, Any]:
-        rates = EcbCollector(self._http()).fetch()
-        added = save_rates(session, source_row(session, "ecb"), rates, self._clock())
+        collector, source, now = EcbCollector(self._http()), source_row(session, "ecb"), self._clock()
+        rates = collector.fetch()
+        added = save_rates(session, source, rates, now)
+        history: dict[str, Any] = {}
+        earliest = earliest_rate_date(session)
+        since = now.date() - RATES_DEPTH
+        # The file starts on a working day: a few days are allowed before it is read again.
+        if earliest is None or earliest > since + timedelta(days=7):
+            try:
+                history = {"history_added": save_rates(session, source, collector.fetch_history(since), now)}
+            except CollectorError as error:  # the rates of the day are there: the past can wait for tomorrow
+                history = {"history_error": error.code}
         return {
             "received": len(rates),
             "added": added,
+            **history,
             "currencies": len({rate.currency for rate in rates}),
             "latest_date": max(rate.rate_date for rate in rates).isoformat(),
         }
@@ -339,6 +377,8 @@ class DailyPipeline:
             return MyWatchPricesCollector(self._http(), contract.access_url).fetch(self._clock())
         if source == "galerie_des_montres":
             return GalerieDesMontresCollector(self._http(), contract.access_url).fetch(self._clock())
+        if source == "mostexpensivewatches":
+            return AuctionResultsCollector(self._http(), contract.access_url).fetch(self._clock())
         collector = EbayCollector(
             self._http(settings.ebay_max_calls),
             client_id=settings.ebay_client_id,
@@ -369,6 +409,7 @@ class DailyPipeline:
         self, session: Session, contract: SourceContract, batch: CollectedListings, run_id: int, catalog: Catalog
     ) -> dict[str, Any]:
         source = contract.source_id
+        former = last_success(session, f"listings:{source}") or {}
         matcher = CatalogMatcher(catalog.watches)
         rates = RateTable(load_rates(session), max_age_days=self._settings.fx_max_age_days)
         covered = [raw for raw in batch.listings if raw.price_type in contract.price_types]
@@ -391,6 +432,7 @@ class DailyPipeline:
             min_batch_ratio=self._settings.min_batch_ratio,
         )
 
+        self._refuse_impossible_prices(listings, stored.listings)
         for listing, saved in zip(listings, stored.listings, strict=True):
             self._issues += check_listing(
                 listing,
@@ -405,8 +447,10 @@ class DailyPipeline:
             rejected,
             source_code=source,
             max_unmatched_ratio=self._settings.max_unmatched_ratio,
+            max_batch_ratio=self._settings.max_batch_ratio,
             truncated=batch.truncated,
         )
+        self._issues += check_columns(former.get("columns"), batch.columns, source_code=source)
 
         kinds = Counter(listing.classification.kind for listing in listings)
         statuses = Counter(listing.match.status for listing in listings)
@@ -421,7 +465,7 @@ class DailyPipeline:
             "usable": len(usable),
             "excluded": len(listings) - len(usable) + len(rejected),
             "complete_watches": kinds[ItemKind.WATCH],
-            "identified": sum(listing.identity is not None for listing in listings),
+            "identified": sum(listing.has_reference for listing in listings),
             "reliable_matches": statuses[MatchStatus.MATCHED],
         }
         self._totals.update(metrics)
@@ -431,7 +475,23 @@ class DailyPipeline:
             "by_kind": _counts(kinds),
             "by_match_status": _counts(statuses),
             "events": stored.events,
+            "unchanged_file": batch.content_hash is not None and batch.content_hash == former.get("content_hash"),
+            "content_hash": batch.content_hash,
+            "columns": list(batch.columns),
         }
+
+    def _refuse_impossible_prices(self, listings: list[NormalizedListing], stored: tuple[StoredListing, ...]) -> None:
+        """Many prices do not jump on one day: a column moved, or euros became cents. The step is cancelled."""
+        ratio = self._settings.price_jump_ratio
+        changes = [
+            change
+            for listing, saved in zip(listings, stored, strict=True)
+            if (change := price_change(listing, saved)) is not None
+        ]
+        known = sum(saved.previous_price is not None for saved in stored)
+        jumps = sum(change > ratio for change in changes)
+        if known >= MIN_COMPARABLE and jumps / known > self._settings.max_price_jump_share:
+            raise SuspiciousBatchError(f"{jumps} prices out of {known} changed by more than {ratio:.0%} at once")
 
 
 def _counts(counter: Counter[Any]) -> dict[str, int]:

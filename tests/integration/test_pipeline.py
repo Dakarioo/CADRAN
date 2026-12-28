@@ -30,21 +30,28 @@ def test_end_to_end(harness: Harness) -> None:
     assert report.status is RunStatus.SUCCESS
     # Counted by hand from tests/fixtures: 16 eBay items and 5 partner rows, one invalid in each, then
     # 8 public prices (one without reference, one without price) and 6 retail prices (one repeated
-    # row, one reference published with two prices).
+    # row, one reference published with two prices), then 3 auction lots, one of them without a reference.
     assert report.listings == {
-        "fetched": 35,
+        "fetched": 38,
         "rejected": 5,
         "duplicates": 1,
-        "priced": 26,
-        "new_listings": 29,
-        "new_observations": 29,
-        "complete_watches": 22,
-        "identified": 21,
+        "priced": 29,
+        "new_listings": 32,
+        "new_observations": 32,
+        "complete_watches": 25,
+        "identified": 23,
         "reliable_matches": 12,
-        "usable": 17,
+        "usable": 20,
         "excluded": 17,
     }
-    assert report.price_types == {"asking": 8, "retail_list": 6, "retail_offer": 3}
+    assert report.price_types == {
+        "asking": 8,
+        "auction_result": 1,
+        "hammer_with_fees": 1,
+        "retail_list": 6,
+        "retail_offer": 3,
+        "sold": 1,
+    }
     assert report.issues == {
         "currency_ambiguous": 1,
         "possible_duplicate": 2,
@@ -57,6 +64,7 @@ def test_end_to_end(harness: Harness) -> None:
         "exchange_rates": True,
         "listings:ebay": True,
         "listings:galerie_des_montres": True,
+        "listings:mostexpensivewatches": True,
         "listings:mywatchprices": True,
         "listings:partner-synthetic": True,
         "listings:watchcharts": False,
@@ -64,7 +72,9 @@ def test_end_to_end(harness: Harness) -> None:
 
     with Session(harness.engine) as session:
         dollars = session.scalars(
-            select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")
+            select(ListingObservationRow).where(
+                ListingObservationRow.price_currency == "USD", ListingObservationRow.price_type == "asking"
+            )
         ).one()
         assert (dollars.price_amount, dollars.fx_rate) == (Decimal("1250.00"), Decimal("1.250000"))
         assert dollars.price_eur == Decimal("1000.00")
@@ -81,8 +91,8 @@ def test_running_twice_changes_nothing(harness: Harness) -> None:
     assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 0)
     assert step(report, "fx:ecb").metrics["added"] == 0
     with Session(harness.engine) as session:
-        assert len(session.scalars(select(ListingRow)).all()) == 29
-        assert len(session.scalars(select(ListingObservationRow)).all()) == 29
+        assert len(session.scalars(select(ListingRow)).all()) == 32
+        assert len(session.scalars(select(ListingObservationRow)).all()) == 32
         assert len(session.scalars(select(PipelineRunRow)).all()) == 2
 
 
@@ -92,14 +102,16 @@ def test_the_same_pipeline_on_postgresql(settings: Settings, fixture_dir: Path) 
     url = os.environ["TEST_POSTGRES_URL"]
     harness = Harness(settings.model_copy(update={"database_url": url}), fixture_dir)
     first, second = harness.run(), harness.run()
-    assert (first.status, first.listings["usable"]) == (RunStatus.SUCCESS, 17)
+    assert (first.status, first.listings["usable"]) == (RunStatus.SUCCESS, 20)
     assert (second.listings["new_listings"], second.listings["new_observations"]) == (0, 0)
     harness.now = NOW + timedelta(days=1, hours=1)
     assert step(harness.run(), "retention").metrics == {"deleted_observations": {"ebay": 15}}
     with Session(harness.engine) as session:
         # The listing in dollars was seen again the next day: only that observation is left.
         dollars = session.scalars(
-            select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")
+            select(ListingObservationRow).where(
+                ListingObservationRow.price_currency == "USD", ListingObservationRow.price_type == "asking"
+            )
         ).one()
         assert dollars.observed_at == harness.now
         assert dollars.observed_on == harness.now.date()
@@ -113,9 +125,9 @@ def test_the_next_day_adds_observations_and_applies_retention(harness: Harness) 
     harness.run()
     harness.now = NOW + timedelta(days=1, hours=1)
     report = harness.run()
-    # The retail file is read every thirty days: it is not due.
+    # The retail file is read every thirty days, the auction results every seven: they are not due.
     assert step(report, "listings:galerie_des_montres").error_code == "not_due"
-    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 29 - 3)
+    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 32 - 3 - 3)
     # eBay observations are kept one day; the others stay.
     assert step(report, "retention").metrics == {"deleted_observations": {"ebay": 15}}
 
@@ -144,7 +156,7 @@ def test_a_failing_source_does_not_stop_the_others(harness: Harness, answer: htt
     failed = step(report, "listings:ebay")
     assert (failed.status, failed.error_code) == (StepStatus.FAILED, code)
     assert step(report, "listings:partner-synthetic").status is StepStatus.SUCCESS
-    assert report.listings["fetched"] == 35 - 16  # nothing was invented to replace eBay
+    assert report.listings["fetched"] == 38 - 16  # nothing was invented to replace eBay
 
 
 def test_only_the_failed_steps_are_run_again(harness: Harness) -> None:

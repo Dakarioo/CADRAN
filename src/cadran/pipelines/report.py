@@ -11,7 +11,9 @@ _STATUS = {
     "partial": "réussite partielle",
     "failed": "échec",
     "skipped": "non exécutée",
+    "aborted": "interrompue",
 }
+_HIDDEN = frozenset({"columns", "content_hash"})
 _LISTINGS = {
     "fetched": "Annonces récupérées",
     "duplicates": "dont doublons exacts",
@@ -46,7 +48,7 @@ def to_markdown(report: RunReport) -> str:
         f"- Statut : {_STATUS[report.status.value]}",
         f"- Début : {report.started_at.isoformat(timespec='seconds')}",
         f"- Durée : {report.duration_s} s",
-        f"- Mode : {report.mode}, origine des données : {report.data_origin.value}",
+        f"- Mode : {report.mode}, déclenchement : {report.trigger}, origine des données : {report.data_origin.value}",
         f"- Références au catalogue : {report.catalog_size}",
         "",
         "## Étapes",
@@ -55,7 +57,9 @@ def to_markdown(report: RunReport) -> str:
         "|---|---|---|---|",
     ]
     for step in report.steps:
-        shown = step.detail or ", ".join(f"{name} : {value}" for name, value in step.metrics.items())
+        shown = step.detail or ", ".join(
+            f"{name} : {value}" for name, value in step.metrics.items() if name not in _HIDDEN
+        )
         lines.append(f"| {step.name} | {_STATUS[step.status.value]} | {step.duration_s} | {shown or '-'} |")
     lines += ["", "## Annonces", ""]
     if report.listings:

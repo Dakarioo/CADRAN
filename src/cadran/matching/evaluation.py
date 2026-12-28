@@ -23,8 +23,19 @@ from cadran.models import ItemKind, MatchStatus
 from cadran.normalization.classify import category_kind, classify, with_category
 from cadran.storage.schema import ListingRow, SourceRow
 
-SAMPLE_COLUMNS = ("source", "external_id", "title", "category", "url", "expected_kind", "expected_watch_id", "comment")
+SAMPLE_COLUMNS = (
+    "source",
+    "external_id",
+    "title",
+    "category",
+    "url",
+    "expected_kind",
+    "reference_identifiable",
+    "expected_watch_id",
+    "comment",
+)
 NOT_IN_CATALOG = "none"
+_ANSWERS = {"yes": True, "no": False}
 
 
 class EvaluationError(Exception):
@@ -40,6 +51,8 @@ class LabelledTitle(BaseModel):
     expected_kind: ItemKind
     expected_watch_id: str | None
     """``None`` when the watch is not in the catalogue."""
+    reference_identifiable: bool | None = None
+    """Whether a careful reader could name the reference from the title alone."""
 
 
 class Scores(BaseModel):
@@ -70,6 +83,8 @@ class Evaluation(BaseModel):
     match_confusion: dict[str, dict[str, int]]
     by_brand: dict[str, Scores]
     by_category: dict[str, Scores]
+    by_reference: dict[str, Scores] = {}
+    """Titles whose reference a reader can name, and the others: a program cannot be asked to find the latter."""
 
 
 class _Outcome(BaseModel):
@@ -107,6 +122,7 @@ def evaluate(titles: Sequence[LabelledTitle], matcher: CatalogMatcher) -> Evalua
         match_confusion={kind: dict(sorted(found.items())) for kind, found in sorted(matches.items())},
         by_brand=_grouped(outcomes, lambda truth: truth.brand),
         by_category=_grouped(outcomes, lambda truth: truth.category),
+        by_reference=_grouped(outcomes, _readability),
     )
 
 
@@ -148,6 +164,12 @@ def _grouped(outcomes: Iterable[_Outcome], key: Callable[[LabelledTitle], str | 
     return {name: _score(group) for name, group in sorted(groups.items())}
 
 
+def _readability(truth: LabelledTitle) -> str | None:
+    if truth.reference_identifiable is None:
+        return None
+    return "identifiable" if truth.reference_identifiable else "not_identifiable"
+
+
 def _ratio(part: int, whole: int) -> float | None:
     return round(part / whole, 4) if whole else None
 
@@ -163,6 +185,10 @@ def read_annotations(path: Path, matcher: CatalogMatcher) -> list[LabelledTitle]
                 category=row["category"] or None,
                 expected_kind=ItemKind(row["expected_kind"].strip()),
                 expected_watch_id=_expected_watch(row["expected_watch_id"].strip(), matcher),
+                # Optional column: a sheet written before it existed is still read, without that breakdown.
+                reference_identifiable=_ANSWERS[row["reference_identifiable"].strip()]
+                if "reference_identifiable" in row
+                else None,
             )
             for row in rows
         ]

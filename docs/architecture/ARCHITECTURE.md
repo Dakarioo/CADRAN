@@ -9,6 +9,7 @@ flowchart LR
     WD[Wikidata] --> C
     MWP[MyWatchPrices] --> C
     GDM[Galerie des Montres] --> C
+    MEW[MostExpensiveWatches] --> C
     EB[eBay, fermé] -.-> C
     PF[Flux partenaire] -.-> C
     C[collectors<br/>acquisition et validation] --> N[normalization<br/>prix, devise, nature]
@@ -33,15 +34,15 @@ Traits pointillés : connecteurs développés et testés sur données simulées,
 | `config/settings.py` | Configuration par variables d'environnement ou fichier `.env` |
 | `contracts/` | Contrat de chaque source, lecture de `data/contracts/`, décision par usage |
 | `collectors/base.py` | Client HTTP commun : réessais, cadence, budget d'appels, erreurs explicites |
-| `collectors/{ecb,wikidata,product_sheets,ebay,partner_feed}` | Un connecteur par source, qui valide la structure reçue |
-| `catalog/models.py` | Lecture et validation du catalogue |
+| `collectors/{ecb,wikidata,product_sheets,auction_results,ebay,partner_feed}` | Un connecteur par source, qui valide la structure reçue |
+| `catalog/models.py`, `brands.py`, `candidates.py` | Catalogue vérifié, écritures des marques, extraction des candidates |
 | `normalization/` | Texte, prix, devises, conversion, nature de l'objet, clés de référence |
 | `matching/matcher.py` | Rapprochement déterministe avec le catalogue, avec explication |
 | `matching/evaluation.py` | Mesure du rapprochement, tirage d'un échantillon à annoter |
-| `storage/` | Schéma, migrations, historique, conservation, sauvegardes |
+| `storage/` | Schéma, migrations, historique, conservation, verrou, transfert, sauvegardes, chiffrement |
 | `analytics/` | Statistiques descriptives : voir [ANALYTICS_ENGINE.md](ANALYTICS_ENGINE.md) |
-| `exports/public.py` | Fichiers JSON et CSV publiables |
-| `monitoring/health.py` | État de chaque source : voir [MONITORING.md](../operations/MONITORING.md) |
+| `exports/` | Forme, contenu et écriture des fichiers publiables |
+| `monitoring/health.py`, `reliability.py` | État de chaque source, fiabilité dans le temps : voir [MONITORING.md](../operations/MONITORING.md) |
 | `quality/` | Contrôles par annonce, par lot, et fraîcheur |
 | `pipelines/daily.py` | Enchaînement des étapes et métriques |
 | `pipelines/transform.py` | Transformation d'une annonce, sans entrée ni sortie |
@@ -98,9 +99,25 @@ une annonce de place de marché, elle doit être déduite du titre et confirmée
 Le mode `--fixtures` écrit dans `data/exports/synthetic/`. Une base
 qui contient une origine refuse l'autre.
 
+### Une candidate n'est pas une référence
+
+Une référence extraite d'un fichier n'identifie aucune annonce tant que la page du fabricant n'a pas été lue. Son score dit
+par quoi commencer, pas si elle est vraie : [CATALOG_EXPANSION_REPORT.md](../catalog/CATALOG_EXPANSION_REPORT.md).
+
+### Un site ne connaîtra que les exports
+
+Les fichiers publics ont un schéma versionné, contrôlé par un test. Une interface pourra changer sans toucher à la base, et
+la base sans toucher à l'interface.
+
+### Un lot invraisemblable est refusé en entier
+
+Si plus de 30 % des prix changent brutalement, une erreur d'unité ou de colonne est plus probable qu'un marché. Rien n'est
+écrit et l'étape échoue.
+
 ### Quatre-vingt-dix jours de taux à chaque passage
 
-Le fichier est léger et comble seul les jours manqués.
+Le fichier est léger et comble seul les jours manqués. L'historique complet n'est lu qu'une fois, pour convertir les ventes
+passées.
 
 ## Écarts avec la structure proposée au départ, Phase 01
 
@@ -108,13 +125,16 @@ Le fichier est léger et comble seul les jours manqués.
 |---|---|
 | Ni Pandas ni Polars | Les quantiles tiennent en quelques lignes, en décimal exact ; 10 000 prix se calculent en 0,3 s |
 | `collectors/partner_feed` ajouté | Seule voie d'acquisition de prix sans dépendre d'une plateforme |
-| `data/samples` et `scripts` absents | Les données synthétiques vivent dans `tests/fixtures`, les commandes dans `cadran` |
+| `data/samples` absent | Les données synthétiques vivent dans `tests/fixtures`. `scripts/`, ajouté en Phase 03, ne contient que des outils ponctuels |
 
 ## Sécurité
 
 - Secrets lus dans l'environnement, masqués dans les journaux (`SecretStr`), absents des messages d'erreur.
 - Données des vendeurs éliminées dès la lecture des réponses eBay.
-- XML refusé s'il déclare un type de document ou une entité.
+- XML refusé s'il déclare un type de document ou une entité ; fichier partenaire limité à 200 Mo.
+- Cellules CSV neutralisées contre l'exécution de formules dans un tableur.
+- Connexion chiffrée imposée vers tout serveur distant. Sauvegardes chiffrées en AES-256-GCM sur demande.
+- Dépendances verrouillées et comparées aux vulnérabilités connues à chaque envoi.
 - Actions GitHub épinglées par empreinte, permissions limitées à la lecture.
 - Base déposée en artefact public seulement si toutes les licences présentes permettent la redistribution.
 - Mot de passe PostgreSQL transmis à `pg_dump` par l'environnement, jamais sur la ligne de commande.

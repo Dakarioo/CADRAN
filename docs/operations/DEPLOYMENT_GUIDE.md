@@ -3,9 +3,10 @@
 | Niveau | Ce qu'il apporte | État |
 |---|---|---|
 | 1. Poste local, SQLite | Historique privé, commandes, exports | En service |
-| 2. Poste local, PostgreSQL | Même chose dans un serveur | Prêt, testé en intégration continue |
+| 2. Poste local, PostgreSQL | Même chose dans un serveur | Prêt, vérifié avec l'historique réel |
 | 3. GitHub Actions sans base distante | Exécution quotidienne, état relayé 30 jours | Voir [DAILY_AUTOMATION.md](DAILY_AUTOMATION.md) |
-| 4. GitHub Actions avec PostgreSQL distant | **Historique durable et automatique** | **Bloqué** : aucun hébergement |
+| 4. GitHub Actions avec PostgreSQL distant | **Historique durable et automatique** | **En attente** : un compte d'hébergement à ouvrir |
+| 5. Site statique | Consultation publique des exports | Préparé, non déployé |
 
 ## 1. Poste local
 
@@ -23,61 +24,71 @@ puis `uv run cadran db upgrade`.
 
 ## 2. PostgreSQL local
 
-Voir [PERSISTENT_STORAGE.md](../architecture/PERSISTENT_STORAGE.md#postgresql-local).
+Voir [POSTGRESQL_DEPLOYMENT.md](../infrastructure/POSTGRESQL_DEPLOYMENT.md#serveur-local).
 
 ## 4. PostgreSQL distant
 
-Aucun hébergement n'est disponible et aucun n'a été souscrit. Le choix revient à l'auteur du projet.
+Aucun hébergement n'a été ouvert : ce choix, qui demande un compte personnel, revient à l'auteur du projet. Offres
+comparées, recommandation, étapes et preuve de persistance :
+[POSTGRESQL_DEPLOYMENT.md](../infrastructure/POSTGRESQL_DEPLOYMENT.md#hébergements-étudiés). Reprise de l'historique du
+poste : [DATABASE_MIGRATION.md](../infrastructure/DATABASE_MIGRATION.md).
 
-### Choisir
+## 5. Publier les exports sur GitHub Pages
 
-| Critère | Exigence |
+**Rien n'est publié à ce jour.** Aucune interface n'existe, et le dépôt n'a pas de site. Cette section fixe les règles et la
+procédure de la phase suivante.
+
+### Principe
+
+Le site ne lit que les fichiers de `data/exports/public/`. Il ne connaît ni la base, ni les sources, ni un secret. Le
+navigateur du visiteur ne s'adresse qu'à GitHub Pages.
+
+```mermaid
+flowchart LR
+    D[(base privée)] --> E[cadran export<br/>contrats relus]
+    E --> C{contrôles}
+    C -->|réussis| P[artefact Pages]
+    P --> S[site statique]
+    C -->|échec| A[ancien site conservé]
+```
+
+### Ce qui peut être publié
+
+| Contenu | Publiable |
 |---|---|
-| Version | PostgreSQL 16 ou 17, versions testées |
-| Connexion | TLS obligatoire |
-| Accès depuis GitHub Actions | Les adresses des exécuteurs changent : une liste d'adresses fixes ne convient pas |
-| Espace | 13 Mo après la première collecte ; prévoir 1 Go pour plusieurs années |
-| Région | Union européenne, de préférence |
-| Sauvegardes | Les siennes, en plus de `cadran backup` |
-| Mise en veille | Certaines offres gratuites suspendent une base inactive : vérifier le délai de réveil |
+| Statistique d'au moins cinq montres | Si `public_aggregation_allowed` est accordé |
+| Prix d'une fiche isolée | Si `public_display_allowed` est accordé |
+| Nom d'un partenaire | Seulement s'il a accepté la publication d'agrégats |
+| Données synthétiques (`data_origin: synthetic`) | **Jamais** |
+| Base, sauvegarde, rapport interne, contrat partenaire | **Jamais** |
 
-Lire les limites et la durée de l'offre avant de créer un compte. Une offre gratuite peut changer ou disparaître : garder
-des sauvegardes ailleurs.
+### Avant d'activer
 
-### Installer
+- [ ] Accord explicite de l'auteur du projet : un site public ne se reprend pas complètement.
+- [ ] Une interface qui affiche, à côté de chaque valeur, la nature du prix, la date, la source et l'avertissement du
+      fichier.
+- [ ] Un traitement prévu pour `partial`, `insufficient_data`, `stale` et `not_authorized` : dire l'absence, ne pas la combler.
+- [ ] Une version de schéma vérifiée au chargement : le site refuse un premier chiffre inconnu.
+- [ ] Mentions légales du site et page des sources avec leurs licences.
 
-1. Créer une base vide et deux rôles : un propriétaire, qui applique les migrations, et un rôle applicatif sans droit
-   d'administration du serveur. Un seul rôle propriétaire de la base suffit au départ.
-2. Tester depuis le poste, avec l'adresse dans `.env` :
+### Procédure prévue
 
-   ```bash
-   uv sync --extra postgres
-   uv run cadran db upgrade
-   uv run cadran run
-   uv run cadran status
-   ```
+1. Settings, Pages, source « GitHub Actions ».
+2. Créer un workflow séparé, déclenché après la réussite de « Actualisation quotidienne » sur `main`. Il est le seul à
+   recevoir `pages: write` et `id-token: write` ; l'actualisation quotidienne reste en lecture seule.
+3. Il télécharge l'artefact `rapport-*`, ne garde que les fichiers JSON et CSV de `data/exports/public/`, les valide contre
+   `schemas/exports/2.0/` et refuse tout fichier dont `data_origin` n'est pas `real`.
+4. Il assemble le site et le publie avec `actions/upload-pages-artifact` et `actions/deploy-pages`, épinglés par empreinte.
+5. Première publication lancée à la main, puis relecture page par page.
 
-   Forme de l'adresse : `postgresql+psycopg://utilisateur:motdepasse@hote:5432/base?sslmode=verify-full`. Un caractère
-   spécial du mot de passe doit être encodé.
-3. Dans GitHub, Settings, Secrets and variables, Actions : créer le **secret** `CADRAN_DATABASE_URL`. Jamais une variable,
-   jamais un fichier du dépôt.
-4. Lancer le workflow à la main et vérifier que le résumé ne mentionne plus d'état temporaire.
-5. Le lendemain, vérifier que le nombre d'observations a augmenté.
+En cas d'échec d'un contrôle, l'étape de publication ne s'exécute pas et le site précédent reste en ligne avec sa date.
+Retrait : Settings, Pages, « Unpublish site ». Un visiteur peut avoir gardé une copie.
 
-### Reprendre l'historique
+### Limites à connaître
 
-Une sauvegarde SQLite ne se restaure pas dans PostgreSQL. Démarrer la base distante par une collecte, puis
-`cadran backfill mywatchprices`. L'historique local reste consultable dans son fichier.
-
-### Revenir en arrière
-
-Supprimer le secret : le workflow reprend le relais temporaire. Pour changer de mot de passe, le modifier chez
-l'hébergeur, puis dans le secret.
-
-## Publier les exports
-
-Les fichiers de `data/exports/public/` sont prêts pour un site statique, par exemple GitHub Pages. Aucun site n'est
-déployé en Phase 02. Afficher les mentions de source et l'avertissement contenus dans chaque fichier.
+- Les fichiers publiés sont publics, téléchargeables et indexables, même sans lien vers eux.
+- Sans base distante, les exports viennent du relais temporaire : l'historique affiché peut repartir de zéro.
+- Volume actuel : 0,4 Mo par publication.
 
 ## Avant chaque mise en service
 
