@@ -2,8 +2,10 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   load,
+  reset,
   resourceUrl,
   retry,
+  sameRelease,
   statesOf,
   type ResourceKey,
 } from "../../src/data/store";
@@ -97,6 +99,26 @@ describe("chargement", () => {
     retry([key]);
     await load(key);
     expect(statesOf([key])).toEqual(["ready"]);
+  });
+  it("reconnaît une page et des fichiers de la même publication", async () => {
+    serveData();
+    const keys = ["manifest", "catalogue"] as const;
+    const { published_at } = read<{ published_at: string }>("manifest");
+    expect(sameRelease(keys, undefined)).toBe(false);
+    await Promise.all(keys.map(load));
+    expect(sameRelease(keys, published_at)).toBe(true);
+    expect(sameRelease(keys, "2026-12-27T06:20:00Z")).toBe(false);
+    reset();
+    serveData({
+      catalogue: {
+        body: JSON.stringify({
+          ...read("catalogue"),
+          generated_at: "2026-12-27T06:16:00Z",
+        }),
+      },
+    });
+    await Promise.all(keys.map(load));
+    expect(sameRelease(keys, published_at)).toBe(false);
   });
   it("lie l’adresse d’un fichier à la publication en cours", () => {
     const base = import.meta.env.BASE_URL;

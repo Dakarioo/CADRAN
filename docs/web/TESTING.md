@@ -2,9 +2,9 @@
 
 | Niveau | Outil | Nombre | Objet |
 |---|---|---|---|
-| Unitaire | Vitest | 128 | Formats, recherche, filtres, tri, comparaison, historique, validation, contrats, choix du relevé, échec de collecte, jetons |
+| Unitaire | Vitest | 129 | Formats, recherche, filtres, tri, comparaison, historique, validation, contrats, choix du relevé, échec de collecte, jetons |
 | Intégration | Vitest, React Testing Library | 41 | Application entière à une adresse, avec les fichiers réels de l'instantané |
-| Scénarios | Playwright, axe-core | 36 | Site construit, dans un navigateur |
+| Scénarios | Playwright, axe-core | 37 | Site construit, dans un navigateur |
 | Workflows | pytest | 11 | Permissions, ordre des étapes, exigence d'une collecte réussie |
 
 ## Données de test
@@ -24,7 +24,8 @@ local comme en ligne.
 | 9 | Menu mobile | `mobile.spec.ts` |
 | 10 | Données indisponibles | `parcours.spec.ts` |
 
-S'y ajoutent : statut 404, bouton retour, lecture sans JavaScript, liens internes, accessibilité. Chaque scénario échoue
+S'y ajoutent : statut 404, bouton retour, lecture sans JavaScript, liens internes, visite pendant une mise en ligne,
+accessibilité. Chaque scénario échoue
 aussi sur une erreur de console ou une requête vers un autre site.
 
 ## Lancer
@@ -40,9 +41,9 @@ Sous PowerShell : `$env:CADRAN_BROWSERS = "tous"; npm run test:e2e`.
 
 | Navigateur, le 28 décembre 2026 | Résultat |
 |---|---|
-| Chromium, ordinateur et téléphone | 36 sur 36 |
-| Firefox | 34 sur 34 |
-| WebKit, ordinateur et iPhone simulé | 35 sur 36 : dans Safari, Tab ignore les liens par défaut |
+| Chromium, ordinateur et téléphone | 37 sur 37 |
+| Firefox | 35 sur 35 |
+| WebKit, ordinateur et iPhone simulé | 36 sur 37 : dans Safari, Tab ignore les liens par défaut |
 
 La vérification GitHub utilise Chromium.
 

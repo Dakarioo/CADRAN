@@ -83,8 +83,10 @@ pour les moteurs qu'à la racine d'un domaine ; sous `/CADRAN/`, il est présent
 ## Limites de l'hébergement
 
 - Pas d'en-têtes HTTP personnalisés.
-- Cache de dix minutes : une page ouverte peut garder l'ancienne version ce temps-là. Les données portent la version de la
-  publication dans leur adresse.
+- Cache de dix minutes. L'hébergeur ignore le paramètre de version dans l'adresse : juste après une publication, il peut servir
+  des fichiers de deux versions. Le site compare la version de la page et celle des fichiers lus, et redessine la page si elles
+  diffèrent. Pendant ces minutes, une page peut réunir deux relevés ; chaque prix garde sa date. Le contrôle final répète chaque
+  vérification pendant douze minutes au plus.
 - GitHub suspend les départs planifiés d'un dépôt public après 60 jours sans activité. Le bandeau « Relevé ancien » prévient
   alors le visiteur.
 - Les fichiers publiés sont publics et peuvent être copiés.

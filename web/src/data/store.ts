@@ -134,3 +134,23 @@ export function useResources<const K extends readonly ResourceKey[]>(
 
 export const statesOf = (keys: readonly ResourceKey[]) =>
   keys.map((key) => entries.get(key)?.state);
+
+/**
+ * True when every file comes from the publication that wrote the page. For ten minutes after a new one, the host
+ * may still serve some files of the previous one.
+ */
+export function sameRelease(
+  keys: readonly ResourceKey[],
+  release: string | undefined,
+): boolean {
+  const dated = (key: ResourceKey) => {
+    const entry = entries.get(key);
+    return entry?.state === "ready" ? (entry.data as Manifest) : undefined;
+  };
+  const manifest = dated("manifest");
+  return (
+    manifest !== undefined &&
+    manifest.published_at === release &&
+    keys.every((key) => dated(key)?.generated_at === manifest.generated_at)
+  );
+}

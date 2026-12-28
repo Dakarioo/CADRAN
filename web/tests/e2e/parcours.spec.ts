@@ -135,7 +135,8 @@ test("8. recharger une page profonde", async ({ page, catalogue }) => {
     await page.goto(path);
     const before = flat(await page.locator("main h1").textContent());
     const response = await page.reload();
-    expect(response!.status()).toBe(200);
+    // 304: the browser asked whether its copy was still valid.
+    expect([200, 304]).toContain(response!.status());
     await interactive(page);
     expect(flat(await page.locator("main h1").textContent())).toBe(before);
   }
@@ -164,6 +165,28 @@ test("10. données indisponibles", errorsExpected, async ({ page }) => {
   await page.goto("marche");
   await expect(
     page.getByRole("heading", { name: "Données refusées" }),
+  ).toBeVisible();
+});
+
+test("pendant une mise en ligne, l’ancienne page prend les nouvelles données", async ({
+  page,
+}) => {
+  await page.route("**/data/manifest.json*", async (route) => {
+    const response = await route.fetch();
+    const manifest = await response.json();
+    await route.fulfill({
+      response,
+      json: {
+        ...manifest,
+        data_as_of: "2027-01-15",
+        published_at: "2027-01-15T06:20:00.000Z",
+      },
+    });
+  });
+  await page.goto("");
+  await interactive(page);
+  await expect(
+    page.locator("header").getByText("15 janvier 2027"),
   ).toBeVisible();
 });
 

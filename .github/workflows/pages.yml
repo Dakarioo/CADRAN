@@ -142,4 +142,4 @@ jobs:
       - name: Pages, fichiers et empreintes
         env:
           PUBLISHED: ${{ needs.build.outputs.published }}
-        run: node web/scripts/verify-live.mjs --published "$PUBLISHED" --wait 600
+        run: node web/scripts/verify-live.mjs --published "$PUBLISHED" --wait 720

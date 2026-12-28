@@ -38,8 +38,8 @@ description et son adresse canonique. Le même code React produit la page sur le
 Conséquences :
 
 - la page se lit avant l'exécution du JavaScript, et sans lui ;
-- le navigateur relit ensuite les données et les valide. Si un fichier manque ou change de version, la page affiche
-  l'erreur à la place des chiffres prérendus ;
+- le navigateur relit ensuite les données et les valide. Si un fichier manque ou n'est pas lisible, la page affiche
+  l'erreur à la place des chiffres prérendus. S'il vient d'une autre publication, la page est redessinée avec ce qui a été lu ;
 - la construction échoue si une page contient `undefined`, `NaN`, un état de chargement ou aucun titre.
 
 ### Graphiques

@@ -142,13 +142,19 @@ test("clavier : la barre du comparateur ne cache pas l’élément visé", async
   await expect(page.locator(".tray")).toBeVisible();
   for (let i = 0; i < 16; i++) {
     await page.keyboard.press("Tab");
-    const hidden = await page.evaluate(() => {
-      const e = document.activeElement!;
-      const tray = document.querySelector(".tray")!;
-      if (tray.contains(e)) return false;
-      return e.getBoundingClientRect().top >= tray.getBoundingClientRect().top;
-    });
-    expect(hidden, `arrêt ${i}`).toBe(false);
+    const hidden = () =>
+      page.evaluate(() => {
+        const e = document.activeElement!;
+        const tray = document.querySelector(".tray")!;
+        if (tray.contains(e)) return false;
+        return (
+          e.getBoundingClientRect().top >= tray.getBoundingClientRect().top
+        );
+      });
+    // WebKit scrolls to the focused element a few milliseconds after the key.
+    await expect
+      .poll(hidden, { message: `arrêt ${i}`, timeout: 1000 })
+      .toBe(false);
   }
 });
 

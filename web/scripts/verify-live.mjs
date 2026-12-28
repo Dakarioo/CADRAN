@@ -14,73 +14,80 @@ const { values } = parseArgs({
 const get = (path) =>
   fetch(absolute(path), { signal: AbortSignal.timeout(20_000) });
 const failures = [];
-const check = (label, ok) => {
-  console.log(`${ok ? "conforme" : "ÉCHEC"} : ${label}`);
-  if (!ok) failures.push(label);
-};
-
-// The new version may take a moment to reach every server of the host.
+// The host keeps a file for ten minutes and ignores the version in the address: each check is repeated until it
+// succeeds or the time is over.
 const limit = Date.now() + Number(values.wait) * 1000;
-let manifest;
-for (;;) {
-  const response = await get(`data/manifest.json?v=${Date.now()}`).catch(
-    () => undefined,
-  );
-  manifest = response?.ok ? await response.json() : undefined;
-  if (
-    manifest &&
-    (!values.published || manifest.published_at === values.published)
-  )
-    break;
-  if (Date.now() > limit) break;
-  await new Promise((resolve) => setTimeout(resolve, 5000));
+async function check(label, test) {
+  for (let attempt = 1; ; attempt++) {
+    const ok = await test().catch(() => false);
+    if (ok || Date.now() > limit) {
+      const again = ok && attempt > 1 ? ` (${attempt} essais)` : "";
+      console.log(`${ok ? "conforme" : "ÉCHEC"} : ${label}${again}`);
+      if (!ok) failures.push(label);
+      return ok;
+    }
+    await new Promise((resolve) => setTimeout(resolve, 10_000));
+  }
 }
-check("manifeste en ligne", Boolean(manifest));
-if (!manifest) process.exit(1);
-if (values.published)
-  check(
-    `publication du ${values.published}`,
-    manifest.published_at === values.published,
-  );
 
-const home = await get("");
-const html = await home.text();
-check("accueil : 200 en HTTPS", home.ok && home.url.startsWith("https://"));
-check(
-  "accueil : page de cette publication",
-  html.includes(`data-release="${manifest.published_at}"`),
+let manifest;
+const found = await check(
+  values.published ? `publication du ${values.published}` : "manifeste",
+  async () => {
+    const response = await get("data/manifest.json");
+    manifest = response.ok ? await response.json() : undefined;
+    return (
+      manifest !== undefined &&
+      (!values.published || manifest.published_at === values.published)
+    );
+  },
 );
-const assets = [...html.matchAll(/(?:src|href)="([^"]+\/assets\/[^"]+)"/g)];
-for (const [, path] of assets) {
-  const response = await fetch(new URL(path, absolute("")));
-  check(path.split("/").at(-1), response.ok);
-}
-const { watches } = await (await get("data/catalogue.json")).json();
+if (!found) process.exit(1);
+
+let html;
+await check("accueil : 200 en HTTPS, page de cette publication", async () => {
+  const home = await get("");
+  html = await home.text();
+  return (
+    home.ok &&
+    home.url.startsWith("https://") &&
+    html.includes(`data-release="${manifest.published_at}"`)
+  );
+});
+for (const [, path] of html.matchAll(/(?:src|href)="([^"]+\/assets\/[^"]+)"/g))
+  await check(
+    path.split("/").at(-1),
+    async () => (await fetch(new URL(path, absolute("")))).ok,
+  );
+let watches = [];
+await check("catalogue : même calcul que le manifeste", async () => {
+  const catalogue = await (await get("data/catalogue.json")).json();
+  watches = catalogue.watches;
+  return catalogue.generated_at === manifest.generated_at;
+});
 for (const path of [
   "explorer",
   "marche",
   "comparer",
   "methodologie",
   "mentions-legales",
-  `montres/${watches[0].watch_id}`,
-  `montres/${watches.at(-1).watch_id}`,
+  ...[watches.at(0), watches.at(-1)].map((w) => `montres/${w?.watch_id}`),
   "sitemap.xml",
   "og.png",
   "favicon.svg",
   "LICENCES.txt",
 ])
-  check(`/${path}`, (await get(path)).status === 200);
-check("adresse inconnue : 404", (await get("adresse-inconnue")).status === 404);
-for (const [name, { sha256 }] of Object.entries(manifest.files)) {
-  const response = await get(
-    `data/exports/${name}?v=${encodeURIComponent(manifest.published_at)}`,
-  );
-  const bytes = Buffer.from(await response.arrayBuffer());
-  check(
-    `${name} : identique au fichier calculé`,
-    createHash("sha256").update(bytes).digest("hex") === sha256,
-  );
-}
+  await check(`/${path}`, async () => (await get(path)).status === 200);
+await check(
+  "adresse inconnue : 404",
+  async () => (await get("adresse-inconnue")).status === 404,
+);
+for (const [name, { sha256 }] of Object.entries(manifest.files))
+  await check(`${name} : identique au fichier calculé`, async () => {
+    const response = await get(`data/exports/${name}`);
+    const bytes = Buffer.from(await response.arrayBuffer());
+    return createHash("sha256").update(bytes).digest("hex") === sha256;
+  });
 console.log(
   `Relevé du ${manifest.data_as_of}, calcul du ${manifest.generated_at}, origine ${manifest.origin.kind}.`,
 );
