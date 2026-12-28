@@ -37,9 +37,11 @@ export function External({
   return (
     <a className="external" href={href} rel="external">
       {children}
-      {/* Word joiner: the arrow never starts a line alone. */}
-      {"\u2060"}
-      <ArrowUpRight size={14} aria-hidden="true" />
+      {/* Word joiner, inside an element that does not wrap: the arrow never starts a line alone. */}
+      <span className="joined">
+        {"\u2060"}
+        <ArrowUpRight size={14} aria-hidden="true" />
+      </span>
       <span className="sr"> (site externe)</span>
     </a>
   );

@@ -49,6 +49,9 @@
 .card:hover .go {
   transform: translateX(3px);
 }
+.joined {
+  white-space: nowrap;
+}
 .external:hover svg {
   transform: translate(2px, -2px);
 }

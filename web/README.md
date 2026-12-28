@@ -3,7 +3,7 @@
 Site public de l'observatoire : React, TypeScript et Vite, publié sur GitHub Pages. Il lit les fichiers que le moteur
 Python publie, et rien d'autre : ni base de données, ni secret, ni service tiers dans le navigateur.
 
-Adresse prévue : <https://dakarioo.github.io/CADRAN/>.
+Adresse : <https://dakarioo.github.io/CADRAN/>.
 
 ## Démarrer
 
