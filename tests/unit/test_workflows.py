@@ -12,6 +12,7 @@ from cadran.pipelines.daily import STEPS
 WORKFLOWS = PROJECT_ROOT / ".github" / "workflows"
 DAILY = (WORKFLOWS / "daily.yml").read_text(encoding="utf-8")
 PAGES = (WORKFLOWS / "pages.yml").read_text(encoding="utf-8")
+PREPARE_DATA = (WORKFLOWS.parents[1] / "web/scripts/prepare-data.mjs").read_text(encoding="utf-8")
 
 
 def step(name: str) -> str:
@@ -86,7 +87,9 @@ def test_only_the_deployment_can_publish_and_it_runs_no_code_of_the_repository()
 def test_a_failed_collection_publishes_nothing() -> None:
     name = re.findall(r"^name: (.+)$", DAILY, re.MULTILINE)[0]
     assert f'workflows: ["{name}"]' in PAGES
-    assert "github.event.workflow_run.conclusion == 'success'" in job("build")
+    # A cancelled run is ignored. After a failure, prepare-data refuses the files unless every price and rate was read.
+    assert 'contains(fromJSON(\'["success", "failure"]\'), github.event.workflow_run.conclusion)' in job("build")
+    assert "failedSources(documents.pipeline_status)" in PREPARE_DATA
     assert "github.event.workflow_run.head_repository.full_name == github.repository" in job("build")
     assert "github.event_name == 'workflow_run' && '--require=daily_run'" in job("build")
     # The site never collects by itself, and reads what the daily run left under this name.

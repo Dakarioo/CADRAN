@@ -4,12 +4,12 @@
 
 ```mermaid
 flowchart TD
-    A[Actualisation quotidienne] -->|réussie| B
+    A[Actualisation quotidienne] -->|prix et taux lus| B
     C[Changement du site, du catalogue<br/>ou d'un contrat sur main] --> B
     B[Données : relevé du jour, site en ligne, instantané] --> T[Contrôles, tests, construction, scénarios]
     T --> D[Mise en ligne]
     D --> V[Contrôle du site public]
-    A -->|en échec| X[Rien n'est publié<br/>le site garde sa date]
+    A -->|prix ou taux en échec| X[Rien n'est publié<br/>le site garde sa date]
     T -->|refus| X
 ```
 
@@ -28,8 +28,12 @@ La publication est en échec si le contrôle du site public échoue. Aucun commi
 
 | Départ | Candidats | Exigence |
 |---|---|---|
-| Après l'actualisation | Artefact de cette exécution, site en ligne, instantané | L'artefact doit être valide |
+| Après l'actualisation | Artefact de cette exécution, site en ligne, instantané | L'artefact doit être valide, sans échec sur un prix ou un taux |
 | Après un changement du site | Dernière actualisation réussie, site en ligne, instantané | Le plus récent valide |
+
+Une actualisation en échec dépose aussi ses exports. Ils sont publiés dans un seul cas : Wikidata seule a échoué. Cette source
+donne le pays et l'année de fondation des marques, que le site n'affiche pas. L'exécution quotidienne reste signalée en échec.
+Le cas s'est produit le 28 décembre 2026 : Wikidata a répondu « quota atteint » (HTTP 429) alors que tous les prix étaient lus.
 
 Relire le site en ligne évite qu'une correction de texte republie des données plus anciennes. Si le site en ligne répond
 autre chose que 404 et reste illisible, la publication s'arrête.

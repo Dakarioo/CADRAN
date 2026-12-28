@@ -68,9 +68,9 @@ Aucun site n'est scrapé. Voir la [stratégie pour l'occasion](docs/partnerships
 - Catalogue de 219 références vérifiées : recherche, filtres, tri, adresse partageable.
 - Fiche par montre : caractéristiques, prix par nature et par source, écart entre sources, relevés passés, exports.
 - Comparateur de deux à quatre montres ; un écart n'est donné qu'entre prix de même nature et de même source.
-- Analyses par marque, catégorie et pays, chacune avec son tableau de valeurs.
+- Analyses par marque, catégorie et lieu de vente, chacune avec son tableau de valeurs.
 - Méthode, droits des sources, limites et état des données.
-- Actualisation après chaque collecte quotidienne réussie ; en cas d'échec, l'ancien relevé reste, avec sa date.
+- Actualisation après chaque collecte quotidienne ; si un prix ou un taux manque, l'ancien relevé reste, avec sa date.
 
 ### Moteur
 

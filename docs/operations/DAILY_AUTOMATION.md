@@ -12,7 +12,7 @@ Workflow : `.github/workflows/daily.yml`. Il remplace la procédure de la Phase 
 | MyWatchPrices, Galerie des Montres | Actifs, sans identifiant : prix de montres neuves sous licence ouverte |
 | MostExpensiveWatches | Actif, sans identifiant : résultats de ventes d'au moins 250 000 dollars, sous licence ouverte |
 | eBay, vendeurs partenaires | Fermés, faute d'autorisation |
-| Site public | Reconstruit par un workflow distinct après chaque exécution réussie : [GITHUB_PAGES_DEPLOYMENT.md](../web/GITHUB_PAGES_DEPLOYMENT.md) |
+| Site public | Reconstruit par un workflow distinct quand tous les prix et les taux ont été lus : [GITHUB_PAGES_DEPLOYMENT.md](../web/GITHUB_PAGES_DEPLOYMENT.md) |
 | Historique durable | Local seulement ; sur GitHub, relais temporaire |
 
 **Une exécution réussie ne signifie pas qu'un prix a été collecté.** Le résumé de chaque exécution donne le nombre de prix

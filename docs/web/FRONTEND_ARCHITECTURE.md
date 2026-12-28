@@ -56,7 +56,7 @@ point de la médiane, valeur alignée à droite) sont repris de la Phase 04A en 
 
 | Composant | Usage |
 |---|---|
-| `Intervals` | Quartiles et médiane par marque, catégorie ou pays |
+| `Intervals` | Quartiles et médiane par marque, catégorie ou lieu de vente |
 | `Histogram` | Répartition des prix du catalogue vérifié |
 | `Pairs` | Prix conseillé et prix affiché d'une même montre |
 | `Shares` | Part des références avec un prix |

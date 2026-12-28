@@ -9,7 +9,7 @@ import { existsSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
-import { REPOSITORY, loadExports } from "./lib/exports.mjs";
+import { REPOSITORY, failedSources, loadExports } from "./lib/exports.mjs";
 import { writeSiteData } from "./lib/site-data.mjs";
 
 const { values } = parseArgs({
@@ -33,6 +33,12 @@ for (const specification of specifications) {
   } else {
     try {
       const documents = loadExports(directory, now);
+      // The daily run also leaves its files after a failure. They are published only if every price and rate
+      // was read.
+      const failed =
+        kind === "daily_run" ? failedSources(documents.pipeline_status) : [];
+      if (failed.length)
+        throw new Error(`collecte en échec : ${failed.join(", ")}`);
       const moment = documents.market_overview.generated_at;
       console.log(`${kind} : valide, calcul du ${moment}`);
       valid.push({

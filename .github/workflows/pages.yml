@@ -1,8 +1,8 @@
 name: Publication du site
 
 on:
-  # Après chaque actualisation quotidienne. Un échec de collecte ne publie rien : le site garde le relevé
-  # précédent, avec sa date.
+  # Après chaque actualisation quotidienne. L'échec d'une source de prix ou de taux ne publie rien : le site
+  # garde le relevé précédent, avec sa date. L'échec de Wikidata seul, qui ne change aucun prix, n'arrête pas.
   workflow_run:
     workflows: ["Actualisation quotidienne"]
     types: [completed]
@@ -30,7 +30,7 @@ jobs:
     name: Données, tests et construction
     if: >-
       github.event_name != 'workflow_run' ||
-      (github.event.workflow_run.conclusion == 'success' &&
+      (contains(fromJSON('["success", "failure"]'), github.event.workflow_run.conclusion) &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -74,7 +74,8 @@ jobs:
       - name: Exports du site en ligne
         run: node scripts/fetch-live.mjs "$RUNNER_TEMP/live"
 
-      # Schémas, contrats et provenance sont relus ici. Un relevé refusé arrête la publication.
+      # Schémas, contrats, provenance et état des collectes sont relus ici. Un relevé refusé arrête la
+      # publication.
       - name: Choix du relevé
         id: data
         shell: bash

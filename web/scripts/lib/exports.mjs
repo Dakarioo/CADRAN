@@ -82,6 +82,16 @@ export function checkContract(source, uses, now, contract) {
     throw new Error(`${source.source_id} : ${reasons.join(", ")}`);
 }
 
+/** Country and founding year of the brands. The site shows neither, and no price depends on them. */
+const OPTIONAL_SOURCES = new Set(["wikidata"]);
+
+/** Sources of prices or exchange rates whose last collection failed. */
+export const failedSources = (status) =>
+  status.data.sources
+    .filter((s) => s.consecutive_failures > 0)
+    .map((s) => s.source_id)
+    .filter((id) => !OPTIONAL_SOURCES.has(id));
+
 /** Every export of a directory, checked. */
 export function loadExports(
   directory,

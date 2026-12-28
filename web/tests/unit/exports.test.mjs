@@ -242,6 +242,27 @@ describe.runIf(isPublishable())("choix du relevé", () => {
     expect(run(...options).text).toContain("Retenu : live_site");
     expect(run(...options, "--require=daily_run").code).toBe(1);
   });
+  // 28 December 2026: Wikidata answered 429 while every price had been read.
+  const failing = (id) =>
+    altered("pipeline_status", (v) => {
+      v.data.last_run_status = "failed";
+      v.data.sources.find((s) => s.source_id === id).consecutive_failures = 2;
+    });
+  it("publie malgré un refus de Wikidata, qui ne donne aucun prix", () => {
+    const set = `--from=daily_run=${failing("wikidata")}`;
+    const { code, text } = run(set, "--require=daily_run");
+    expect(code).toBe(0);
+    expect(text).toContain("Retenu : daily_run");
+  });
+  it.each(["ecb", "mywatchprices", "galerie_des_montres"])(
+    "ne publie rien si %s a échoué",
+    (id) => {
+      const set = `--from=daily_run=${failing(id)}`;
+      const { code, text } = run(set, "--require=daily_run");
+      expect(code).toBe(1);
+      expect(text).toContain(`collecte en échec : ${id}`);
+    },
+  );
   it("arrête la publication si le relevé exigé est absent ou refusé", () => {
     const absent = run(
       `--from=daily_run=${join(tmpdir(), "absent")}`,

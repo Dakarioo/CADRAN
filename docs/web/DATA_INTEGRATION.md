@@ -26,6 +26,7 @@ formule de quantile du moteur, et l'écart entre les montres choisies dans le co
 | Cohérence | Fichiers issus de deux calculs différents |
 | Droits | Contrat absent, permission non accordée, contrat expiré ou licence modifiée, relus dans `data/contracts` |
 | Adresses | Lien qui n'est pas en `https://` |
+| Collecte | Relevé du jour dont une source de prix ou de taux a échoué |
 | Volume | Moins de la moitié des montres avec prix d'un autre relevé valide |
 | Recul | Un relevé plus ancien ne remplace jamais un relevé plus récent |
 
