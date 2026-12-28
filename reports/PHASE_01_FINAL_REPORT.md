@@ -175,10 +175,17 @@ Exécutions locales du 28 décembre 2026, sous Windows 11.
 | `uv run mypy` (mode strict) | Aucune erreur, 42 fichiers |
 | `uv run cadran catalog` | 53 références valides |
 | Régressions introduites volontairement dans une copie du code | 12 sur 12 détectées par les tests |
-| `uv run pytest -m postgres` | Non exécuté en local, faute de serveur |
+| `uv run pytest -m postgres` | Non exécuté en local, faute de serveur ; réussi sur GitHub, voir ci-dessous |
 
-Le workflow de vérification GitHub, qui rejoue ces contrôles et le pipeline sur PostgreSQL 17, n'avait pas encore
-tourné au moment de cette rédaction.
+Le workflow de vérification rejoue sous Linux le lint, les types et les tests hors ligne, puis le pipeline sur PostgreSQL 17.
+
+| Exécution GitHub | Commit | Résultat |
+|---|---|---|
+| [Première](https://github.com/Dakarioo/CADRAN/actions/runs/52324163287) | `6d21a35` | Échec du test PostgreSQL ; lint, types et 201 tests réussis |
+| [Deuxième](https://github.com/Dakarioo/CADRAN/actions/runs/52324452890) | `7e0e72e` | Réussite complète, PostgreSQL compris |
+
+L'échec venait du test, pas du pipeline. Le test attendait qu'une annonce ait disparu après la purge, alors qu'elle est
+observée de nouveau le lendemain. L'attente a été corrigée et complétée par un contrôle des dates et des montants.
 
 ## 15. Résultats réels obtenus
 
@@ -207,19 +214,22 @@ ne disent rien du marché ni de la précision du tri sur de vraies annonces.**
 | Références Seiko refusées par un format trop strict (SRPB41, SRPB43) | Format corrigé |
 | Fichier CSV avec retours à la ligne entre guillemets mal lu | Lecture corrigée, cas ajouté aux tests |
 | Modèles Wikidata sans nom | Écartés : 19 lignes au premier passage, 18 ensuite |
+| Test PostgreSQL en échec à la première exécution GitHub | Attente du test corrigée, seconde exécution réussie |
 
 ## 17. État de l'automatisation quotidienne
 
 | Élément | État |
 |---|---|
 | Workflow quotidien, 06 h 15, heure de Paris | Écrit, planification inactive tant que `CADRAN_SCHEDULE` n'existe pas |
-| Déclenchement manuel | Disponible |
+| Déclenchement manuel | Disponible, exécuté une fois avec succès |
 | Taux et métadonnées | Fonctionnent sans identifiant |
 | eBay | Conditionné à deux secrets et à un accord écrit |
 | Historique entre exécutions GitHub | Conditionné à une base PostgreSQL privée |
 | Publication automatique de données | Aucune, par choix |
 
-Le workflow quotidien n'avait pas encore été exécuté sur GitHub au moment de cette rédaction.
+[L'exécution manuelle](https://github.com/Dakarioo/CADRAN/actions/runs/52324463772) du 28 décembre 2026 a passé les tests, puis collecté 1 827 taux, 5 marques et
+18 lignes de modèles. Les deux étapes d'annonces ont été ignorées, faute d'accès. Le déclenchement planifié, la relance
+après échec et l'écriture dans une base PostgreSQL distante n'ont pas été observés sur GitHub.
 
 Procédure : [DAILY_UPDATE.md](../docs/operations/DAILY_UPDATE.md).
 
@@ -227,7 +237,13 @@ Procédure : [DAILY_UPDATE.md](../docs/operations/DAILY_UPDATE.md).
 
 Dépôt : https://github.com/Dakarioo/CADRAN, branche `main` uniquement. Il était vide avant cette phase.
 
-Premier commit : `feat: establish CADRAN data acquisition foundation`.
+| Commit | Message |
+|---|---|
+| `6d21a35` | `feat: establish CADRAN data acquisition foundation` |
+| `7e0e72e` | `test: expect the next-day observation after retention on PostgreSQL` |
+
+La mise à jour de ce rapport fait l'objet d'un troisième commit. Chaque publication a été faite sans `--force`, et la
+présence du commit sur `origin/main` vérifiée ensuite.
 
 Avant publication : recherche de secrets, contrôle des fichiers suivis et vérification de l'identité Git. La base, les
 rapports d'exécution, les flux reçus et `.env` sont ignorés par Git. Les seules données réelles publiées sont des faits

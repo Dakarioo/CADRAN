@@ -4,7 +4,7 @@
 
 | Élément | État |
 |---|---|
-| Workflow `.github/workflows/daily.yml` | Écrit |
+| Workflow `.github/workflows/daily.yml` | Exécuté manuellement avec succès le 28 décembre 2026 |
 | Déclenchement manuel | Disponible : onglet Actions, « Actualisation quotidienne » |
 | Déclenchement à 06 h 15, heure de Paris | Écrit, **inactif** tant que la variable `CADRAN_SCHEDULE` n'existe pas |
 | Taux BCE et métadonnées Wikidata | Opérationnels, sans identifiant |
