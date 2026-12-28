@@ -50,7 +50,7 @@ Aucun commit de la Phase 01 n'a été modifié.
 | A. Obtenir une source réelle de prix | Atteint pour le neuf, non atteint pour l'occasion |
 | B. Stockage persistant, migrations, sauvegardes | Atteint en local ; base distante bloquée |
 | C. Qualité et mesure du rapprochement | Atteint sur fiches produit réelles ; bloqué sur annonces réelles |
-| D. Automatisation quotidienne | Active ; premier passage planifié non encore observé |
+| D. Automatisation quotidienne | Active, deux passages manuels réussis ; premier passage planifié non encore observé |
 | E. Statistiques descriptives | Atteint, sur données réelles |
 | F. Industrialisation | Atteint : contrats, suivi, exports, intégration continue |
 
@@ -75,7 +75,7 @@ Hugging Face et data.gov, injoignables ; texte complet de la licence eBay en vig
 | MyWatchPrices | Prix publics conseillés, neuf | Fichier ouvert | Actif, testé sur données réelles |
 | Galerie des Montres | Prix d'un commerçant, neuf | Fichier ouvert | Actif, testé sur données réelles |
 | BCE | Taux de change | Fichier ouvert | Actif, testé sur données réelles |
-| Wikidata | Marques et modèles | API publique | Actif ; en panne partielle le 28 décembre |
+| Wikidata | Marques et modèles | API publique | Actif, testé sur données réelles |
 | eBay | Annonces | API avec accord | Bloqué ; testé sur données inventées |
 | Vendeur partenaire | Annonces | Fichier fourni | Bloqué ; testé sur données inventées |
 
@@ -259,7 +259,7 @@ Cinq états : `healthy`, `degraded`, `failed`, `disabled`, `waiting_for_permissi
 État réel de la base locale : BCE, MyWatchPrices et Galerie des Montres `healthy` ; eBay, WatchCharts et Chrono24
 `waiting_for_permission` ; Wikidata `failed`. Ce dernier état est authentique : après une première lecture réussie,
 Wikidata a refusé trois passages à cause d'une panne et d'une limite temporaire d'une requête par minute. L'alerte s'est
-déclenchée, les autres sources ont continué.
+déclenchée, les autres sources ont continué. Les deux passages GitHub qui ont suivi ont lu Wikidata sans erreur.
 
 ## 18. Tests exécutés
 
@@ -272,7 +272,7 @@ déclenchée, les autres sources ont continué.
 | Ruff, Mypy strict | Aucune erreur, 64 fichiers typés |
 | Workflows, `actionlint` | Aucune erreur |
 | Paquet construit | Contient les migrations |
-| Docker Compose | Syntaxe vérifiée localement ; démarrage testé par l'intégration continue |
+| Tests PostgreSQL 17, Docker Compose, intégration continue | 13 réussis. Docker n'était pas démarré sur le poste local |
 
 Des tests de la Phase 01 ont été adaptés là où la conception a changé : manifestes remplacés par des contrats, totaux
 élargis aux nouvelles sources. Aucun n'a été retiré ou affaibli pour masquer une anomalie.
@@ -324,9 +324,15 @@ Des tests de la Phase 01 ont été adaptés là où la conception a changé : ma
 | Élément | État |
 |---|---|
 | Dépôt | https://github.com/Dakarioo/CADRAN, branche `main` |
-| Vérification automatique | Résultat à consigner après publication |
-| Exécution manuelle du workflow quotidien | Résultat à consigner après publication |
-| Premier passage planifié | Prévu le 29 décembre 2026 à 06 h 15, non observé |
+| Commit principal | `98e14d2`, envoyé sans réécriture d'historique et vérifié sur `origin/main` |
+| Vérification automatique | [Réussie](https://github.com/Dakarioo/CADRAN/actions/runs/52345644866) : 368 tests, puis 13 tests sur PostgreSQL 17 démarré par Docker Compose |
+| Premier passage quotidien, lancé à la main | [Réussi](https://github.com/Dakarioo/CADRAN/actions/runs/52345838535) : 10 229 prix réels, quatre sources `healthy` |
+| Second passage, lancé à la main | [Réussi](https://github.com/Dakarioo/CADRAN/actions/runs/52346037519) : 33 387 lignes relues, aucune montre ajoutée en double |
+| Premier passage planifié | Prévu le 29 décembre 2026 à 06 h 15, **non observé** à la date de ce rapport |
+| Secrets et variables | Aucun |
+
+La planification est donc active, mais seul le lancement manuel est démontré. Après le premier passage planifié, contrôler
+l'onglet Actions.
 
 ## 23. Recommandations pour la Phase 03
 

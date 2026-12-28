@@ -7,6 +7,7 @@ Workflow : `.github/workflows/daily.yml`. Il remplace la procédure de la Phase 
 | Élément | État au 28 décembre 2026 |
 |---|---|
 | Déclenchement quotidien à 06 h 15, heure de Paris | **Actif** dès la publication du workflow ; premier passage prévu le 29 décembre 2026 |
+| Déclenchement manuel | Exécuté deux fois avec succès ; le second passage a relu l'état du premier |
 | Taux BCE, métadonnées Wikidata | Actifs, sans identifiant |
 | MyWatchPrices, Galerie des Montres | Actifs, sans identifiant : prix de montres neuves sous licence ouverte |
 | eBay, vendeurs partenaires | Fermés, faute d'autorisation |
