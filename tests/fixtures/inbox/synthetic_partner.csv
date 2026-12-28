@@ -1,0 +1,6 @@
+external_id,title,price_text,currency_text,condition_text,country,reference_hint,url
+P-1,Tissot PRX Powermatic 80 T137.407.11.041.00,"1 234,50 €",,Très bon état,FR,T137.407.11.041.00,https://example.invalid/p1
+P-2,Tissot Le Locle T006.407.11.053.00,$400,,Bon état,US,,https://example.invalid/p2
+P-3,Lunette Omega Seamaster 210.30.42.20.01.001,"80,00 EUR",,Neuf,DE,,https://example.invalid/p3
+P-4,Seiko Prospex Speedtimer SSC813P1,"1,234 EUR",,Neuf,FR,,https://example.invalid/p4
+,Montre sans identifiant,"10,00 EUR",,Neuf,FR,,

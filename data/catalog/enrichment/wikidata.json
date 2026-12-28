@@ -1,0 +1,183 @@
+{
+  "source": "Wikidata",
+  "license": "CC0 1.0",
+  "data_origin": "real",
+  "retrieved_at": "2026-12-28T15:15:32+00:00",
+  "brands": [
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q62288",
+      "label": "Rolex",
+      "countries": [
+        "Switzerland"
+      ],
+      "inception_year": 1905,
+      "headquarters": [
+        "Geneva"
+      ],
+      "website": "https://www.rolex.com/"
+    },
+    {
+      "brand": "Omega",
+      "wikidata_id": "Q659224",
+      "label": "Omega SA",
+      "countries": [
+        "Switzerland"
+      ],
+      "inception_year": 1848,
+      "headquarters": [
+        "Biel/Bienne"
+      ],
+      "website": "https://www.omegawatches.com/"
+    },
+    {
+      "brand": "Tudor",
+      "wikidata_id": "Q3541852",
+      "label": "Tudor Watches",
+      "countries": [
+        "Switzerland"
+      ],
+      "inception_year": 1926,
+      "headquarters": [
+        "Geneva"
+      ],
+      "website": "http://www.tudorwatch.com/"
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q322601",
+      "label": "Seiko",
+      "countries": [
+        "Japan"
+      ],
+      "inception_year": 1881,
+      "headquarters": [
+        "Ginza"
+      ],
+      "website": "https://www.seiko.co.jp/"
+    },
+    {
+      "brand": "Tissot",
+      "wikidata_id": "Q659530",
+      "label": "Tissot",
+      "countries": [
+        "Switzerland"
+      ],
+      "inception_year": 1853,
+      "headquarters": [
+        "Le Locle"
+      ],
+      "website": "https://www.tissotwatches.com/"
+    }
+  ],
+  "models": [
+    {
+      "brand": "Omega",
+      "wikidata_id": "Q7090020",
+      "label": "Omega Seamaster",
+      "description": "Line of mechanical and quartz diving watches"
+    },
+    {
+      "brand": "Omega",
+      "wikidata_id": "Q1414495",
+      "label": "Omega Speedmaster",
+      "description": "chronograph wristwatches produced by Omega SA"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q86661850",
+      "label": "Rolex Air-King",
+      "description": "rolex aviation-themed wristwatch model"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q86661968",
+      "label": "Rolex Cellini",
+      "description": "wrist watch model"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q7360667",
+      "label": "Rolex Datejust",
+      "description": "wristwatch manufactured by Rolex"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q16920314",
+      "label": "Rolex Day-Date",
+      "description": "COSC certified, self-winding chronometer manufactured by Rolex"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q119604529",
+      "label": "Rolex Explorer II",
+      "description": "self-winding Swiss made wristwatch"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q382707",
+      "label": "Rolex GMT Master II",
+      "description": "watch by Rolex"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q3940293",
+      "label": "Rolex Oysterquartz",
+      "description": "watch model by Rolex"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q3440353",
+      "label": "Rolex Submariner",
+      "description": "mechanical diver's watch"
+    },
+    {
+      "brand": "Rolex",
+      "wikidata_id": "Q7360673",
+      "label": "Rolex Yacht-Master II",
+      "description": "sport watch by Rolex"
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q11424575",
+      "label": "Peace Watch",
+      "description": "The clock tower inside the Hiroshima Peace Memorial Museum"
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q20045181",
+      "label": "SEIKO Presage",
+      "description": null
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q11314125",
+      "label": "SPECTRUM",
+      "description": null
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q3477900",
+      "label": "Seiko 5",
+      "description": null
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q112191881",
+      "label": "Seiko Data-2000",
+      "description": "early smartwatch"
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q24874937",
+      "label": "Seiko Prospex",
+      "description": "watch brand"
+    },
+    {
+      "brand": "Seiko",
+      "wikidata_id": "Q83213608",
+      "label": "Seiko SKX007",
+      "description": null
+    }
+  ]
+}

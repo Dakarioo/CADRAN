@@ -1,0 +1,69 @@
+{
+  "head": {
+    "vars": [
+      "brand"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "brand": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q62288"
+        },
+        "brandLabel": {
+          "type": "literal",
+          "value": "Synthetic Rolex"
+        },
+        "countryLabel": {
+          "type": "literal",
+          "value": "Testland"
+        },
+        "inception": {
+          "type": "literal",
+          "value": "1901-01-01T00:00:00Z"
+        },
+        "website": {
+          "type": "literal",
+          "value": "https://example.invalid/rolex"
+        }
+      },
+      {
+        "brand": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q659224"
+        },
+        "brandLabel": {
+          "type": "literal",
+          "value": "Synthetic Omega"
+        },
+        "countryLabel": {
+          "type": "literal",
+          "value": "Testland"
+        },
+        "inception": {
+          "type": "literal",
+          "value": "1902-01-01T00:00:00Z"
+        }
+      },
+      {
+        "brand": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q659224"
+        },
+        "brandLabel": {
+          "type": "literal",
+          "value": "Synthetic Omega"
+        },
+        "countryLabel": {
+          "type": "literal",
+          "value": "Testland"
+        },
+        "inception": {
+          "type": "literal",
+          "value": "1903-01-01T00:00:00Z"
+        }
+      }
+    ]
+  }
+}

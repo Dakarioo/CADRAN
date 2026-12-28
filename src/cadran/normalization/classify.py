@@ -1,0 +1,146 @@
+"""Rule-based identification of what a listing really sells.
+
+A dial for a Submariner quotes the full reference of the Submariner. Keeping such a listing would
+corrupt every price statistic, so the rules favour caution: contradictory or insufficient evidence
+gives ``AMBIGUOUS``, which is excluded from reliable data.
+
+Rules run from the most explicit wording to the weakest hint. Vocabulary: French, English, and the
+most common German terms.
+"""
+
+import re
+from typing import NamedTuple
+
+from cadran.models import ItemKind
+from cadran.normalization.text import words
+
+
+class Classification(NamedTuple):
+    kind: ItemKind
+    rule: str
+
+
+# Accessory nouns. Longer expressions come first so that "bezel insert" wins over "bezel".
+_NOUNS: dict[ItemKind, str] = {
+    ItemKind.STRAP: ("bracelets?|straps?|watch ?bands?|bands?|armband|lederband|kautschukband|nato"),
+    ItemKind.CASE: "boitiers? nus?|boitiers?|watch ?cases?|cases?|gehause|carrures?",
+    ItemKind.BOX: (
+        "watch ?box(?:es)?|boites? a montres?|boites? de montres?|coffrets?|ecrins?|etuis?|box(?:es)?|uhrenbox"
+    ),
+    ItemKind.PART: (
+        "bezel inserts?|inserts?|bezels?|lunettes?|cadrans?|dials?|zifferblatt|aiguilles?|hands?|handset|zeiger"
+        "|couronnes?|crowns?|verres?|crystals?|glass|mouvements?|movements?|calibres?|calibers?|uhrwerk"
+        "|maillons?|links?|boucles?|fermoirs?|clasps?|buckles?|deployants?|poussoirs?|pushers?"
+        "|fonds? de boite|case ?backs?|joints?|gaskets?|rotors?|masse oscillante|balanciers?|tiges?|stems?"
+    ),
+    ItemKind.OTHER: (
+        "notices?|manuels?|manuals?|modes? d emploi|livrets?|booklets?|catalogues?|catalogs?|brochures?"
+        "|publicites?|pubs?|advert(?:isement)?s?|posters?|affiches?|certificats?|certificates?|warranty cards?"
+        "|porte cles|key ?rings?|key ?chains?|hang ?tags?|remontoirs?|watch ?winders?|outils?|tools?"
+    ),
+}
+_KINDS = tuple(_NOUNS)
+_ANY_NOUN = "|".join(_NOUNS.values())
+
+_REPAIR = re.compile(
+    r"\b(pour (?:reparation|pieces)|a reparer|en panne|hors service|ne fonctionne (?:pas|plus)|hs|not working"
+    r"|non working|for (?:parts|repair|spares)|parts or repair|spares or repair|defekt|bastler"
+    r"|(?:service|forfait) (?:de )?(?:reparation|revision|restauration|polissage)"
+    r"|(?:repair|overhaul|polishing|restoration) service|reparation (?:de )?montres?|watch repair)\b"
+)
+_IMITATION = re.compile(
+    r"\b(homage|hommage|replicas?|repliques?|copie|imitation|fake|aftermarket|custom|mod|modded|style rolex)\b"
+)
+_SPARES = re.compile(r"\b(pieces? detachees?|spare parts?|ersatzteile?|lot de pieces|parts lot)\b")
+_EMPTY_BOX = re.compile(
+    r"\b(empty box|box only|(?:boite|coffret|ecrin)s? (?:vides?|seule?s?)|leere box|nur box|leerbox"
+    r"|box (?:and|et) papers? only|(?:boite|box) sans montre|sans (?:la )?montre|no watch|without watch"
+    r"|watch not included|montre non (?:incluse|fournie))\b"
+)
+# "with box and papers", "avec boite et papiers", "on bracelet": accessories sold with the watch.
+_INCLUDED = re.compile(
+    r"\b(?:with|w|avec|mit|on|sur|full set|incl|including|and|et|und|plus)(?: (?:original|its|son|sa|the|a|an|un"
+    rf"|une|new|extra|steel|acier|leather|cuir|rubber|jubilee|oyster|2))* (?:{_ANY_NOUN})\b"
+    r"|\b(?:full set|box (?:and|et|n) papers?|boites? (?:et|\+)? ?papiers?|box papers?|b p)\b"
+)
+_ADJECTIVES = (
+    "black|white|blue|green|red|silver|grey|gray|brown|champagne|ceramic|steel|gold|sunburst|yellow|pink|cream"
+    "|polished|brushed|satin|fluted|riveted|rivet|date|automatic|quartz|mechanical|manual|swiss|leather|rubber|jubilee|oyster|sapphire|rotating"
+)
+_FRENCH_ADJECTIVES = (
+    "noire?|blanche?|blanc|bleue?|verte?|rouge|argent|argente|grise?|brune?|marron|champagne|ceramique|acier|or"
+    "|dore|automatique|mecanique|quartz|manuel|suisse|cuir|caoutchouc|saphir|jubile|oyster|tournante|cannelee?|jaune|rose"
+)
+# "black dial", "cadran noir": describes the watch.
+_DESCRIPTIVE = re.compile(
+    rf"\b(?:{_ADJECTIVES}) (?:{_ANY_NOUN})\b|\b(?:{_ANY_NOUN}) (?:en |in )?(?:{_FRENCH_ADJECTIVES})\b"
+)
+# Compounds that name an accessory wherever they stand: "Submariner 124060 watch box".
+_COMPOUNDS: dict[ItemKind, str] = {
+    ItemKind.STRAP: r"watch ?(?:straps?|bands?|bracelets?)|bracelets? de montres?|lederband|kautschukband",
+    ItemKind.CASE: r"watch ?cases?",
+    ItemKind.BOX: r"watch ?box(?:es)?|boites? (?:a|de) montres?|uhrenbox",
+    ItemKind.PART: r"bezel inserts?|case ?backs?|fonds? de boite|watch ?(?:parts?|movements?|dials?|hands|crowns?)",
+}
+# Explicit wording: strong enough to outweigh an accessory noun left unexplained.
+_STRONG_WATCH = re.compile(r"\b(montres?|watch|watches|wristwatch|armbanduhr|uhr|full set)\b")
+# Attributes of a watch that parts also quote (year, size, winding): useful only without such a noun.
+_WEAK_WATCH = re.compile(
+    r"\b(chronographe?s?|chronograph|automatic|automatique|diver|plongee|men s|ladies|homme|femme|complete)\b"
+    r"|\b\d{2}(?: \d)? ?mm\b|\b(?:19[3-9]\d|20[0-4]\d)\b"
+)
+_PEOPLE = r"(?:hommes?|femmes?|dames?|lui|elle|men|women|him|her|ladies|herren|damen)"
+_LEADING_QUALIFIERS = (
+    r"(?:(?:genuine|originale?|authentic|authentique|oem|new|neuf|neuve|nos|used|vintage|rare|lot de"
+    r"|\d{1,2}) )*"
+)
+
+
+def classify(title: str, *, has_reference: bool = False, brands: tuple[str, ...] = ()) -> Classification:
+    """Classify a title. ``has_reference`` tells that a catalogue reference was read in it."""
+    text = words(title)
+    if not text:
+        return Classification(ItemKind.AMBIGUOUS, "empty_title")
+
+    if _IMITATION.search(text):
+        return Classification(ItemKind.AMBIGUOUS, "imitation_or_modified")
+    if _REPAIR.search(text):
+        return Classification(ItemKind.REPAIR, "repair_wording")
+    if _EMPTY_BOX.search(text):
+        return Classification(ItemKind.BOX, "empty_box_wording")
+    if _SPARES.search(text):
+        return Classification(ItemKind.PART, "spare_parts_wording")
+
+    brand = "|".join(re.escape(words(name)) for name in brands)
+    brand_prefix = rf"(?:(?:{brand}) )?" if brand else ""
+    for kind in _KINDS:
+        nouns = _NOUNS[kind]
+        if re.search(rf"\b(?:{nouns}) (?:only|seule?s?|nur|uniquement)\b|\b(?:only|nur) (?:{nouns})\b", text):
+            return Classification(kind, "accessory_only")
+    for kind in _KINDS:
+        nouns = _NOUNS[kind]
+        # "Cadran pour ...", "bezel insert for ...", "strap fits ..."
+        if re.search(
+            rf"\b(?:{nouns})(?: \w+){{0,3}} (?:for|pour|fur|fits?|compatible|passend|adaptable)\b(?! {_PEOPLE}\b)",
+            text,
+        ) and not re.match(rf"{_LEADING_QUALIFIERS}(?:montre|watch)\b", text):
+            return Classification(kind, "accessory_for_watch")
+    for kind in _KINDS:
+        # "Cadran Rolex 126610LN", "Rolex dial 126610LN", "Genuine Omega bracelet ...": head noun first.
+        head = rf"{_LEADING_QUALIFIERS}{brand_prefix}{_LEADING_QUALIFIERS}(?:{_NOUNS[kind]})\b"
+        if re.match(head, text):
+            return Classification(kind, "leading_accessory_noun")
+
+    remaining = _DESCRIPTIVE.sub(" ", _INCLUDED.sub(" ", text))
+    for kind, compounds in _COMPOUNDS.items():
+        if re.search(rf"\b(?:{compounds})\b", remaining):
+            return Classification(kind, "accessory_compound")
+    if _STRONG_WATCH.search(text):
+        return Classification(ItemKind.WATCH, "watch_wording")
+    if re.search(rf"\b(?:{_ANY_NOUN})\b", remaining):
+        return Classification(ItemKind.AMBIGUOUS, "unexplained_accessory_noun")
+    if _WEAK_WATCH.search(text):
+        return Classification(ItemKind.WATCH, "watch_attributes")
+    if has_reference:
+        return Classification(ItemKind.WATCH, "reference_without_accessory")
+    return Classification(ItemKind.AMBIGUOUS, "insufficient_evidence")

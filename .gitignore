@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+dist/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Collected data: never published without established redistribution rights
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite*
+data/inbox/*
+!data/inbox/README.md
+data/exports/*
+!data/exports/README.md
+reports/runs/*
+!reports/runs/README.md

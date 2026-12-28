@@ -1,0 +1,82 @@
+name: Actualisation quotidienne
+
+on:
+  schedule:
+    # 06 h 15 à Paris, été comme hiver. GitHub peut différer le départ en période de charge.
+    - cron: "15 6 * * *"
+      timezone: "Europe/Paris"
+  workflow_dispatch:
+    inputs:
+      step:
+        description: "Étape à exécuter"
+        type: choice
+        options: ["toutes", "fx:ecb", "enrich:wikidata", "listings:ebay", "listings:partner_feed"]
+        default: "toutes"
+
+permissions:
+  contents: read
+
+# Deux exécutions ne se chevauchent jamais ; celle en cours va à son terme.
+concurrency:
+  group: cadran-daily
+  cancel-in-progress: false
+
+jobs:
+  pipeline:
+    # La planification reste inactive tant que la variable de dépôt CADRAN_SCHEDULE ne vaut pas « true ».
+    if: github.event_name == 'workflow_dispatch' || vars.CADRAN_SCHEDULE == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CADRAN_MODE: ci
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+      - run: uv sync --locked --extra postgres
+
+      - name: Tests avant toute collecte
+        run: uv run --extra postgres pytest
+
+      - name: Pipeline
+        id: pipeline
+        continue-on-error: true
+        shell: bash
+        env: &access
+          # Secrets absents : la source est ignorée et le rapport le dit. Base absente : SQLite éphémère.
+          CADRAN_DATABASE_URL: ${{ secrets.CADRAN_DATABASE_URL }}
+          CADRAN_EBAY_CLIENT_ID: ${{ secrets.CADRAN_EBAY_CLIENT_ID }}
+          CADRAN_EBAY_CLIENT_SECRET: ${{ secrets.CADRAN_EBAY_CLIENT_SECRET }}
+          CADRAN_EBAY_USAGE_APPROVED: ${{ vars.CADRAN_EBAY_USAGE_APPROVED }}
+          STEP: ${{ inputs.step }}
+        run: |
+          only=()
+          if [[ -n "$STEP" && "$STEP" != "toutes" ]]; then only=(--only "$STEP"); fi
+          uv run --extra postgres cadran run "${only[@]}" --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Seconde tentative, limitée aux étapes en échec
+        if: steps.pipeline.outcome == 'failure'
+        shell: bash
+        env: *access
+        run: |
+          sleep 120
+          uv run --extra postgres cadran run --retry-failed --summary "$GITHUB_STEP_SUMMARY"
+
+      - name: Fraîcheur
+        if: inputs.step == '' || inputs.step == 'toutes' || inputs.step == 'fx:ecb'
+        env: *access
+        run: uv run --extra postgres cadran freshness
+
+      # Mesures agrégées uniquement. La base n'est jamais déposée : un artefact de dépôt public est téléchargeable.
+      - name: Rapports d'exécution
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: rapport-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            reports/runs/*.json
+            reports/runs/*.md
+            !reports/runs/README.md
+          if-no-files-found: ignore
+          retention-days: 30

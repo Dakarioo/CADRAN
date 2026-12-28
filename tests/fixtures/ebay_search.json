@@ -1,0 +1,356 @@
+{
+  "Omega 310.30.42.50.01.001": {
+    "total": 4,
+    "limit": 200,
+    "offset": 0,
+    "itemSummaries": [
+      {
+        "itemId": "v1|SYNTHETIC001|0",
+        "title": "Omega Speedmaster Professional Moonwatch 310.30.42.50.01.001",
+        "price": {
+          "value": "1000.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/1",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC002|0",
+        "title": "Bracelet acier pour Omega Speedmaster 310.30.42.50.01.001",
+        "price": {
+          "value": "100.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/2",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC003|0",
+        "title": "Boîte vide Omega Speedmaster 310.30.42.50.01.001",
+        "price": {
+          "value": "50.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/3",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC004|0",
+        "title": "Montre Omega Speedmaster 31030425001001 full set 2022",
+        "price": {
+          "value": "1250.00",
+          "currency": "USD"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/4",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      }
+    ]
+  },
+  "Rolex 126610LN": {
+    "total": 6,
+    "limit": 200,
+    "offset": 0,
+    "itemSummaries": [
+      {
+        "itemId": "v1|SYNTHETIC005|0",
+        "title": "Rolex Submariner Date 126610LN 2021",
+        "price": {
+          "value": "2000.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/5",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC006|0",
+        "title": "Rolex Submariner Date 126610LN 2021",
+        "price": {
+          "value": "2000.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/6",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC007|0",
+        "title": "Cadran Rolex Submariner 126610LN",
+        "price": {
+          "value": "300.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/7",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC008|0",
+        "title": "Rolex Submariner 126610 2022 box papers",
+        "price": {
+          "value": "1900.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/8",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC009|0",
+        "title": "Rolex 126610LN pour réparation",
+        "price": {
+          "value": "800.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/9",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC010|0",
+        "title": "Rolex Submariner 126610LN",
+        "price": {
+          "value": "500.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "AUCTION"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/10",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        },
+        "currentBidPrice": {
+          "value": "500.00",
+          "currency": "EUR"
+        }
+      }
+    ]
+  },
+  "Tudor 79030N": {
+    "total": 3,
+    "limit": 200,
+    "offset": 0,
+    "itemSummaries": [
+      {
+        "itemId": "v1|SYNTHETIC011|0",
+        "title": "Tudor Black Bay 58 79030N on bracelet",
+        "price": {
+          "value": "700.00",
+          "currency": "CHF"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/11",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC012|0",
+        "title": "Boîtier seul Tudor Black Bay 58 79030N",
+        "price": {
+          "value": "150.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/12",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC900|0",
+        "price": {
+          "value": "1.00",
+          "currency": "EUR"
+        }
+      }
+    ]
+  },
+  "Seiko SRPD55": {
+    "total": 3,
+    "limit": 200,
+    "offset": 0,
+    "itemSummaries": [
+      {
+        "itemId": "v1|SYNTHETIC013|0",
+        "title": "Seiko 5 Sports SRPD55K1 automatic 42.5mm",
+        "price": {
+          "value": "150.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/13",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC014|0",
+        "title": "Seiko mod SRPD55 style Submariner",
+        "price": {
+          "value": "90.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/14",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      },
+      {
+        "itemId": "v1|SYNTHETIC015|0",
+        "title": "Montre Seiko 5 Sports SRPD55",
+        "price": {
+          "value": "0.00",
+          "currency": "EUR"
+        },
+        "buyingOptions": [
+          "FIXED_PRICE"
+        ],
+        "condition": "Occasion",
+        "itemWebUrl": "https://example.invalid/itm/15",
+        "itemLocation": {
+          "country": "FR"
+        },
+        "itemCreationDate": "2026-01-10T10:00:00.000Z",
+        "seller": {
+          "username": "synthetic_seller",
+          "feedbackScore": 1
+        }
+      }
+    ]
+  }
+}

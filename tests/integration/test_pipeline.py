@@ -1,0 +1,280 @@
+import json
+import os
+from collections.abc import Callable
+from datetime import UTC, datetime, timedelta
+from decimal import Decimal
+from pathlib import Path
+
+import httpx
+import pytest
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from cadran.cli import main
+from cadran.config.settings import Settings
+from cadran.models import DataOrigin
+from cadran.pipelines.daily import DailyPipeline, RunReport, RunStatus, StepStatus, UnknownStepError
+from cadran.pipelines.fixtures import FixtureError, fixture_transport, load_manifest
+from cadran.pipelines.report import to_markdown, write_report
+from cadran.storage.database import open_database
+from cadran.storage.schema import ExchangeRateRow, ListingObservationRow, ListingRow, PipelineRunRow, QualityIssueRow
+from tests.conftest import NOW
+
+Handler = Callable[[httpx.Request], httpx.Response | None]
+
+
+class Harness:
+    """Run the pipeline on fixtures, with the possibility to replace some answers."""
+
+    def __init__(self, settings: Settings, fixtures: Path) -> None:
+        self.settings = settings
+        self.fixtures = fixtures
+        self.engine = open_database(settings.database_url)
+        self.now = NOW
+
+    def pipeline(self, override: Handler | None = None, **changes: object) -> DailyPipeline:
+        regular = fixture_transport(self.fixtures)
+
+        def answer(request: httpx.Request) -> httpx.Response:
+            replaced = override(request) if override else None
+            return replaced or regular.handle_request(request)
+
+        return DailyPipeline(
+            self.settings.model_copy(update=changes),
+            self.engine,
+            httpx.Client(transport=httpx.MockTransport(answer)),
+            origin=DataOrigin.SYNTHETIC,
+            clock=lambda: self.now,
+            sleep=lambda _: None,
+        )
+
+    def run(self, override: Handler | None = None, only: tuple[str, ...] | None = None, **changes: object) -> RunReport:
+        return self.pipeline(override, **changes).run(only)
+
+
+@pytest.fixture
+def harness(settings: Settings, fixture_dir: Path):
+    harness = Harness(settings, fixture_dir)
+    yield harness
+    harness.engine.dispose()
+
+
+def step(report: RunReport, name: str):
+    return next(step for step in report.steps if step.name == name)
+
+
+def test_end_to_end(harness: Harness) -> None:
+    report = harness.run()
+    assert report.status is RunStatus.SUCCESS
+    # Counted by hand from tests/fixtures: 16 eBay items and 5 partner rows, one invalid in each.
+    assert report.listings == {
+        "fetched": 21,
+        "rejected": 2,
+        "new_listings": 19,
+        "new_observations": 19,
+        "complete_watches": 12,
+        "reliable_matches": 11,
+        "usable": 8,
+        "excluded": 13,
+    }
+    assert report.issues == {
+        "currency_ambiguous": 1,
+        "possible_duplicate": 2,
+        "price_format_assumed": 1,
+        "price_not_positive": 1,
+        "record_rejected": 2,
+    }
+    assert {item.subject: item.is_fresh for item in report.freshness} == {
+        "exchange_rates": True,
+        "listings:ebay": True,
+        "listings:partner_feed": True,
+    }
+
+    with Session(harness.engine) as session:
+        dollars = session.scalars(
+            select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")
+        ).one()
+        assert (dollars.price_amount, dollars.fx_rate) == (Decimal("1250.00"), Decimal("1.250000"))
+        assert dollars.price_eur == Decimal("1000.00")
+        assert dollars.fx_rate_date is not None
+        bracelet = session.scalars(select(ListingRow).where(ListingRow.raw_title.startswith("Bracelet"))).one()
+        assert (bracelet.item_kind, bracelet.watch_id) == ("strap", None)
+        assert bracelet.match_candidates == ["omega-31030425001001"]
+        assert "synthetic_seller" not in json.dumps([row.raw_title for row in session.scalars(select(ListingRow))])
+
+
+def test_running_twice_changes_nothing(harness: Harness) -> None:
+    harness.run()
+    report = harness.run()
+    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 0)
+    assert step(report, "fx:ecb").metrics["added"] == 0
+    with Session(harness.engine) as session:
+        assert len(session.scalars(select(ListingRow)).all()) == 19
+        assert len(session.scalars(select(ListingObservationRow)).all()) == 19
+        assert len(session.scalars(select(PipelineRunRow)).all()) == 2
+
+
+@pytest.mark.postgres
+def test_the_same_pipeline_on_postgresql(settings: Settings, fixture_dir: Path) -> None:
+    """The target database: an empty one, given by TEST_POSTGRES_URL."""
+    url = os.environ["TEST_POSTGRES_URL"]
+    harness = Harness(settings.model_copy(update={"database_url": url}), fixture_dir)
+    first, second = harness.run(), harness.run()
+    assert (first.status, first.listings["usable"]) == (RunStatus.SUCCESS, 8)
+    assert (second.listings["new_listings"], second.listings["new_observations"]) == (0, 0)
+    harness.now = NOW + timedelta(days=1, hours=1)
+    assert step(harness.run(), "retention").metrics == {"deleted_observations": {"ebay": 15}}
+    with Session(harness.engine) as session:
+        row = session.scalars(
+            select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")
+        ).first()
+        assert row is None  # the only price in dollars came from eBay and was one day old
+        rates = session.scalars(select(ExchangeRateRow.rate).where(ExchangeRateRow.currency == "USD")).all()
+        assert set(rates) == {Decimal("1.250000"), Decimal("1.000000")}
+    harness.engine.dispose()
+
+
+def test_the_next_day_adds_observations_and_applies_retention(harness: Harness) -> None:
+    harness.run()
+    harness.now = NOW + timedelta(days=1, hours=1)
+    report = harness.run()
+    assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 19)
+    # eBay observations are kept one day; the partner's stay.
+    assert step(report, "retention").metrics == {"deleted_observations": {"ebay": 15}}
+
+
+def test_a_large_price_change_is_reported(harness: Harness) -> None:
+    harness.run(only=("listings:partner_feed",))
+    feed = harness.fixtures / "inbox" / "synthetic_partner.csv"
+    feed.write_text(feed.read_text(encoding="utf-8").replace("1 234,50", "234,50"), encoding="utf-8")
+    harness.now = NOW + timedelta(days=1)
+    assert harness.run(only=("listings:partner_feed",)).issues["price_jump"] == 1
+
+
+@pytest.mark.parametrize(
+    ("answer", "code"),
+    [
+        (httpx.Response(500), "source_unavailable"),
+        (httpx.Response(429), "quota_exhausted"),
+        (httpx.Response(403), "access_denied"),
+        (httpx.Response(200, text="oops"), "malformed_response"),
+        (httpx.Response(200, json={"itemSummaries": "oops"}), "malformed_response"),
+    ],
+)
+def test_a_failing_source_does_not_stop_the_others(harness: Harness, answer: httpx.Response, code: str) -> None:
+    report = harness.run(lambda request: answer if "item_summary" in request.url.path else None)
+    assert report.status is RunStatus.PARTIAL
+    failed = step(report, "listings:ebay")
+    assert (failed.status, failed.error_code) == (StepStatus.FAILED, code)
+    assert step(report, "listings:partner_feed").status is StepStatus.SUCCESS
+    assert report.listings["fetched"] == 5  # nothing was invented to replace eBay
+
+
+def test_only_the_failed_steps_are_run_again(harness: Harness) -> None:
+    harness.run(lambda request: httpx.Response(500) if request.url.path.endswith(".xml") else None)
+    pipeline = harness.pipeline()
+    assert pipeline.failed_steps() == ("fx:ecb",)
+    report = pipeline.run(pipeline.failed_steps())
+    assert [(result.name, result.status) for result in report.steps] == [("fx:ecb", StepStatus.SUCCESS)]
+    assert pipeline.failed_steps() == ()
+
+
+def test_missing_credentials_skip_the_source_and_say_why(harness: Harness) -> None:
+    report = harness.run(ebay_client_id=None)
+    skipped = step(report, "listings:ebay")
+    assert (skipped.status, skipped.error_code) == (StepStatus.SKIPPED, "not_configured")
+    assert "CADRAN_EBAY_CLIENT_ID" in (skipped.detail or "")
+    assert report.status is RunStatus.SUCCESS
+
+
+def test_a_database_error_rolls_back_the_step(harness: Harness, monkeypatch: pytest.MonkeyPatch) -> None:
+    from sqlalchemy.exc import OperationalError
+
+    from cadran.pipelines import daily
+
+    original, calls = daily.save_listing, []
+
+    def failing(*arguments):
+        calls.append(1)
+        if len(calls) == 3:
+            raise OperationalError("INSERT", {"title": "private value"}, Exception("disk full"))
+        return original(*arguments)
+
+    monkeypatch.setattr(daily, "save_listing", failing)
+    report = harness.run(only=("listings:ebay",))
+    assert report.status is RunStatus.FAILED
+    assert step(report, "listings:ebay").error_code == "storage_error"
+    assert "private value" not in report.model_dump_json()
+    with Session(harness.engine) as session:
+        assert session.scalars(select(ListingRow)).all() == []
+        assert session.scalars(select(PipelineRunRow)).one().status == "failed"
+
+
+def test_without_a_rate_the_original_price_is_kept_and_not_converted(harness: Harness) -> None:
+    report = harness.run(only=("listings:ebay",))
+    assert report.issues["fx_rate_missing"] == 2  # one price in dollars, one in Swiss francs
+    with Session(harness.engine) as session:
+        row = session.scalars(select(ListingObservationRow).where(ListingObservationRow.price_currency == "USD")).one()
+        assert (row.price_amount, row.price_eur, row.conversion_status) == (
+            Decimal("1250.00"),
+            None,
+            "missing_rate",
+        )
+        assert session.scalars(select(QualityIssueRow).where(QualityIssueRow.rule == "fx_rate_missing")).first()
+
+
+def test_disabled_sources_and_unknown_steps(harness: Harness) -> None:
+    report = harness.run(sources=("ecb",))
+    assert [result.name for result in report.steps] == ["fx:ecb", "retention"]
+    with pytest.raises(UnknownStepError):
+        harness.run(only=("listings:chrono24",))
+
+
+def test_the_report_holds_no_listing_content(harness: Harness, tmp_path: Path) -> None:
+    report = harness.run()
+    json_path, markdown_path = write_report(report, tmp_path / "runs")
+    published = json_path.read_text(encoding="utf-8") + markdown_path.read_text(encoding="utf-8")
+    assert "Speedmaster" not in published
+    assert "1250" not in published
+    assert "Données synthétiques de test" in to_markdown(report)
+
+
+def test_a_real_run_without_listings_states_that_no_price_was_acquired(harness: Harness) -> None:
+    report = harness.run(only=("fx:ecb",)).model_copy(update={"data_origin": DataOrigin.REAL})
+    assert "Aucun prix réel n'a été acquis" in to_markdown(report)
+
+
+def test_fixtures_must_declare_themselves_synthetic(fixture_dir: Path) -> None:
+    assert load_manifest(fixture_dir).clock == datetime(2026, 1, 15, 5, 15, tzinfo=UTC)
+    manifest = fixture_dir / "manifest.json"
+    manifest.write_text(manifest.read_text(encoding="utf-8").replace("true", "false"), encoding="utf-8")
+    with pytest.raises(FixtureError):
+        load_manifest(fixture_dir)
+
+
+def test_command_line(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+    monkeypatch.setattr("cadran.cli.SYNTHETIC_OUTPUT", tmp_path / "synthetic")
+    monkeypatch.setenv("CADRAN_DATABASE_URL", f"sqlite:///{(tmp_path / 'real.db').as_posix()}")
+    summary = tmp_path / "summary.md"
+    assert main(["run", "--fixtures", "--summary", str(summary)]) == 0
+    assert "aucun prix de ce rapport n'est réel" in capsys.readouterr().out
+    assert summary.read_text(encoding="utf-8").startswith("# Rapport d'exécution CADRAN")
+    assert not (tmp_path / "real.db").exists()
+
+    assert main(["run", "--fixtures", "--retry-failed"]) == 0
+    assert main(["sources"]) == 0
+    assert main(["catalog"]) == 0
+    assert main(["freshness"]) == 3  # the real database is empty
+    assert main(["forget", "ebay", "unknown"]) == 1
+    assert main(["run", "--only", "nothing"]) == 1
+    assert "unknown steps" in capsys.readouterr().err
+
+
+def test_an_invalid_configuration_does_not_reveal_values(
+    monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.setenv("CADRAN_HTTP_TIMEOUT_S", "private-value")
+    assert main(["sources"]) == 1
+    error = capsys.readouterr().err
+    assert "http_timeout_s" in error
+    assert "private-value" not in error

@@ -1,0 +1,29 @@
+{
+  "head": {
+    "vars": [
+      "model"
+    ]
+  },
+  "results": {
+    "bindings": [
+      {
+        "brand": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q62288"
+        },
+        "model": {
+          "type": "uri",
+          "value": "http://www.wikidata.org/entity/Q1"
+        },
+        "modelLabel": {
+          "type": "literal",
+          "value": "Synthetic model"
+        },
+        "modelDescription": {
+          "type": "literal",
+          "value": "invented for tests"
+        }
+      }
+    ]
+  }
+}
