@@ -1,6 +1,6 @@
 # CADRAN · Laboratoire d’identité 04A
 
-Trois propositions ouvertes au choix d’Antonin CAVORY--DUPUIS. L’ordre suit le brief. Aucune identité n’est arrêtée.
+Trois propositions ouvertes au choix d’Antonin CAVORY--DUPUIS. L’ordre suit le brief. La piste 02, L’Observatoire, a été retenue ensuite pour le [site public](../web/README.md).
 
 [![Trois accueils et grille de lecture](reports/comparaison.jpg)](reports/comparaison.jpg)
 

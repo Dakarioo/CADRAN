@@ -1,25 +1,26 @@
 # CADRAN
 
-Socle de données pour observer le marché des montres neuves et d'occasion.
+Observatoire des prix et des références horlogères. *Observer les montres. Comprendre les prix.*
 
 [![Vérification](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml/badge.svg)](https://github.com/Dakarioo/CADRAN/actions/workflows/ci.yml)
+[![Publication du site](https://github.com/Dakarioo/CADRAN/actions/workflows/pages.yml/badge.svg)](https://github.com/Dakarioo/CADRAN/actions/workflows/pages.yml)
 
-> **Données de Phase 03.** CADRAN suit 10 228 prix de montres **neuves** et 305 résultats de ventes d'au moins 250 000 dollars,
+**Site : <https://dakarioo.github.io/CADRAN/>**
+
+[![Page d'accueil du site : titre, chiffres du relevé et intervalle des prix par marque](reports/phase_04b/captures/apercu.png)](https://dakarioo.github.io/CADRAN/)
+
+CADRAN collecte chaque jour des prix de montres dans des sources ouvertes, les rapproche de références vérifiées, calcule
+des statistiques et les publie sur un site consultable par tous. Chaque prix y garde sa nature, sa source et sa date.
+
+| Partie | Rôle | Technique |
+|---|---|---|
+| Moteur de données | Collecte, droits, rapprochement, historique, statistiques | Python 3.12, SQLAlchemy, SQLite ou PostgreSQL |
+| Site | Catalogue, fiches, analyses, comparateur, méthode | React, TypeScript, Vite |
+| Automatisation | Collecte quotidienne, tests, publication | GitHub Actions, GitHub Pages |
+
+> **Ce que les données couvrent.** 10 228 prix de montres **neuves** et 305 résultats de ventes d'au moins 250 000 dollars,
 > issus de trois sources ouvertes. **Aucun prix d'occasion courant n'est disponible** : il faut l'accord écrit d'un vendeur,
 > et aucun n'a encore été contacté. L'historique durable est local ; aucune base distante n'est en service.
-
-## Phase 04A · Laboratoire d’identité
-
-[Comparer les trois directions](identite/README.md) · [Aperçu](identite/reports/comparaison.jpg) · [Rapport](identite/reports/PHASE_04A_FINAL_REPORT.md)
-
-Le laboratoire React, TypeScript et Vite utilise l’instantané public du 28 décembre 2026. Aucune identité finale n’est
-retenue et aucun site public n’est déployé. Depuis la racine du dépôt avec Node.js et npm, lancer les commandes suivantes.
-
-```powershell
-Set-Location identite/prototypes
-npm ci
-npm run dev -- --open
-```
 
 ## Problématique
 
@@ -28,8 +29,8 @@ conseillé, offre d'un commerçant, demande d'un particulier, enchère adjugée.
 CADRAN construit la chaîne qui rend un prix comparable : une référence sûre, une nature de prix explicite, une devise
 convertie avec un taux daté, et une source dont les droits sont établis.
 
-À terme, le projet doit permettre de rechercher une référence, de suivre ses prix et leur dispersion, de comparer des
-modèles et de repérer les annonces atypiques.
+Le site permet de rechercher une référence, de lire ses prix par source, de comparer des modèles et de consulter leur
+dispersion. Le suivi dans le temps apparaîtra quand l'historique sera suffisant.
 
 ## Données disponibles
 
@@ -62,6 +63,17 @@ Aucun site n'est scrapé. Voir la [stratégie pour l'occasion](docs/partnerships
 
 ## Fonctionnalités
 
+### Site
+
+- Catalogue de 219 références vérifiées : recherche, filtres, tri, adresse partageable.
+- Fiche par montre : caractéristiques, prix par nature et par source, écart entre sources, relevés passés, exports.
+- Comparateur de deux à quatre montres ; un écart n'est donné qu'entre prix de même nature et de même source.
+- Analyses par marque, catégorie et pays, chacune avec son tableau de valeurs.
+- Méthode, droits des sources, limites et état des données.
+- Actualisation après chaque collecte quotidienne réussie ; en cas d'échec, l'ancien relevé reste, avec sa date.
+
+### Moteur
+
 - Contrat lisible par le programme pour chaque source : ce qui n'est pas accordé est refusé.
 - Historique des prix par montre : apparition, changement, disparition, retrait, vente confirmée.
 - Statistiques par source, marque, modèle, référence, catégorie et pays : médiane, quartiles, dispersion, variations.
@@ -72,7 +84,7 @@ Aucun site n'est scrapé. Voir la [stratégie pour l'occasion](docs/partnerships
 - SQLite ou PostgreSQL : migrations, transfert vérifié de l'un à l'autre, sauvegardes chiffrées et essayées.
 - Exécution quotidienne sur GitHub Actions, reprise après interruption, indicateurs de fiabilité.
 
-Ne sont pas développés : estimation de prix, détection d'annonces atypiques, site public définitif.
+Ne sont pas développés : estimation de prix, détection d'annonces atypiques, comptes et alertes.
 
 ## Installation
 
@@ -98,6 +110,14 @@ uv run cadran backup run         # sauvegarde, contrôle, essai de restauration,
 uv run cadran run --fixtures     # démonstration hors ligne, sur données inventées
 ```
 
+Le site se lance avec Node.js 26, sans exécuter le moteur :
+
+```bash
+cd web
+npm ci
+npm run dev                      # http://127.0.0.1:5504/CADRAN/
+```
+
 `uv run cadran --help` donne la liste complète. Le mode `--fixtures` écrit dans une base séparée : ses prix sont inventés
 et ne rejoignent jamais les données réelles.
 
@@ -113,6 +133,10 @@ locale et hébergements étudiés dans [POSTGRESQL_DEPLOYMENT.md](docs/infrastru
 uv run pytest -n auto            # tests hors ligne
 uv run pytest -m network         # requêtes réelles aux cinq sources ouvertes
 uv run ruff check . && uv run ruff format --check . && uv run mypy
+
+cd web
+npm run check                    # données, types, style, tests, construction
+npm run test:e2e                 # scénarios et accessibilité dans un navigateur
 ```
 
 Les tests PostgreSQL (`-m postgres`) demandent un serveur : le workflow de vérification les exécute à chaque envoi. Les
@@ -133,6 +157,8 @@ src/cadran/
   quality/        contrôles et fraîcheur
   monitoring/     état des sources, fiabilité
   pipelines/      enchaînement quotidien, rapport, mode hors ligne
+web/              site public
+identite/         recherche d'identité et prototypes de la Phase 04A
 data/catalog/     références vérifiées, candidates, enrichissement
 data/contracts/   contrats des sources
 schemas/          schémas des exports et exemples synthétiques
@@ -143,7 +169,9 @@ reports/          rapports de phase et preuves
 
 | Document | Contenu |
 |---|---|
-| [Architecture](docs/architecture/ARCHITECTURE.md) | Modules et décisions |
+| [Site](web/README.md) : [architecture](docs/web/FRONTEND_ARCHITECTURE.md), [identité](docs/web/DESIGN_IMPLEMENTATION.md), [données](docs/web/DATA_INTEGRATION.md) | Choix techniques, fidélité au prototype, contrôles avant publication |
+| [Publication](docs/web/GITHUB_PAGES_DEPLOYMENT.md), [accessibilité](docs/web/ACCESSIBILITY.md), [tests](docs/web/TESTING.md) | GitHub Pages, contrôles WCAG 2.2, scénarios |
+| [Architecture du moteur](docs/architecture/ARCHITECTURE.md) | Modules et décisions |
 | [Stockage](docs/architecture/PERSISTENT_STORAGE.md), [modèle de données](docs/architecture/DATA_MODEL.md) | Bases, migrations, historique, tables |
 | [PostgreSQL](docs/infrastructure/POSTGRESQL_DEPLOYMENT.md), [transfert](docs/infrastructure/DATABASE_MIGRATION.md), [sauvegardes](docs/infrastructure/BACKUP_STRATEGY.md) | Installation, hébergement, migration, copies |
 | [Extension du catalogue](docs/catalog/CATALOG_EXPANSION_REPORT.md) | Couverture, références ajoutées, comparaison entre sources |
@@ -153,7 +181,8 @@ reports/          rapports de phase et preuves
 | [Automatisation](docs/operations/DAILY_AUTOMATION.md), [fiabilité](docs/operations/DAILY_RELIABILITY_REPORT.md), [suivi](docs/operations/MONITORING.md) | Exécution quotidienne, constats, états, pannes |
 | [Mise en service](docs/operations/DEPLOYMENT_GUIDE.md), [restauration](docs/operations/BACKUP_RESTORE.md) | Installation, publication des exports, restauration |
 | [Stratégie pour l'occasion](docs/partnerships/SECOND_HAND_DATA_STRATEGY.md), [proposition d'essai](docs/partnerships/PARTNER_PILOT_PROPOSAL.md), [prospects](docs/data_sources/PARTNER_PROSPECTS.md) | Voies étudiées, dossier pour un vendeur, contacts |
-| Rapports de phase : [03](reports/PHASE_03_FINAL_REPORT.md), [02](reports/PHASE_02_FINAL_REPORT.md), [01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
+| [Laboratoire d'identité](identite/README.md) | Trois directions comparées ; L'Observatoire a été retenue |
+| Rapports de phase : [04B](reports/PHASE_04B_FINAL_REPORT.md), [04A](identite/reports/PHASE_04A_FINAL_REPORT.md), [03](reports/PHASE_03_FINAL_REPORT.md), [02](reports/PHASE_02_FINAL_REPORT.md), [01](reports/PHASE_01_FINAL_REPORT.md) | Résultats, limites, suite |
 
 ## Limites
 
@@ -173,7 +202,7 @@ reports/          rapports de phase et preuves
 | 02 | Premiers prix réels, droits, historique, statistiques, automatisation |
 | 03 | Catalogue étendu, transfert vers PostgreSQL, fiabilité, dossiers de partenariat, exports versionnés |
 | 04A | Identité visuelle et trois prototypes interactifs locaux |
-| 04B | Après le choix explicite de la direction artistique |
+| 04B | Site public L'Observatoire, publication automatique |
 | Données | Envoi des demandes, base distante et premier flux d'occasion à organiser séparément |
 | Ensuite | Annonces atypiques, puis estimation avec incertitude, si les données le permettent |
 

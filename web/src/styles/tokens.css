@@ -1,0 +1,51 @@
+/* Tokens of L'Observatoire, copied from Phase 04A: identite/directions/02 and identite/prototypes/src/model.ts.
+   tests/unit/tokens.test.ts fails when a value drifts from the prototype. */
+:root {
+  --bg: #fcfbf7;
+  --paper: #ebeff3;
+  --ink: #101e33;
+  --muted: #455569;
+  --line: #b7bfca;
+  --primary: #112847;
+  --second: #36587a;
+  --accent: #922d45;
+  --ok: #226047;
+  --warn: #774d0f;
+  --error: #a32a29;
+  /* Band between quartiles, from the chart of the prototype. */
+  --band: #607e9b;
+
+  --body: Plex, "Segoe UI", system-ui, sans-serif;
+  --display: Source, Georgia, serif;
+  --mono: "IBM Plex Mono", ui-monospace, monospace;
+  --weight: 690;
+  --tight: -0.048em;
+  --border: 1px solid var(--line);
+
+  /* Durations of the design system: selection, interval, arrow. */
+  --select: 0.28s;
+  --reveal: 0.38s;
+  --arrow: 0.22s;
+}
+
+@font-face {
+  font-family: Plex;
+  src: url("@fontsource-variable/ibm-plex-sans/files/ibm-plex-sans-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 100 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: Source;
+  src: url("@fontsource-variable/source-serif-4/files/source-serif-4-latin-wght-normal.woff2")
+    format("woff2");
+  font-weight: 200 900;
+  font-display: swap;
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("@fontsource/ibm-plex-mono/files/ibm-plex-mono-latin-400-normal.woff2")
+    format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}

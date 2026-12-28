@@ -1,0 +1,338 @@
+.figure h2,
+.figure h3 {
+  font-size: clamp(26px, 2.2vw, 38px);
+  margin: 14px 0 18px;
+}
+.figure .source {
+  border-top: var(--border);
+  padding-top: 12px;
+}
+.chart,
+.histogram,
+.series {
+  margin-top: 24px;
+}
+.chart {
+  --label: 26%;
+  --val: 20%;
+}
+.chart figcaption,
+.histogram figcaption,
+.series figcaption {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 12px;
+}
+.key {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.key:nth-child(2) {
+  margin-left: auto;
+}
+.key i,
+.track i {
+  height: 14px;
+  width: 22px;
+  background: var(--band);
+}
+.key b,
+.track b {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+  outline: 2px solid var(--bg);
+}
+.bar {
+  display: grid;
+  grid-template-columns: var(--label) 1fr var(--val);
+  align-items: center;
+  font-size: 14px;
+  transition: opacity 0.18s;
+}
+.bar.faded {
+  opacity: 0.45;
+}
+.bar small {
+  font: 12px var(--mono);
+}
+.bar > strong {
+  text-align: right;
+  font-size: 14px;
+  font-weight: 600;
+}
+.bar > button {
+  justify-content: start;
+  gap: 4px;
+  min-height: 42px;
+  text-align: left;
+}
+.bar > button[aria-pressed="true"] {
+  color: var(--accent);
+  font-weight: 600;
+}
+.track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 100%;
+  min-height: 42px;
+  margin: 0 12px;
+  background: linear-gradient(to right, var(--line) 1px, transparent 1px)
+    left/25% 100%;
+  border-right: var(--border);
+}
+.track i,
+.track b,
+.track u {
+  position: absolute;
+}
+.track i {
+  min-width: 1px;
+  transform-origin: left;
+  animation: indicate var(--reveal) cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.track b {
+  margin-left: -6px;
+}
+.bar:hover .track i {
+  background: var(--second);
+}
+.axis {
+  margin-top: 8px;
+}
+.axis div {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  padding: 0 12px;
+  color: var(--muted);
+  font: 11px var(--mono);
+}
+.axis div span {
+  white-space: nowrap;
+  width: 0;
+  display: grid;
+  justify-content: center;
+}
+.axis small {
+  text-align: right;
+}
+.tip {
+  position: absolute;
+  z-index: 2;
+  bottom: calc(100% - 6px);
+  transform: translateX(-20%);
+  width: max-content;
+  max-width: 230px;
+  padding: 8px 12px;
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--bg);
+  background: var(--primary);
+  pointer-events: none;
+}
+.tip strong {
+  display: block;
+  font-size: 14px;
+}
+
+/* Two prices of one watch: square for the list price, point for the shop price. */
+.pairs .bar {
+  --label: 34%;
+  --val: 15%;
+}
+.pairs .track u {
+  height: 2px;
+  background: var(--line);
+}
+.pairs i.list {
+  width: 11px;
+  height: 11px;
+  margin-left: -5px;
+  background: var(--second);
+  outline: 2px solid var(--bg);
+  animation: none;
+}
+.pairs .key i.list {
+  margin-left: 0;
+}
+
+.shares .bar {
+  --label: 22%;
+  --val: 18%;
+  min-height: 42px;
+}
+.lane {
+  display: flex;
+  gap: 2px;
+  margin: 0 12px;
+}
+.lane i {
+  height: 16px;
+  background: var(--band);
+  transform-origin: left;
+  animation: indicate var(--reveal) cubic-bezier(0.2, 0.7, 0.25, 1);
+}
+.shares i.rest {
+  background: repeating-linear-gradient(
+    135deg,
+    var(--line) 0 2px,
+    var(--paper) 2px 6px
+  );
+}
+.shares .key i {
+  height: 12px;
+}
+
+.columns {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  height: 230px;
+  border-bottom: 1px solid var(--ink);
+}
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+  padding: 0 1px;
+}
+.column i {
+  background: var(--band);
+  min-height: 1px;
+}
+.column.active i {
+  background: var(--second);
+}
+.column small {
+  text-align: center;
+  font: 12px var(--mono);
+}
+.columns > b {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 0;
+  border-left: 1.5px dashed var(--accent);
+  pointer-events: none;
+}
+.histogram .key b {
+  width: 0;
+  height: 14px;
+  border-radius: 0;
+  outline: 0;
+  background: none;
+  border-left: 1.5px dashed var(--accent);
+}
+.columns .tip {
+  bottom: auto;
+  top: 0;
+  transform: translateX(-50%);
+}
+.scale {
+  display: flex;
+  position: relative;
+  margin-top: 6px;
+  padding-bottom: 18px;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.scale span {
+  flex: 1;
+  width: 0;
+  white-space: nowrap;
+}
+.scale small {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  font: 11px var(--mono);
+}
+
+.frame {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 12px;
+}
+.ordinates {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin: -8px 0;
+  text-align: right;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.area {
+  position: relative;
+  height: 240px;
+  margin-right: 8px;
+}
+.area svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.area path {
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+.area .grid {
+  stroke: var(--line);
+}
+.area .line {
+  stroke: var(--ink);
+  stroke-width: 2;
+  stroke-linejoin: round;
+}
+.area b {
+  position: absolute;
+  width: 9px;
+  height: 9px;
+  margin: -4.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  outline: 2px solid var(--bg);
+}
+.area u {
+  position: absolute;
+  inset: 0 auto 0 0;
+  border-left: 1px solid var(--muted);
+}
+.area .tip {
+  bottom: auto;
+  transform: translate(-50%, calc(-100% - 12px));
+}
+.abscissas {
+  grid-column: 2;
+  display: flex;
+  justify-content: space-between;
+  font: 11px var(--mono);
+  color: var(--muted);
+}
+.values {
+  margin: 14px 0;
+  font-size: 14px;
+}
+.values summary {
+  width: fit-content;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 500;
+}
+.values table {
+  font-size: 14px;
+}
+.values .scroll {
+  max-height: 320px;
+}
+.period {
+  max-width: 260px;
+}

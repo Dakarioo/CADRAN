@@ -1,0 +1,224 @@
+* {
+  box-sizing: border-box;
+}
+html {
+  background: var(--bg);
+  scroll-padding: 24px 0 110px;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.55 var(--body);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+  min-height: 100vh;
+}
+#root {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+main {
+  flex: 1;
+}
+.wrap {
+  width: min(87%, 1440px);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3,
+p,
+dl,
+dd,
+ol,
+ul,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--display);
+  font-weight: var(--weight);
+  line-height: 1.04;
+  letter-spacing: var(--tight);
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(44px, 5vw, 82px);
+  margin: 18px 0 32px;
+}
+h2 {
+  font-size: clamp(31px, 2.85vw, 50px);
+}
+h3 {
+  font-size: clamp(22px, 1.7vw, 28px);
+  letter-spacing: -0.03em;
+}
+p {
+  max-width: 65ch;
+  margin: 1em 0;
+}
+a {
+  color: inherit;
+  text-underline-offset: 4px;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  min-height: 44px;
+}
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  cursor: pointer;
+  transition:
+    background-color 0.18s,
+    color 0.18s;
+}
+button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+button:hover:enabled,
+a:hover {
+  color: var(--accent);
+}
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 4px;
+}
+main:focus,
+section:focus,
+#count:focus {
+  outline: none;
+}
+svg {
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+.lucide {
+  stroke-width: 1.65;
+}
+mark {
+  background: none;
+  color: inherit;
+  box-shadow: inset 0 -0.36em color-mix(in srgb, var(--accent) 24%, transparent);
+}
+.sr,
+.skip:not(:focus) {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip:focus {
+  position: fixed;
+  inset: 10px auto auto 12px;
+  z-index: 5;
+  background: var(--bg);
+  padding: 12px;
+}
+.stamp,
+.note,
+small,
+footer {
+  font-size: 14px;
+  color: var(--muted);
+}
+.mono {
+  font: 13px/1.55 var(--mono);
+  color: var(--muted);
+}
+.kicker {
+  font: 650 12px/1.55 var(--body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0;
+}
+.intro {
+  font-size: 19px;
+  color: var(--muted);
+}
+.lead {
+  font: 18px/1.6 var(--display);
+  color: var(--muted);
+  max-width: 46ch;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  white-space: nowrap;
+  font-size: 15px;
+}
+caption {
+  text-align: left;
+  white-space: normal;
+  margin-bottom: 16px;
+  font-weight: 600;
+}
+th,
+td {
+  text-align: right;
+  padding: 12px;
+  border-bottom: var(--border);
+}
+th {
+  font-weight: 500;
+}
+th:first-child {
+  text-align: left;
+}
+th small {
+  display: block;
+  font-weight: 400;
+}
+thead {
+  background: var(--primary);
+  color: var(--bg);
+}
+td.prose {
+  text-align: left;
+  white-space: normal;
+  min-width: 260px;
+}
+tr.current {
+  background: var(--paper);
+}
+.scroll {
+  overflow: auto;
+}
+.scroll:focus-visible {
+  outline-offset: -3px;
+}
+@keyframes indicate {
+  from {
+    transform: scaleX(0);
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.enter {
+  animation: enter var(--select) ease-out;
+}

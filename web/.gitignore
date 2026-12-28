@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.ssr/
+public/data/
+public/LICENCES.txt
+test-results/
+playwright-report/

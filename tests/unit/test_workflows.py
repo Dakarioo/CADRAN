@@ -11,6 +11,7 @@ from cadran.pipelines.daily import STEPS
 
 WORKFLOWS = PROJECT_ROOT / ".github" / "workflows"
 DAILY = (WORKFLOWS / "daily.yml").read_text(encoding="utf-8")
+PAGES = (WORKFLOWS / "pages.yml").read_text(encoding="utf-8")
 
 
 def step(name: str) -> str:
@@ -65,3 +66,38 @@ def test_secrets_are_never_written_in_the_file() -> None:
     assert names == {"CADRAN_DATABASE_URL", "CADRAN_EBAY_CLIENT_ID", "CADRAN_EBAY_CLIENT_SECRET"}
     for name in names:
         assert re.findall(rf"^ +{name}: (.+)$", DAILY, re.MULTILINE)[0] == f"${{{{ secrets.{name} }}}}"
+
+
+def job(name: str) -> str:
+    """Text of one job of the publication, up to the next one."""
+    return re.split(r"\n  (?=\w)", PAGES.split(f"\n  {name}:\n", 1)[1])[0]
+
+
+def test_only_the_deployment_can_publish_and_it_runs_no_code_of_the_repository() -> None:
+    assert re.findall(r"^ +([\w-]+): write$", PAGES, re.MULTILINE) == ["pages", "id-token"]
+    assert re.findall(r"^ +([\w-]+): write$", job("deploy"), re.MULTILINE) == ["pages", "id-token"]
+    assert "run:" not in job("deploy")
+    assert "actions/checkout" not in job("deploy")
+    assert "git push" not in PAGES
+    assert "secrets." not in PAGES
+    assert all(re.search(r"@[0-9a-f]{40} # v", line) for line in PAGES.splitlines() if "uses:" in line)
+
+
+def test_a_failed_collection_publishes_nothing() -> None:
+    name = re.findall(r"^name: (.+)$", DAILY, re.MULTILINE)[0]
+    assert f'workflows: ["{name}"]' in PAGES
+    assert "github.event.workflow_run.conclusion == 'success'" in job("build")
+    assert "github.event.workflow_run.head_repository.full_name == github.repository" in job("build")
+    assert "github.event_name == 'workflow_run' && '--require=daily_run'" in job("build")
+    # The site never collects by itself, and reads what the daily run left under this name.
+    assert "cadran run" not in PAGES
+    assert "rapport-${{ github.run_id }}-${{ github.run_attempt }}" in DAILY
+    assert "rapport-$id-$attempt" in job("build")
+
+
+def test_the_site_is_tested_before_and_checked_after_its_publication() -> None:
+    order = [job("build").index(text) for text in ("prepare-data", "npm test", "run build", "test:e2e", "upload-pages")]
+    assert order == sorted(order)
+    assert "needs: build" in job("deploy")
+    assert "needs: [build, deploy]" in job("verify")
+    assert "cancel-in-progress: false" in PAGES
