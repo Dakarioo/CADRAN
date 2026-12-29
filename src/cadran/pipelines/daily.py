@@ -9,9 +9,10 @@ import logging
 import time
 import uuid
 from collections import Counter
-from collections.abc import Callable
+from collections.abc import Callable, Mapping
 from datetime import UTC, datetime, timedelta
 from datetime import time as clock_time
+from decimal import Decimal
 from pathlib import Path
 from typing import Any
 
@@ -37,26 +38,30 @@ from cadran.collectors.ecb.collector import EcbCollector
 from cadran.collectors.partner_feed.collector import PartnerFeedCollector
 from cadran.collectors.product_sheets.galerie_des_montres import GalerieDesMontresCollector
 from cadran.collectors.product_sheets.mywatchprices import MyWatchPricesCollector
+from cadran.collectors.published_medians.collector import BRAND, WORLD, Edition, PublishedMediansCollector
 from cadran.collectors.wikidata.collector import WikidataCollector
 from cadran.config.settings import Settings
-from cadran.contracts.models import Archive, SourceContract
+from cadran.contracts.models import Archive, SourceContract, SourceKind
 from cadran.contracts.policy import Use, refusal
 from cadran.contracts.registry import PARTNER_PREFIX, load_contracts
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import CollectedListings, DataOrigin, ItemKind, MatchStatus, RejectedRecord
 from cadran.normalization.fx import RateTable
 from cadran.normalization.price import PriceStatus
+from cadran.normalization.reference import reference_key
 from cadran.pipelines.results import RunReport, RunStatus, StepResult, StepStatus
 from cadran.pipelines.transform import normalize, restrict
-from cadran.quality.checks import Issue, check_batch, check_columns, check_listing, is_usable, price_change
+from cadran.quality.checks import Issue, Severity, check_batch, check_columns, check_listing, is_usable, price_change
 from cadran.quality.freshness import measure_freshness
 from cadran.storage.database import ensure_origin
 from cadran.storage.locks import exclusive_run
+from cadran.storage.medians import last_reading, save_edition, stored_editions, worldwide
 from cadran.storage.repository import (
     NormalizedListing,
     StoredListing,
     apply_retention,
     earliest_rate_date,
+    forget_old_issues,
     last_collection,
     last_success,
     load_rates,
@@ -79,6 +84,7 @@ STEPS = (
     "listings:mywatchprices",
     "listings:galerie_des_montres",
     "listings:mostexpensivewatches",
+    "aggregates:timepiecehunter",
     "listings:ebay",
     PARTNER_STEP,
     *MAINTENANCE_STEPS,
@@ -87,7 +93,7 @@ ARCHIVE_TIME = clock_time(12, 0)
 # Sales are analysed over one year: the rates of their day must be stored.
 RATES_DEPTH = timedelta(days=400)
 MIN_COMPARABLE = 20
-"""Under this number of listings already known, a share of price jumps means nothing."""
+"""Under this number of prices already known, a share of price jumps means nothing."""
 
 Action = Callable[[Session], dict[str, Any]]
 
@@ -242,9 +248,7 @@ class DailyPipeline:
 
     def _action(self, name: str, run_id: int, catalog: Catalog, *, forced: bool) -> Action:
         if name == "retention":
-            return lambda session: {
-                "deleted_observations": apply_retention(session, self._contracts, self._clock()),
-            }
+            return self._apply_retention
         if name == "analytics":
             return lambda session: refresh_statistics(
                 session,
@@ -265,10 +269,19 @@ class DailyPipeline:
                 return self._enrich(contract)
             if not forced:
                 self._require_due(session, contract)
+            if contract.kind is SourceKind.AGGREGATES:
+                return self._update_medians(session, contract, run_id, catalog)
             batch = self._fetch_listings(contract, catalog)
             return self._store_listings(session, contract, batch, run_id, catalog)
 
         return action
+
+    def _apply_retention(self, session: Session) -> dict[str, Any]:
+        now = self._clock()
+        metrics: dict[str, Any] = {"deleted_observations": apply_retention(session, self._contracts, now)}
+        if issues := forget_old_issues(session, now - timedelta(days=self._settings.issues_retention_days)):
+            metrics["deleted_issues"] = issues
+        return metrics
 
     def _authorised(self, source: str) -> SourceContract:
         """The contract of a source that may be read today. Checked before any request."""
@@ -286,7 +299,11 @@ class DailyPipeline:
     def _require_due(self, session: Session, contract: SourceContract) -> None:
         if contract.refresh_interval_days <= 1:
             return
-        last = last_collection(session, contract.source_id)
+        if contract.kind is SourceKind.AGGREGATES:
+            read_at = last_reading(session, contract.source_id)
+            last = None if read_at is None else (read_at, True)
+        else:
+            last = last_collection(session, contract.source_id)
         # Identities computed with older rules would sit next to new ones for weeks: the file is read again once.
         if last is not None and last[1]:
             due = last[0].date() + timedelta(days=contract.refresh_interval_days)
@@ -348,6 +365,67 @@ class DailyPipeline:
             "currencies": len({rate.currency for rate in rates}),
             "latest_date": max(rate.rate_date for rate in rates).isoformat(),
         }
+
+    def _update_medians(
+        self, session: Session, contract: SourceContract, run_id: int, catalog: Catalog
+    ) -> dict[str, Any]:
+        """Read every edition not stored yet, and the latest one again: its publisher may have corrected it."""
+        collector, source = (
+            PublishedMediansCollector(self._http(), contract.access_url),
+            source_row(session, contract.source_id),
+        )
+        rates = RateTable(load_rates(session), max_age_days=self._settings.fx_max_age_days)
+        names = collector.editions()
+        stored = stored_editions(session, source)
+        known = {f"{day:%Y-%m}" for day in stored}
+        former_step = last_success(session, f"aggregates:{contract.source_id}") or {}
+        former_day = stored[-1] if stored else None
+        counts: Counter[str] = Counter()
+        editions = [collector.fetch(name) for name in names if name not in known or name == names[-1]]
+        for edition in editions:
+            if former_day is not None and edition.snapshot_on > former_day:
+                self._refuse_impossible_medians(worldwide(session, source, former_day), edition)
+            saved = save_edition(session, source, run_id, edition, rates, self._clock())
+            counts.update(saved.model_dump())
+            self._issues += [
+                Issue(
+                    rule="record_rejected",
+                    severity=Severity.ERROR,
+                    message=f"{record.external_id or 'sans identifiant'} : {record.reason}",
+                    source_code=contract.source_id,
+                )
+                for record in edition.rejected
+            ]
+            former_day = max(edition.snapshot_on, former_day) if former_day else edition.snapshot_on
+        latest = editions[-1]
+        self._issues += check_columns(former_step.get("columns"), latest.columns, source_code=contract.source_id)
+        verified = {watch.reference_key for watch in catalog.watches if watch.brand == BRAND}
+        return {
+            "fetched": sum(edition.received for edition in editions),
+            "rejected": sum(len(edition.rejected) for edition in editions),
+            "usable": sum(len(edition.medians) for edition in editions),
+            "new_observations": counts["added"],
+            "corrected": counts["corrected"],
+            "withdrawn": counts["withdrawn"],
+            "editions": [edition.name for edition in editions],
+            "latest_edition": latest.snapshot_on.isoformat(),
+            "references": len(latest.references),
+            "catalog_references": len({reference_key(BRAND, name) for name in latest.references} & verified),
+            "unchanged_file": latest.content_hash == former_step.get("content_hash"),
+            "content_hash": latest.content_hash,
+            "columns": list(latest.columns),
+        }
+
+    def _refuse_impossible_medians(self, former: Mapping[str, Decimal], edition: Edition) -> None:
+        """The medians of a hundred references do not jump together in a month."""
+        current = {reference_key(BRAND, item.reference): item.amount for item in edition.medians if item.area == WORLD}
+        common = former.keys() & current.keys()
+        jumps = sum(abs(current[key] / former[key] - 1) > self._settings.price_jump_ratio for key in common)
+        if len(common) >= MIN_COMPARABLE and jumps / len(common) > self._settings.max_price_jump_share:
+            raise SuspiciousBatchError(
+                f"{jumps} medians out of {len(common)} changed by more than "
+                f"{self._settings.price_jump_ratio:.0%} between two editions"
+            )
 
     def _enrich(self, contract: SourceContract) -> dict[str, Any]:
         """Write the open metadata next to the catalogue, never inside it."""

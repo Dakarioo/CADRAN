@@ -33,6 +33,7 @@ Alembic, dans `src/cadran/storage/migrations/`. Les fichiers sont inclus dans le
 | `0001` | Schéma de la Phase 01, à l'identique |
 | `0002` | Fournisseurs, contrats versionnés, état et événements des annonces, statistiques, publications ; colonnes d'identité, de catégorie et d'explication |
 | `0003` | Déclenchement et verrou des exécutions ; GTIN, diamètre, catégorie, état, année, boîte et papiers ; dispersion |
+| `0004` | Médianes calculées par un éditeur (`published_medians`) |
 
 ```bash
 uv run cadran db current              # révision de la base

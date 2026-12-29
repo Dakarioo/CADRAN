@@ -6,7 +6,7 @@ from pathlib import Path
 
 import httpx
 import pytest
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from cadran.cli import main
@@ -61,6 +61,7 @@ def test_end_to_end(harness: Harness) -> None:
         "record_rejected": 5,
     }
     assert {item.subject: item.is_fresh for item in report.freshness} == {
+        "aggregates:timepiecehunter": True,
         "exchange_rates": True,
         "listings:ebay": True,
         "listings:galerie_des_montres": True,
@@ -130,6 +131,24 @@ def test_the_next_day_adds_observations_and_applies_retention(harness: Harness) 
     assert (report.listings["new_listings"], report.listings["new_observations"]) == (0, 32 - 3 - 3)
     # eBay observations are kept one day; the others stay.
     assert step(report, "retention").metrics == {"deleted_observations": {"ebay": 15}}
+
+
+def test_the_detail_of_old_issues_is_forgotten_and_their_number_kept(harness: Harness) -> None:
+    first = harness.run()
+    count = select(func.count()).select_from(QualityIssueRow).join(PipelineRunRow)
+    harness.now = NOW + timedelta(days=89)
+    harness.run(only=("retention",))
+    with Session(harness.engine) as session:
+        # The issues of the eBay listings left with them, the day their contract stops allowing storage.
+        left = session.scalar(count)
+        assert 0 < (left or 0) < sum(first.issues.values())
+    harness.now = NOW + timedelta(days=91)
+    assert step(harness.run(only=("retention",)), "retention").metrics["deleted_issues"] == left
+    with Session(harness.engine) as session:
+        assert session.scalar(count) == 0
+        run = session.scalars(select(PipelineRunRow).order_by(PipelineRunRow.id)).first()
+        assert run is not None
+        assert run.metrics["issues"] == first.issues
 
 
 def test_a_large_price_change_is_reported(harness: Harness) -> None:

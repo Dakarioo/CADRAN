@@ -5,8 +5,10 @@ from pathlib import Path
 import pytest
 
 from cadran.catalog.models import Catalog, CatalogError, VerificationMethod, load_catalog
+from cadran.config.settings import PROJECT_ROOT
+from cadran.normalization.reference import reference_key
 
-OFFICIAL_HOSTS = {
+OFFICIAL_HOSTS: dict[str, str | tuple[str, ...]] = {
     "Rolex": "rolex.com",
     "Omega": "omegawatches.com",
     "Tudor": "tudorwatch.com",
@@ -14,14 +16,19 @@ OFFICIAL_HOSTS = {
     "Tissot": "tissotwatches.com",
     "Certina": "certina.com",
     "Citizen": "citizenwatch.eu",
+    "Timex": "timex.com",
+    "LIP": "lip.fr",
+    "Laco": "laco.de",
+    "Orient": ("orient-watch.com", "orientwatch.co.uk"),
+    "Hamilton": "hamiltonwatch.com",
 }
 
 
-def test_the_verified_catalogue_covers_seven_brands(catalog: Catalog) -> None:
+def test_the_verified_catalogue_covers_twelve_brands(catalog: Catalog) -> None:
     counts = Counter(watch.brand for watch in catalog.watches)
     assert set(counts) == set(OFFICIAL_HOSTS)
-    assert len(catalog.watches) >= 200
-    assert min(counts.values()) >= 8
+    assert len(catalog.watches) >= 565
+    assert min(counts.values()) >= 4
 
 
 def test_every_reference_quotes_its_manufacturer(catalog: Catalog) -> None:
@@ -33,7 +40,19 @@ def test_every_reference_quotes_its_manufacturer(catalog: Catalog) -> None:
 
 def test_only_sites_open_to_automated_clients_are_declared_as_read_directly(catalog: Catalog) -> None:
     direct = {w.brand for w in catalog.watches if w.verification_method is VerificationMethod.OFFICIAL_PAGE}
-    assert direct == {"Seiko", "Tissot", "Certina", "Citizen"}
+    assert direct == set(OFFICIAL_HOSTS) - {"Rolex", "Omega", "Tudor"}
+
+
+def test_every_reference_added_since_phase_03_has_its_stored_evidence(catalog: Catalog) -> None:
+    confirmed = {
+        (evidence["brand"], reference_key(evidence["brand"], evidence["published_reference"]), evidence["url"])
+        for path in PROJECT_ROOT.glob("reports/phase_0[35]/evidence/*.jsonl")
+        for evidence in map(json.loads, path.read_text(encoding="utf-8").splitlines())
+        if evidence["confirmed"]
+    }
+    proven = [w for w in catalog.watches if (w.brand, w.reference_key, str(w.source_url)) in confirmed]
+    # The first 53 references were checked by hand in Phase 01.
+    assert len(catalog.watches) - len(proven) <= 53
 
 
 def _write(path: Path, **changes: object) -> Path:

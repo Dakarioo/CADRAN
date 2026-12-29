@@ -2,7 +2,9 @@ name: Publication du site
 
 on:
   # Après chaque actualisation quotidienne. L'échec d'une source de prix ou de taux ne publie rien : le site
-  # garde le relevé précédent, avec sa date. L'échec de Wikidata seul, qui ne change aucun prix, n'arrête pas.
+  # garde le relevé précédent, avec sa date. L'échec de Wikidata ou des médianes mensuelles n'arrête pas.
+  # Après un changement de contrat (événement push), rien n'est collecté et une source en panne n'arrête pas non
+  # plus : ce qui n'est plus autorisé doit disparaître du site.
   workflow_run:
     workflows: ["Actualisation quotidienne"]
     types: [completed]
@@ -12,10 +14,14 @@ on:
     paths:
       - "web/**"
       - "data/catalog/watches.json"
-      - "data/contracts/**"
       - "schemas/exports/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+    inputs:
+      accept_shorter_history:
+        description: "Publier même si l'historique est plus court que celui du site"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -82,12 +88,14 @@ jobs:
         env:
           DAILY_RUN: ${{ steps.daily.outputs.id }}
           REQUIRE: ${{ github.event_name == 'workflow_run' && '--require=daily_run' || '' }}
+          WITHDRAWAL: ${{ github.event.workflow_run.event == 'push' && '--allow-failed-sources' || '' }}
+          HISTORY: ${{ inputs.accept_shorter_history && '--accept-shorter-history' || '' }}
         run: |
           node scripts/prepare-data.mjs \
             --from="daily_run=$RUNNER_TEMP/daily/data/exports/public" \
             --from="live_site=$RUNNER_TEMP/live" \
-            --from="repository=../reports/phase_03/exports" \
-            --run="$DAILY_RUN" $REQUIRE | tee -a "$GITHUB_STEP_SUMMARY"
+            --from="repository=../reports/phase_05/exports" \
+            --run="$DAILY_RUN" $REQUIRE $WITHDRAWAL $HISTORY | tee -a "$GITHUB_STEP_SUMMARY"
           published=$(node -p 'JSON.parse(require("fs").readFileSync("public/data/manifest.json")).published_at')
           echo "published=$published" >> "$GITHUB_OUTPUT"
 
@@ -96,6 +104,9 @@ jobs:
       - run: npm run typecheck
       - run: npm test
       - run: npm run build
+      # Une page encore en cache retrouve son code et ses données. La copie est retirée avec le contrat.
+      - name: Publication précédente
+        run: node scripts/keep-previous.mjs "$RUNNER_TEMP/live"
       # Les bibliothèques de Chromium sont déjà sur la machine. Un téléchargement bloqué est abandonné puis relancé.
       - name: Navigateur des scénarios
         run: |

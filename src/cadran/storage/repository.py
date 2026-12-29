@@ -35,6 +35,8 @@ from cadran.storage.schema import (
     PipelineRunRow,
     PriceStatisticRow,
     ProviderRow,
+    PublishedMedianRow,
+    QualityIssueRow,
     SourceContractRow,
     SourceRow,
     WatchRow,
@@ -159,10 +161,12 @@ def source_row(session: Session, code: str) -> SourceRow:
 
 
 def sources_with_data(session: Session) -> tuple[str, ...]:
-    """Sources whose records are stored, exchange rates included."""
+    """Sources whose records are stored, exchange rates and published medians included."""
     has_listings = exists().where(ListingRow.source_id == SourceRow.id)
     has_rates = exists().where(ExchangeRateRow.source_id == SourceRow.id)
-    return tuple(session.scalars(select(SourceRow.code).where(has_listings | has_rates).order_by(SourceRow.code)))
+    has_medians = exists().where(PublishedMedianRow.source_id == SourceRow.id)
+    held = has_listings | has_rates | has_medians
+    return tuple(session.scalars(select(SourceRow.code).where(held).order_by(SourceRow.code)))
 
 
 def last_collection(session: Session, code: str) -> tuple[datetime, bool] | None:
@@ -519,6 +523,7 @@ def purge_source(session: Session, source_code: str) -> int:
     session.execute(delete(PriceStatisticRow).where(PriceStatisticRow.source_id == source.id))
     session.execute(delete(ExchangeRateRow).where(ExchangeRateRow.source_id == source.id))
     count = _deleted(session, delete(ListingRow).where(ListingRow.source_id == source.id))
+    count += _deleted(session, delete(PublishedMedianRow).where(PublishedMedianRow.source_id == source.id))
     session.expire_all()
     return count
 
@@ -537,6 +542,8 @@ def apply_retention(session: Session, contracts: ContractRegistry, now: datetime
             count = session.scalar(
                 select(func.count()).select_from(ListingObservationRow).where(ListingObservationRow.listing_id.in_(own))
             )
+            medians = select(func.count()).where(PublishedMedianRow.source_id == source.id)
+            count = (count or 0) + (session.scalar(medians) or 0)
             purge_source(session, source.code)
         elif source.retention_days is not None:
             limit = now - timedelta(days=source.retention_days)
@@ -544,6 +551,12 @@ def apply_retention(session: Session, contracts: ContractRegistry, now: datetime
                 session,
                 delete(ListingObservationRow).where(
                     ListingObservationRow.listing_id.in_(own), ListingObservationRow.observed_at < limit
+                ),
+            )
+            count += _deleted(
+                session,
+                delete(PublishedMedianRow).where(
+                    PublishedMedianRow.source_id == source.id, PublishedMedianRow.snapshot_on < limit.date()
                 ),
             )
             session.execute(
@@ -567,6 +580,11 @@ def apply_retention(session: Session, contracts: ContractRegistry, now: datetime
             deleted[source.code] = count
     session.expire_all()
     return deleted
+
+
+def forget_old_issues(session: Session, limit: datetime) -> int:
+    """Delete the detail of old quality issues. The metrics of each run keep their number by rule."""
+    return _deleted(session, delete(QualityIssueRow).where(QualityIssueRow.created_at < limit))
 
 
 def _deleted(session: Session, statement: Delete) -> int:

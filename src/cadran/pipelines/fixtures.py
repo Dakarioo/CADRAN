@@ -60,6 +60,13 @@ def fixture_transport(directory: Path) -> httpx.MockTransport:
 
     def answer(request: httpx.Request) -> httpx.Response:
         path = request.url.path
+        if request.url.host == "huggingface.co":
+            medians = directory / "medians"
+            if path.endswith("/tree/main"):
+                return httpx.Response(
+                    200, json=[{"type": "directory", "path": item.name} for item in medians.iterdir()]
+                )
+            return _file(medians / "/".join(path.rsplit("/", 2)[-2:]))
         if path.endswith((".xml", ".csv")):
             return _file(directory / path.rsplit("/", 1)[-1])
         if request.url.host == "query.wikidata.org":

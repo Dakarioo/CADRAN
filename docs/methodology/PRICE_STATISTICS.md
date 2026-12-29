@@ -9,7 +9,7 @@ Les chiffres cités datent du 28 décembre 2026.
 |---|---|---|
 | Prix public conseillé par la marque, montre neuve | `retail_list` | MyWatchPrices |
 | Prix affiché par un commerçant, montre neuve | `retail_offer` | Galerie des Montres |
-| Prix demandé par un vendeur | `asking` | Aucune |
+| Prix demandé par un vendeur | `asking` | Aucune annonce ; médianes déjà calculées par Timepiece Hunter, tenues à part |
 | Prix marteau, frais non compris | `hammer` | Aucune |
 | Prix adjugé, frais compris | `hammer_with_fees` | MostExpensiveWatches |
 | Résultat d'enchère, frais non précisés | `auction_result` | MostExpensiveWatches |

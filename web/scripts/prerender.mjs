@@ -1,14 +1,16 @@
 // Writes one HTML file per address, with the content and the description of that page.
 // GitHub Pages serves /explorer from explorer.html: a direct link works, and answers 200.
 import {
+  cpSync,
   existsSync,
   mkdirSync,
   readdirSync,
   readFileSync,
+  renameSync,
   rmSync,
   writeFileSync,
 } from "node:fs";
-import { dirname, join } from "node:path";
+import { dirname, join, relative, sep } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { absolute, base } from "./lib/site.mjs";
 
@@ -65,7 +67,7 @@ const fonts = readdirSync(join(dist, "assets")).filter((f) =>
 
 const template = readFileSync(join(dist, "index.html"), "utf8").replace(
   '<html lang="fr">',
-  `<html lang="fr" data-release="${escape(manifest.published_at)}">`,
+  `<html lang="fr" data-release="${escape(manifest.published_at)}" data-files="${escape(manifest.release)}">`,
 );
 // No server header can be set on GitHub Pages: the policy travels with the page.
 const POLICY = [
@@ -168,6 +170,25 @@ ${[...pages, ...watches]
 writeFileSync(
   join(dist, "robots.txt"),
   `User-agent: *\nAllow: /\nSitemap: ${absolute("sitemap.xml")}\n`,
+);
+
+// The pages read the folder of their own publication. The addresses without a folder stay the public ones.
+const ownFolder = `data/releases/${manifest.release}`;
+rmSync(join(data, "releases"), { recursive: true, force: true });
+cpSync(data, join(dist, ".release"), { recursive: true });
+mkdirSync(join(data, "releases"));
+renameSync(join(dist, ".release"), join(dist, ownFolder));
+// What the next publication must keep a little longer, for the pages of this one still in a cache.
+const listed = ["assets", ownFolder].flatMap((path) =>
+  readdirSync(join(dist, path), { recursive: true, withFileTypes: true })
+    .filter((item) => item.isFile())
+    .map((item) =>
+      relative(dist, join(item.parentPath, item.name)).split(sep).join("/"),
+    ),
+);
+writeFileSync(
+  join(dist, "releases.json"),
+  JSON.stringify({ current: manifest.release, previous: null, files: listed }),
 );
 
 // The notices of every library and font sent to the browser.

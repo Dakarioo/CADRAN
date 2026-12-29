@@ -15,6 +15,9 @@ Ce document décrit des conditions contractuelles, il ne constitue pas un avis j
 > Euromontres (Licence Ouverte 2.0) sert à la validation du rapprochement, pas aux prix. Voies étudiées :
 > [SECOND_HAND_DATA_STRATEGY.md](../partnerships/SECOND_HAND_DATA_STRATEGY.md).
 
+> **Mise à jour, Phase 05.** Une source ouverte donne des médianes de prix demandés d'occasion pour Rolex :
+> [PHASE_05_SECOND_HAND_RESEARCH.md](PHASE_05_SECOND_HAND_RESEARCH.md).
+
 ## Lecture
 
 Chaque affirmation importante porte son niveau de preuve.

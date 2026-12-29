@@ -29,23 +29,29 @@ function put(key: ResourceKey, entry: Entry) {
   for (const listener of listeners) listener();
 }
 
-export function resourceUrl(key: string): string {
-  // Set by the prerendered page: a new publication is never read through the cache of the previous one.
-  const release = document.documentElement.dataset.release;
-  const suffix = release ? `?v=${encodeURIComponent(release)}` : "";
-  return `${import.meta.env.BASE_URL}data/${key}.json${suffix}`;
+/**
+ * Addresses of a file, best first. Each publication has its own folder, named in its pages: a page never mixes
+ * two publications, whatever the host keeps in its cache. The second address always holds the latest one.
+ */
+export function resourceUrls(key: string): string[] {
+  const { release, files } = document.documentElement.dataset;
+  const base = `${import.meta.env.BASE_URL}data/`;
+  const latest = `${base}${key}.json${release ? `?v=${encodeURIComponent(release)}` : ""}`;
+  return files ? [`${base}releases/${files}/${key}.json`, latest] : [latest];
 }
 
 async function read(key: ResourceKey): Promise<unknown> {
-  let response: Response;
-  try {
-    response = await fetch(resourceUrl(key), {
-      signal: AbortSignal.timeout(15_000),
-    });
-  } catch {
-    throw new DataError("network", "Le relevé n’a pas pu être téléchargé.");
+  let response: Response | undefined;
+  for (const url of resourceUrls(key)) {
+    try {
+      response = await fetch(url, { signal: AbortSignal.timeout(15_000) });
+    } catch {
+      throw new DataError("network", "Le relevé n’a pas pu être téléchargé.");
+    }
+    // The folder of an old page may be gone: the latest publication answers instead.
+    if (response.status !== 404) break;
   }
-  if (response.status === 404)
+  if (!response || response.status === 404)
     throw new DataError("not_found", `${key} n’existe pas.`);
   if (!response.ok)
     throw new DataError("network", `Le serveur a répondu ${response.status}.`);
@@ -132,12 +138,18 @@ export function useResources<const K extends readonly ResourceKey[]>(
   };
 }
 
+/** What has already been read, without asking for anything. */
+export function peek<K extends ResourceKey>(key: K): ResourceOf<K> | undefined {
+  const entry = entries.get(key);
+  return entry?.state === "ready" ? (entry.data as ResourceOf<K>) : undefined;
+}
+
 export const statesOf = (keys: readonly ResourceKey[]) =>
   keys.map((key) => entries.get(key)?.state);
 
 /**
- * True when every file comes from the publication that wrote the page. For ten minutes after a new one, the host
- * may still serve some files of the previous one.
+ * True when every file comes from the publication that wrote the page. A page kept open or in a cache longer
+ * than its folder reads the files of a later one.
  */
 export function sameRelease(
   keys: readonly ResourceKey[],

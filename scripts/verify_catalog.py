@@ -7,7 +7,7 @@ and the technical values confirmed by the page are kept: no text, no picture, no
 Each host is read slowly, its robots.txt is respected, and the script stops with a host at its first
 refusal. A page that could not be read proves nothing: the reference then stays a candidate.
 
-    uv run python scripts/verify_catalog.py references.csv evidence.jsonl
+    uv run python scripts/verify_catalog.py references.csv evidence.jsonl [seconds between two pages]
 """
 
 import csv
@@ -36,14 +36,16 @@ _KEYWORDS = re.compile(r'<meta name="keywords" content="([^"]*)"')
 _TITLE = re.compile(r"<title[^>]*>(.*?)</title>", re.DOTALL)
 
 
-def read_host(host: str, rows: list[dict[str, str]], client: httpx.Client) -> list[dict[str, Any]]:
+def read_host(host: str, rows: list[dict[str, str]], client: httpx.Client, pause: float) -> list[dict[str, Any]]:
     robots = urllib.robotparser.RobotFileParser()
     try:
         answer = client.get(f"https://{host}/robots.txt")
     except httpx.HTTPError as error:
         return [_result(row, f"unreachable: {type(error).__name__}") for row in rows]
+    if answer.status_code in REFUSALS:
+        return [_result(row, f"not requested: robots.txt answered {answer.status_code}") for row in rows]
     robots.parse(answer.text.splitlines() if answer.is_success else [])
-    delay = max(DELAY_S, float(robots.crawl_delay("*") or 0))
+    delay = max(DELAY_S, pause, float(robots.crawl_delay("*") or 0))
     results, refused = [], None
     for row in rows:
         if refused:
@@ -124,7 +126,7 @@ def _plain(text: str) -> str:
     return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
 
 
-def main(source: Path, target: Path) -> None:
+def main(source: Path, target: Path, pause: float = DELAY_S) -> None:
     by_host: dict[str, list[dict[str, str]]] = defaultdict(list)
     with source.open(encoding="utf-8-sig", newline="") as stream:
         for row in csv.DictReader(stream):
@@ -134,7 +136,7 @@ def main(source: Path, target: Path) -> None:
         httpx.Client(headers=headers, timeout=20, follow_redirects=True) as client,
         ThreadPoolExecutor(max_workers=len(by_host) or 1) as pool,
     ):
-        batches = pool.map(lambda item: read_host(item[0], item[1], client), by_host.items())
+        batches = pool.map(lambda item: read_host(item[0], item[1], client, pause), by_host.items())
         results = [result for batch in batches for result in batch]
     target.write_text("".join(json.dumps(item, ensure_ascii=False) + "\n" for item in results), encoding="utf-8")
     print(f"{sum(item['confirmed'] for item in results)} références confirmées sur {len(results)}")

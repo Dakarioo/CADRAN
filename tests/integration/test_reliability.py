@@ -7,6 +7,7 @@ import pytest
 from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
+from cadran.catalog.models import Catalog
 from cadran.config.settings import Mode
 from cadran.contracts.registry import ContractRegistry
 from cadran.monitoring.reliability import (
@@ -49,7 +50,7 @@ def edited(harness: Harness, old: str, new: str) -> Handler:
 # --- Indicators
 
 
-def test_rates_volumes_and_durations(harness: Harness, contracts: ContractRegistry) -> None:
+def test_rates_volumes_and_durations(harness: Harness, contracts: ContractRegistry, catalog: Catalog) -> None:
     for day in range(5):
         harness.now = NOW + timedelta(days=day)
         broken = answering("mywatchprices", httpx.Response(500)) if day in (1, 2) else None
@@ -67,7 +68,7 @@ def test_rates_volumes_and_durations(harness: Harness, contracts: ContractRegist
     assert (report.scheduled_days, report.missing_scheduled_days) == (4, ((NOW + timedelta(days=3)).date(),))
     assert "mywatchprices : 60% de réussite sur 5 tentatives" in report.alerts
     assert any("mywatchprices : 12.5% de lignes rejetées" in alert for alert in report.alerts)
-    assert [item.counts["catalog_references"] for item in report.coverage] == [219] * 5
+    assert [item.counts["catalog_references"] for item in report.coverage] == [len(catalog.watches)] * 5
     assert "| mywatchprices | 5 | 60.0% |" in to_markdown(report)
 
 
@@ -142,6 +143,7 @@ def test_a_killed_run_is_resumed_where_it_stopped(harness: Harness) -> None:
     assert remaining == (
         "listings:galerie_des_montres",
         "listings:mostexpensivewatches",
+        "aggregates:timepiecehunter",
         "listings:ebay",
         "listings:partner-synthetic",
         "retention",

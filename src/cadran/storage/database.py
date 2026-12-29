@@ -27,6 +27,10 @@ class MigrationError(Exception):
     """The migrated database does not satisfy its own constraints; nothing was committed."""
 
 
+class DatabaseAddressError(Exception):
+    """The address cannot serve CADRAN. The message never quotes it: it holds a password."""
+
+
 def open_database(url: str) -> Engine:
     """Bring the database to the latest schema, then return an engine on it."""
     if current_revision(url) != head_revision():
@@ -34,8 +38,16 @@ def open_database(url: str) -> Engine:
     return create_database_engine(url)
 
 
-def is_remote(url: str) -> bool:
+def parse_url(url: str) -> URL:
+    """Hosts give an address without a driver, sometimes in the old ``postgres://`` form."""
     parsed = make_url(url)
+    if parsed.drivername in ("postgres", "postgresql"):
+        return parsed.set(drivername="postgresql+psycopg")
+    return parsed
+
+
+def is_remote(url: str) -> bool:
+    parsed = parse_url(url)
     return parsed.get_backend_name() != "sqlite" and (parsed.host or "") not in LOCAL_HOSTS
 
 
@@ -45,14 +57,31 @@ def connection_url(url: str) -> URL:
     Left to itself, the PostgreSQL client falls back to a clear connection without a word. A stricter mode
     written in the URL is kept.
     """
-    parsed = make_url(url)
+    parsed = parse_url(url)
+    if _is_pooled(parsed):
+        raise DatabaseAddressError(
+            "this address goes through a transaction pooler, which breaks migrations and backups: "
+            "copy the direct address (Neon: without -pooler; Supabase: session pooler, port 5432)"
+        )
     if is_remote(url) and parsed.query.get("sslmode") in (None, "disable", "allow", "prefer"):
         return parsed.update_query_dict({"sslmode": "require"})
     return parsed
 
 
+def _is_pooled(url: URL) -> bool:
+    host = url.host or ""
+    return "-pooler." in host or (host.endswith(".pooler.supabase.com") and url.port == 6543)
+
+
+def _engine(url: str) -> Engine:
+    try:
+        return create_engine(connection_url(url))
+    except ModuleNotFoundError as error:
+        raise DatabaseAddressError("the PostgreSQL driver is missing: uv sync --extra postgres") from error
+
+
 def create_database_engine(url: str) -> Engine:
-    engine = create_engine(connection_url(url))
+    engine = _engine(url)
     if _is_sqlite(url):
         # SQLite ignores foreign keys unless each connection asks for them.
         @event.listens_for(engine, "connect")
@@ -73,7 +102,7 @@ def current_revision(url: str) -> str | None:
     path = _sqlite_path(url)
     if path is not None and not path.exists():
         return None
-    engine = create_engine(connection_url(url))
+    engine = _engine(url)
     try:
         with engine.connect() as connection:
             return _revision(connection)
@@ -120,7 +149,7 @@ def _migration_engine(url: str) -> Engine:
     therefore left off here (the SQLite default) and checked before the commit. The driver must
     also be told to include schema changes in the transaction.
     """
-    engine = create_engine(connection_url(url))
+    engine = _engine(url)
     if _is_sqlite(url):
 
         @event.listens_for(engine, "connect")
@@ -156,9 +185,9 @@ def _is_earlier(target: str, current: str | None) -> bool:
 
 
 def _is_sqlite(url: str) -> bool:
-    return make_url(url).get_backend_name() == "sqlite"
+    return parse_url(url).get_backend_name() == "sqlite"
 
 
 def _sqlite_path(url: str) -> Path | None:
-    database = make_url(url).database
+    database = parse_url(url).database
     return Path(database) if _is_sqlite(url) and database and database != ":memory:" else None

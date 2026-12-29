@@ -1,6 +1,6 @@
 [project]
 name = "cadran"
-version = "0.3.0"
+version = "0.5.0"
 description = "CADRAN : socle de données pour l'observation du marché horloger"
 readme = "README.md"
 requires-python = ">=3.12"

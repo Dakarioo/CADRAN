@@ -62,9 +62,10 @@ traverser le changement.
 |---|---|
 | `market_overview.json` | Couverture, puis statistiques d'ensemble, par catégorie, pays et état |
 | `brands_summary.json`, `.csv` | Marques, puis modèles |
-| `reference_prices.json`, `.csv` | Les 219 références vérifiées, avec leurs prix ou `insufficient_data` |
+| `reference_prices.json`, `.csv` | Toutes les références vérifiées, avec leurs prix ou `insufficient_data` |
 | `price_history.json` | Médianes par jour, prix successifs des références, indices |
 | `price_comparison.json` | Écart entre prix conseillé et prix affiché |
+| `second_hand_market.json` | Médianes de prix demandés d'occasion, par référence et par pays, reprises de leur éditeur |
 | `source_coverage.json` | Ce que couvre chaque source, recoupements, sources fermées et raison |
 | `data_freshness.json` | Premier et dernier jour, nombre d'observations par source |
 | `pipeline_status.json` | État de chaque source, dernière exécution, nature de la conservation |
@@ -73,12 +74,13 @@ Chaque JSON contient la version du schéma, l'origine des données, la date de g
 périmètre, les sources avec licence et mention, la nature des prix, le nombre d'observations, la méthode, les restrictions,
 un avertissement et un état. Un fichier sans rien à publier garde sa structure et dit `insufficient_data`.
 
-### Schéma 2.0
+### Schéma 2.1
 
-`schemas/exports/2.0/` contient un schéma JSON et un exemple par fichier. Les exemples sont **synthétiques**
+`schemas/exports/2.1/` contient un schéma JSON et un exemple par fichier. Les exemples sont **synthétiques**
 (`data_origin: synthetic`) : un site doit refuser de les afficher comme des données réelles. Un champ facultatif de plus
 augmente le second chiffre ; un champ retiré, renommé ou changé de type augmente le premier. `uv run cadran export-schemas`
-les régénère, et un test échoue si le code et les schémas divergent.
+les régénère, et un test échoue si le code et les schémas divergent. La version 2.1 ajoute `second_hand_market`. Le dossier
+`2.0` reste dans le dépôt : le site doit pouvoir relire une publication écrite dans l'ancienne version.
 
 Par rapport à la Phase 02 : trois fichiers nouveaux, `unavailable` remplacé par des états plus précis.
 Le contrat est relu à l'écriture. Un prix individuel n'apparaît que si `public_display_allowed` est accordé, une

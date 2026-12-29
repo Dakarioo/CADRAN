@@ -1,0 +1,61 @@
+{
+  "source_id": "timepiecehunter",
+  "provider_name": "Timepiece Hunter",
+  "provider_country": "MY",
+  "provider_url": "https://timepiecehunter.com/",
+  "kind": "aggregates",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "This dataset is licensed under the Creative Commons Attribution 4.0 International License (CC BY 4.0). You are free to share [...] and adapt [...] for any purpose, even commercially",
+      "location": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices/blob/main/LICENSE",
+      "read_on": "2026-12-29",
+      "method": "direct"
+    },
+    {
+      "statement": "Aggregates only: no individual listings, dealer names or links. Licence: Creative Commons Attribution 4.0 (CC BY 4.0). Share and adapt the data for any purpose, including commercially, with credit to Timepiece Hunter (timepiecehunter.com).",
+      "location": "https://timepiecehunter.com/research/where-used-rolex-is-cheapest",
+      "read_on": "2026-12-29",
+      "method": "direct"
+    },
+    {
+      "statement": "Our crawler identifies itself as TimepieceHunterBot and follows each website's robots.txt.",
+      "location": "https://timepiecehunter.com/about",
+      "read_on": "2026-12-29",
+      "method": "direct"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "terms_url": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices",
+  "allowed_fields": [
+    "reference",
+    "model",
+    "area",
+    "listings",
+    "sellers",
+    "amount",
+    "snapshot_on"
+  ],
+  "price_types": [
+    "asking"
+  ],
+  "coverage_limits": "Rolex seulement. Médianes de prix demandés par des marchands, calculées par l'éditeur : ni ventes conclues, ni état, boîte ou papiers pris en compte. Une référence n'y figure que si trois pays ont chacun au moins cinq annonces.",
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : Timepiece Hunter (timepiecehunter.com), Used Rolex Asking Prices by Country (CC BY 4.0)",
+  "refresh_interval_days": 7,
+  "last_verified_at": "2026-12-29",
+  "expires_at": null,
+  "notes": "Seuls les fichiers du jeu publié sous CC BY 4.0 sont lus. Les conditions du site interdisent de copier son catalogue : ses pages et ses fichiers quotidiens ne sont jamais lus par CADRAN. L'éditeur dit lire les sites publics d'environ 110 marchands ; il ne publie pas leurs accords. Aucune interdiction contraire n'a été trouvée. Retirer la source si l'une apparaît. Une édition par mois, un dossier par édition."
+}

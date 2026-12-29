@@ -1,10 +1,19 @@
 name: Actualisation quotidienne
 
 on:
+  # Un contrat modifié s'applique aussitôt, sans attendre ni tenter une collecte : ce qu'il n'autorise plus est
+  # effacé de la base, puis du site par « Publication du site ».
+  push:
+    branches: [main]
+    paths:
+      - "data/contracts/**"
   schedule:
     # 06 h 15 à Paris, été comme hiver. GitHub peut différer le départ en période de charge.
     - cron: "15 6 * * *"
       timezone: "Europe/Paris"
+    # Rattrapage. GitHub annonce qu'il peut aussi abandonner un départ : c'est arrivé le 29 décembre 2026.
+    # Une seconde lecture le même jour met à jour les relevés sans créer de doublon.
+    - cron: "47 10 * * *"
   workflow_dispatch:
     inputs:
       step:
@@ -17,9 +26,12 @@ on:
           - listings:mywatchprices
           - listings:galerie_des_montres
           - listings:mostexpensivewatches
+          - aggregates:timepiecehunter
           - listings:ebay
           - listings:partner_feed
           - analytics
+          # Éditions passées que l'éditeur publie encore : une fois, ou après la perte de l'historique.
+          - archive:mywatchprices
         default: toutes
 
 # actions: read sert uniquement à relire l'état laissé par l'exécution précédente.
@@ -41,7 +53,7 @@ env:
 jobs:
   pipeline:
     # La variable de dépôt CADRAN_SCHEDULE à « false » suspend la planification sans toucher au code.
-    if: github.event_name == 'workflow_dispatch' || vars.CADRAN_SCHEDULE != 'false'
+    if: github.event_name != 'schedule' || vars.CADRAN_SCHEDULE != 'false'
     runs-on: ubuntu-latest
     timeout-minutes: 25
     env:
@@ -60,6 +72,7 @@ jobs:
       - run: uv sync --locked --extra postgres
 
       - name: Tests avant toute collecte
+        if: github.event_name != 'push'
         env:
           CADRAN_DATABASE_URL: ""
         run: uv run --no-sync pytest -n auto
@@ -106,14 +119,25 @@ jobs:
         run: |
           only=()
           if [[ -n "$STEP" && "$STEP" != "toutes" ]]; then only=(--only "$STEP"); fi
-          uv run --no-sync cadran run "${only[@]}" --summary "$GITHUB_STEP_SUMMARY"
+          if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then only=(--only retention analytics); fi
+          if [[ "$STEP" == archive:* ]]; then
+            uv run --no-sync cadran backfill "${STEP#archive:}" --summary "$GITHUB_STEP_SUMMARY"
+          else
+            uv run --no-sync cadran run "${only[@]}" --summary "$GITHUB_STEP_SUMMARY"
+          fi
 
       - name: Seconde tentative, limitée aux étapes en échec
         if: steps.pipeline.outcome == 'failure'
         shell: bash
+        env:
+          STEP: ${{ inputs.step }}
         run: |
           sleep 120
-          uv run --no-sync cadran run --retry-failed --summary "$GITHUB_STEP_SUMMARY"
+          if [[ "$STEP" == archive:* ]]; then
+            uv run --no-sync cadran backfill "${STEP#archive:}" --summary "$GITHUB_STEP_SUMMARY"
+          else
+            uv run --no-sync cadran run --retry-failed --summary "$GITHUB_STEP_SUMMARY"
+          fi
 
       # La suite s'exécute aussi après un échec : l'état garde la trace des échecs consécutifs.
       - name: Exports publiables

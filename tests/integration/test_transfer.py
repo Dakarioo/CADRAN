@@ -14,7 +14,14 @@ from cadran.config.settings import Settings
 from cadran.contracts.models import SourceContract
 from cadran.contracts.registry import ContractRegistry
 from cadran.storage import backup, transfer
-from cadran.storage.database import MixedOriginError, connection_url, is_remote, migrate, open_database
+from cadran.storage.database import (
+    DatabaseAddressError,
+    MixedOriginError,
+    connection_url,
+    is_remote,
+    migrate,
+    open_database,
+)
 from cadran.storage.inspection import inspect_database
 from cadran.storage.schema import ListingObservationRow, ListingRow, PipelineRunRow, RunLockRow
 from cadran.storage.transfer import TransferError, TransferReport, to_markdown
@@ -254,8 +261,24 @@ def test_the_state_of_a_postgresql_database(settings: Settings) -> None:
         ("postgresql+psycopg://u:p@db.example.invalid/db", True, "require"),
         ("postgresql+psycopg://u:p@db.example.invalid/db?sslmode=disable", True, "require"),
         ("postgresql+psycopg://u:p@db.example.invalid/db?sslmode=verify-full", True, "verify-full"),
+        ("postgresql://u:p@ep-name.eu-central-1.aws.neon.tech/db?channel_binding=require", True, "require"),
+        ("postgres://u:p@aws-0-eu-central-1.pooler.supabase.com:5432/postgres", True, "require"),
     ],
 )
 def test_a_remote_server_is_only_reached_through_tls(url: str, remote: bool, mode: str | None) -> None:
     assert is_remote(url) is remote
     assert connection_url(url).query.get("sslmode") == mode
+    assert connection_url(url).drivername in ("sqlite", "postgresql+psycopg")
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "postgresql://u:secret@ep-name-pooler.eu-central-1.aws.neon.tech/db",
+        "postgresql://u:secret@aws-0-eu-central-1.pooler.supabase.com:6543/postgres",
+    ],
+)
+def test_a_transaction_pooler_is_refused_without_quoting_the_address(url: str) -> None:
+    with pytest.raises(DatabaseAddressError, match="direct address") as refusal:
+        connection_url(url)
+    assert "secret" not in str(refusal.value)

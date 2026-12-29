@@ -1,4 +1,7 @@
-# Extension du catalogue
+# Extension du catalogue, Phase 03
+
+> Rapport conservé dans son état du 28 décembre 2026. Suite et chiffres actuels :
+> [PHASE_05_CATALOG_EXPANSION.md](PHASE_05_CATALOG_EXPANSION.md).
 
 Audit de couverture des sources, références ajoutées, règles d'identification et comparaison entre sources. Chiffres
 mesurés le 28 décembre 2026 sur la base réelle. Preuves : [reports/phase_03](../../reports/phase_03/README.md).

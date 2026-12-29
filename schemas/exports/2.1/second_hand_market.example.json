@@ -1,0 +1,193 @@
+{
+  "schema_version": "2.1",
+  "name": "second_hand_market",
+  "data_origin": "synthetic",
+  "generated_at": "2026-01-15T05:15:00Z",
+  "data_as_of": "2026-01-12",
+  "status": "partial",
+  "perimeter": "3 références d'occasion de la dernière édition, dont 2 du catalogue vérifié",
+  "price_nature": {
+    "asking": "prix demandé par un vendeur"
+  },
+  "observations": 82,
+  "sources": [
+    {
+      "source_id": "timepiecehunter",
+      "provider": "Timepiece Hunter",
+      "license": "CC BY 4.0",
+      "attribution": "Source : Timepiece Hunter (timepiecehunter.com), Used Rolex Asking Prices by Country (CC BY 4.0)",
+      "terms_url": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices",
+      "coverage_limits": "Rolex seulement. Médianes de prix demandés par des marchands, calculées par l'éditeur : ni ventes conclues, ni état, boîte ou papiers pris en compte. Une référence n'y figure que si trois pays ont chacun au moins cinq annonces."
+    }
+  ],
+  "methodology": "Médianes calculées et publiées par la source, reprises sans modification. Montant en dollars de l'éditeur, converti en euros au taux de la Banque centrale européenne disponible le jour du relevé. Rapprochement avec le catalogue : même marque et même référence. Ces médianes n'entrent dans aucune statistique calculée par CADRAN.",
+  "restrictions": [
+    "timepiecehunter : Rolex seulement. Médianes de prix demandés par des marchands, calculées par l'éditeur : ni ventes conclues, ni état, boîte ou papiers pris en compte. Une référence n'y figure que si trois pays ont chacun au moins cinq annonces."
+  ],
+  "warning": "Prix demandés par des marchands, pas des ventes conclues : un vendeur peut accepter moins. La médiane est calculée par son éditeur sur des montres d'occasion dont l'état, la boîte et les papiers varient. Ce n'est pas une cote.",
+  "data": {
+    "editions": [
+      "2025-12-08",
+      "2026-01-12"
+    ],
+    "references": [
+      {
+        "source_id": "timepiecehunter",
+        "price_type": "asking",
+        "price_label": "médiane de prix demandés pour des montres d'occasion, calculée par son éditeur",
+        "watch_id": "rolex-124060",
+        "brand": "Rolex",
+        "model": "Submariner",
+        "reference": "124060",
+        "status": "partial",
+        "snapshot_on": "2026-01-12",
+        "currency": "USD",
+        "amount": 9000.0,
+        "amount_eur": null,
+        "fx_rate_date": "2025-06-10",
+        "listings_located": 22,
+        "areas": [
+          {
+            "area": "US",
+            "listings": 11,
+            "sellers": 4,
+            "amount": 8900.0,
+            "amount_eur": null,
+            "gap_ratio": -0.0111
+          },
+          {
+            "area": "DE",
+            "listings": 6,
+            "sellers": 2,
+            "amount": 9100.0,
+            "amount_eur": null,
+            "gap_ratio": 0.0111
+          },
+          {
+            "area": "FR",
+            "listings": 5,
+            "sellers": 2,
+            "amount": 9600.0,
+            "amount_eur": null,
+            "gap_ratio": 0.0667
+          }
+        ],
+        "history": [
+          {
+            "snapshot_on": "2026-01-12",
+            "amount": 9000.0,
+            "amount_eur": null
+          }
+        ]
+      },
+      {
+        "source_id": "timepiecehunter",
+        "price_type": "asking",
+        "price_label": "médiane de prix demandés pour des montres d'occasion, calculée par son éditeur",
+        "watch_id": "rolex-126610ln",
+        "brand": "Rolex",
+        "model": "Submariner",
+        "reference": "126610LN",
+        "status": "partial",
+        "snapshot_on": "2026-01-12",
+        "currency": "USD",
+        "amount": 10400.0,
+        "amount_eur": null,
+        "fx_rate_date": "2025-06-10",
+        "listings_located": 41,
+        "areas": [
+          {
+            "area": "US",
+            "listings": 22,
+            "sellers": 5,
+            "amount": 10300.0,
+            "amount_eur": null,
+            "gap_ratio": -0.0096
+          },
+          {
+            "area": "DE",
+            "listings": 12,
+            "sellers": 3,
+            "amount": 10500.0,
+            "amount_eur": null,
+            "gap_ratio": 0.0096
+          },
+          {
+            "area": "FR",
+            "listings": 7,
+            "sellers": 2,
+            "amount": 11200.0,
+            "amount_eur": null,
+            "gap_ratio": 0.0769
+          }
+        ],
+        "history": [
+          {
+            "snapshot_on": "2025-12-08",
+            "amount": 10000.0,
+            "amount_eur": null
+          },
+          {
+            "snapshot_on": "2026-01-12",
+            "amount": 10400.0,
+            "amount_eur": null
+          }
+        ]
+      },
+      {
+        "source_id": "timepiecehunter",
+        "price_type": "asking",
+        "price_label": "médiane de prix demandés pour des montres d'occasion, calculée par son éditeur",
+        "watch_id": null,
+        "brand": "Rolex",
+        "model": "Datejust",
+        "reference": "99990",
+        "status": "partial",
+        "snapshot_on": "2026-01-12",
+        "currency": "USD",
+        "amount": 5100.0,
+        "amount_eur": null,
+        "fx_rate_date": "2025-06-10",
+        "listings_located": 19,
+        "areas": [
+          {
+            "area": "US",
+            "listings": 9,
+            "sellers": 3,
+            "amount": 4900.0,
+            "amount_eur": null,
+            "gap_ratio": -0.0392
+          },
+          {
+            "area": "DE",
+            "listings": 5,
+            "sellers": 1,
+            "amount": 5100.0,
+            "amount_eur": null,
+            "gap_ratio": 0.0
+          },
+          {
+            "area": "FR",
+            "listings": 5,
+            "sellers": 2,
+            "amount": 5600.0,
+            "amount_eur": null,
+            "gap_ratio": 0.098
+          }
+        ],
+        "history": [
+          {
+            "snapshot_on": "2025-12-08",
+            "amount": 5000.0,
+            "amount_eur": null
+          },
+          {
+            "snapshot_on": "2026-01-12",
+            "amount": 5100.0,
+            "amount_eur": null
+          }
+        ]
+      }
+    ]
+  }
+}

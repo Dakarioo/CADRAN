@@ -6,7 +6,7 @@ import { Notice, Pending } from "../components/States";
 import { Stamp } from "../components/Brand";
 import { WatchPicker } from "../components/WatchPicker";
 import { watchName } from "../components/WatchRow";
-import { priceType } from "../data/labels";
+import { condition, priceType, SECOND_HAND } from "../data/labels";
 import { useResources } from "../data/store";
 import { featured } from "../features/catalogue";
 import {
@@ -202,7 +202,9 @@ function Comparison({
             >
               <th role="rowheader" scope="row">
                 {priceType(row.price_type)}
-                <small>{provider(row.source_id)}, neuf</small>
+                <small>
+                  {provider(row.source_id)}, {condition(row.price_type)}
+                </small>
               </th>
               {row.prices.map((price, i) => (
                 <td
@@ -249,8 +251,8 @@ function Comparison({
         )}
         {prices.length > 1 && (
           <p className="note">
-            Un prix conseillé et un prix affiché ne sont pas comparés d’une
-            montre à l’autre : ils ne mesurent pas la même chose.
+            Deux natures de prix ne sont pas comparées d’une montre à l’autre :
+            elles ne mesurent pas la même chose.
           </p>
         )}
       </section>
@@ -268,7 +270,7 @@ function Reading({
   provider: (id: string) => string;
 }) {
   const missing = watches.filter((_, i) => !row.prices[i]);
-  const label = `${priceType(row.price_type)}, ${provider(row.source_id)}`;
+  const label = `${priceType(row.price_type)}, ${provider(row.source_id)}, ${condition(row.price_type)}`;
   if (!row.gap)
     return (
       <Notice>
@@ -281,7 +283,7 @@ function Reading({
       <strong>{label}.</strong>{" "}
       {eur === 0
         ? "Les montres ont le même prix."
-        : `${watchName(highWatch)} coûte ${euros(eur)} de plus que ${watchName(lowWatch)}, soit ${percent(ratio, { signed: true })}.`}
+        : `${watchName(highWatch)} ${row.price_type === SECOND_HAND ? "est demandée" : "coûte"} ${euros(eur)} de plus que ${watchName(lowWatch)}, soit ${percent(ratio, { signed: true })}.`}
       {missing.length > 0 &&
         ` Sans ce prix : ${missing.map(watchName).join(", ")}.`}
     </p>

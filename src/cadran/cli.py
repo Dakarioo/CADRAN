@@ -3,6 +3,7 @@
 import argparse
 import contextlib
 import sys
+from datetime import datetime
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -19,7 +20,7 @@ from cadran.matching.evaluation import EvaluationError
 from cadran.pipelines.daily import STEPS, UnknownStepError
 from cadran.pipelines.fixtures import FixtureError
 from cadran.storage.backup import BackupError
-from cadran.storage.database import MigrationError, MixedOriginError
+from cadran.storage.database import DatabaseAddressError, MigrationError, MixedOriginError
 from cadran.storage.locks import RunInProgressError
 from cadran.storage.transfer import TransferError
 from cadran.utils.logging import configure_logging
@@ -32,6 +33,7 @@ EXPECTED_ERRORS = (
     BackupError,
     CatalogError,
     ContractError,
+    DatabaseAddressError,
     EvaluationError,
     FixtureError,
     ForbiddenUseError,
@@ -68,6 +70,7 @@ def build_parser() -> argparse.ArgumentParser:
     run.add_argument("--summary", type=Path, help="ajouter le rapport Markdown à ce fichier")
     backfill = command(top, "backfill", "backfill", "lire les éditions antérieures publiées par une source")
     backfill.add_argument("source")
+    backfill.add_argument("--summary", type=Path, help="ajouter le rapport Markdown à ce fichier")
 
     command(top, "sources", "sources", "afficher les sources, leurs permissions et leurs usages autorisés")
     entries = command(top, "catalog", "catalog", "vérifier le catalogue et mesurer sa complétude")
@@ -80,6 +83,16 @@ def build_parser() -> argparse.ArgumentParser:
     reliable = command(top, "reliability", "reliability", "indicateurs de fiabilité calculés sur l'historique")
     reliable.add_argument("--days", type=int, default=30, help="période étudiée")
     reliable.add_argument("--summary", type=Path, help="ajouter les indicateurs en Markdown à ce fichier")
+    watch = command(top, "watch", "watch", "bilan quotidien : exécutions, publication, site et contrats")
+    watch.add_argument("--runs", type=Path, required=True, help="collectes listées par gh run list")
+    watch.add_argument("--publications", type=Path, required=True, help="publications listées par gh run list")
+    watch.add_argument("--site", required=True, help="adresse du site publié")
+    watch.add_argument(
+        "--scheduled-since", type=datetime.fromisoformat, required=True, help="date de création de la planification"
+    )
+    watch.add_argument("--suspended", action="store_true", help="la planification est suspendue")
+    watch.add_argument("--reports", type=Path, help="dossier des rapports de la dernière collecte")
+    watch.add_argument("--summary", type=Path, help="ajouter le bilan Markdown à ce fichier")
     command(top, "stats", "stats", "afficher les dernières statistiques calculées")
     command(top, "export", "export", "écrire les exports JSON et CSV publiables")
     schemas = command(top, "export-schemas", "export_schemas", "écrire les schémas JSON des exports et leurs exemples")

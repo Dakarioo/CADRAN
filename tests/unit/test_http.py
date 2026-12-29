@@ -1,3 +1,5 @@
+import gzip
+
 import httpx
 import pytest
 
@@ -58,3 +60,15 @@ def test_spaces_out_the_requests(fetchers) -> None:
     http.get_json(URL)
     http.get_json(URL)
     assert fetchers.pauses == [1.0]
+
+
+def test_a_compressed_answer_is_read_and_an_oversized_one_is_refused(fetchers, monkeypatch) -> None:
+    body = gzip.compress(b'{"padding": "' + b"0" * 5000 + b'"}')
+    assert len(body) < 100
+    answers = [httpx.Response(200, headers={"Content-Encoding": "gzip"}, content=iter([body])) for _ in range(2)]
+    http = fetchers(*answers)
+    assert len(http.get_json(URL)["padding"]) == 5000
+    monkeypatch.setattr(base, "MAX_RESPONSE_BYTES", 1000)
+    with pytest.raises(base.MalformedResponseError, match="larger than"):
+        http.get_json(URL)
+    assert http.calls == 2  # an oversized answer is not asked for again

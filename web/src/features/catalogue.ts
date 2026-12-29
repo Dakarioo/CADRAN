@@ -1,12 +1,14 @@
+import { SECOND_HAND } from "../data/labels";
 import type { Price, Watch } from "../types/site";
 import { normalize, queryTokens } from "../utils/text";
 
 export const PAGE_SIZE = 24;
 
 export const PRICE_FILTERS = {
-  retail_list: "Prix conseillé",
-  retail_offer: "Prix affiché",
-  both: "Les deux prix",
+  retail_list: "Neuf, prix conseillé",
+  retail_offer: "Neuf, prix affiché",
+  both: "Neuf, les deux prix",
+  occasion: "Occasion, prix demandé",
   none: "Sans prix",
 } as const;
 export const DIAMETERS = {
@@ -77,12 +79,36 @@ export function writeFilters(filters: Filters): URLSearchParams {
   return params;
 }
 
-export const priceOf = (watch: Watch, type: string): Price | undefined =>
-  watch.prices.find((p) => p.price_type === type);
+/** What a line of the catalogue can show: the prices of the new watch, then the median of the pre-owned ones. */
+export type Reading = Pick<
+  Price,
+  "source_id" | "price_type" | "price_eur" | "observed_on" | "url"
+>;
+export function readingsOf({ prices, second_hand }: Watch): Reading[] {
+  if (second_hand === null || second_hand.amount_eur === null) return prices;
+  const { source_id, amount_eur, snapshot_on } = second_hand;
+  return [
+    ...prices,
+    {
+      source_id,
+      price_type: SECOND_HAND,
+      // Converted by CADRAN: cents would suggest a precision that the median does not have.
+      price_eur: Math.round(amount_eur),
+      observed_on: snapshot_on,
+      url: null,
+    },
+  ];
+}
+export const priceOf = (watch: Watch, type: string): Reading | undefined =>
+  readingsOf(watch).find((p) => p.price_type === type);
 
 /** Two natures of price are never ranked together: the sort follows the filter, or the list price. */
-export const sortedPriceType = (filters: Pick<Filters, "price">) =>
-  filters.price === "retail_offer" ? "retail_offer" : "retail_list";
+export const sortedPriceType = ({ price }: Pick<Filters, "price">) =>
+  price === "occasion"
+    ? SECOND_HAND
+    : price === "retail_offer"
+      ? price
+      : "retail_list";
 
 export function matches(watch: Watch, query: string): boolean {
   const fields = [
@@ -119,10 +145,10 @@ export function filterWatches(
           w.case_diameter_mm <= range.max)) &&
       (!price ||
         (price === "none"
-          ? !w.prices.length
+          ? !readingsOf(w).length
           : price === "both"
             ? Boolean(priceOf(w, "retail_list") && priceOf(w, "retail_offer"))
-            : Boolean(priceOf(w, price)))),
+            : Boolean(priceOf(w, sortedPriceType(filters))))),
   );
   if (sort === "marque") return kept.toSorted(byBrand);
   if (sort === "modele")

@@ -306,10 +306,14 @@ def test_the_files_written_today_follow_the_published_schema(
     assert list(validator.iter_errors(as_json(build(harness, contracts, catalog), name))) == []
 
 
-@pytest.mark.parametrize("model", EXPORTS, ids=NAMES)
-def test_a_file_published_earlier_stays_readable(model: type[Envelope]) -> None:
-    """The example is frozen: a field removed, renamed or made mandatory since would make this fail."""
-    name = model.model_fields["name"].default
-    example = model.model_validate_json((SCHEMAS / f"{name}.example.json").read_text(encoding="utf-8"))
+EXAMPLES = sorted(SCHEMAS.parent.glob("*/*.example.json"))
+
+
+@pytest.mark.parametrize("path", EXAMPLES, ids=lambda path: f"{path.parent.name}-{path.name.partition('.')[0]}")
+def test_a_file_published_earlier_stays_readable(path: Path) -> None:
+    """The examples are frozen: a field removed, renamed or made mandatory since would make this fail."""
+    model = {model.model_fields["name"].default: model for model in EXPORTS}[path.name.partition(".")[0]]
+    example = model.model_validate_json(path.read_text(encoding="utf-8"))
+    assert example.schema_version == path.parent.name
     assert example.data_origin is DataOrigin.SYNTHETIC
     assert example.schema_version.split(".")[0] == SCHEMA_VERSION.split(".")[0]

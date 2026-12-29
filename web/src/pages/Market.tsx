@@ -1,6 +1,7 @@
 import { Link, useSearchParams } from "react-router";
 import { TextLink } from "../components/Links";
 import { Stamp } from "../components/Brand";
+import { AreasFigure, inEuros } from "../components/SecondHand";
 import { Notice, Pending } from "../components/States";
 import { Figure, Table } from "../charts/Figure";
 import { Histogram } from "../charts/Histogram";
@@ -8,9 +9,15 @@ import { Intervals } from "../charts/Intervals";
 import { Pairs } from "../charts/Pairs";
 import { Shares } from "../charts/Shares";
 import { TimeSeries } from "../charts/TimeSeries";
-import { group, isNewWatchPrice, priceType, typeset } from "../data/labels";
+import {
+  group,
+  isNewWatchPrice,
+  priceType,
+  SECOND_HAND,
+  typeset,
+} from "../data/labels";
 import { useResources } from "../data/store";
-import { brandsOf } from "../features/catalogue";
+import { brandsOf, readingsOf } from "../features/catalogue";
 import {
   isMedianSeriesReadable,
   MIN_HISTORY_DAYS,
@@ -113,7 +120,13 @@ export default function Market() {
           Aucune source n’autorise aujourd’hui la publication de statistiques.
         </Notice>
       )}
-      <Between {...{ comparison, coverage, watches, manifest, provider }} />
+      {manifest.second_hand && (
+        <PreOwned {...{ params, change, manifest, provider }} />
+      )}
+      <Between
+        {...{ comparison, coverage, watches, manifest, provider }}
+        first={manifest.second_hand ? 5 : 4}
+      />
     </div>
   );
 }
@@ -522,6 +535,125 @@ function Evolution({
   );
 }
 
+/** Medians that a third party publishes on pre-owned watches. They enter no statistic of the other sections. */
+function PreOwned({
+  params,
+  change,
+  manifest,
+  provider,
+}: {
+  params: URLSearchParams;
+  change: (values: Record<string, string>) => void;
+  manifest: Manifest;
+  provider: (id: string) => string;
+}) {
+  const resource = useResources(["exports/second_hand_market"]);
+  if (resource.state !== "ready")
+    return (
+      <Notice kind={resource.state === "error" ? "warning" : "waiting"}>
+        {resource.state === "error"
+          ? "Les prix demandés d’occasion n’ont pas pu être lus."
+          : "Lecture des prix demandés d’occasion."}
+      </Notice>
+    );
+  const [{ data, warning }] = resource.data;
+  const ranked = data.references.toSorted(
+    (a, b) => b.listings_located - a.listings_located,
+  );
+  const chosen =
+    ranked.find((r) => r.reference === params.get("occasion")) ?? ranked[0]!;
+  const models = [...new Set(ranked.map((r) => r.model))].toSorted((a, b) =>
+    a.localeCompare(b, "fr"),
+  );
+  const expanded = params.get("references") === "toutes";
+  const shown = expanded
+    ? ranked
+    : ranked.filter((r, i) => i < VISIBLE || r === chosen);
+  const { second_hand } = manifest;
+  return (
+    <section aria-labelledby="occasion">
+      <h2 id="occasion" className="part">
+        L’occasion, par ses prix demandés
+      </h2>
+      <p className="intro">
+        {plural(ranked.length, "référence")} {second_hand!.brands.join(", ")},
+        dont {plural(ranked.filter((r) => r.watch_id).length, "vérifiée")} par
+        CADRAN. {provider(chosen.source_id)} calcule ces médianes à partir des
+        annonces de marchands ; elles sont reprises sans modification.
+      </p>
+      <Notice kind="warning">{typeset(warning)}</Notice>
+      <div className="filters slim">
+        <label>
+          Référence d’occasion
+          <select
+            value={chosen.reference}
+            onChange={(e) => change({ occasion: e.target.value })}
+          >
+            {models.map((model) => (
+              <optgroup key={model} label={model}>
+                {ranked
+                  .filter((r) => r.model === model)
+                  .toSorted((a, b) => a.reference.localeCompare(b.reference))
+                  .map((r) => (
+                    <option key={r.reference} value={r.reference}>
+                      {r.reference}
+                    </option>
+                  ))}
+              </optgroup>
+            ))}
+          </select>
+        </label>
+      </div>
+      <div className="pair">
+        <AreasFigure
+          median={chosen}
+          figure={4}
+          provider={provider(chosen.source_id)}
+        />
+        <div>
+          <Table
+            caption="Médianes des prix demandés, tous pays, en euros"
+            head={["Référence", "Modèle", "Annonces", "Pays", "Médiane"]}
+          >
+            {shown.map((r) => (
+              <tr
+                key={r.reference}
+                className={r === chosen ? "current" : undefined}
+              >
+                <th scope="row">
+                  {r.watch_id ? (
+                    <Link to={`/montres/${r.watch_id}`}>{r.reference}</Link>
+                  ) : (
+                    r.reference
+                  )}
+                </th>
+                <td>{r.model}</td>
+                <td>{number(r.listings_located)}</td>
+                <td>{number(r.areas.length)}</td>
+                <td>{inEuros(r, r.currency)}</td>
+              </tr>
+            ))}
+          </Table>
+          {ranked.length > VISIBLE && (
+            <button
+              type="button"
+              className="inline"
+              onClick={() => change({ references: expanded ? "" : "toutes" })}
+            >
+              {expanded
+                ? `Limiter aux ${VISIBLE} références les plus proposées`
+                : `Afficher les ${ranked.length} références`}
+            </button>
+          )}
+          <p className="note">
+            Une référence avec un lien a une fiche dans le catalogue vérifié.
+          </p>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 const share = (value: number | undefined) =>
   value === undefined ? "–" : percent(value, { decimals: 0 });
 
@@ -537,12 +669,15 @@ function Between({
   watches,
   manifest,
   provider,
+  first,
 }: {
   comparison: PriceComparison;
   coverage: SourceCoverage;
   watches: Watch[];
   manifest: Manifest;
   provider: (id: string) => string;
+  /** Number of the first figure. */
+  first: number;
 }) {
   const { references, pairs: summaries } = comparison.data;
   const pairs = references.flatMap((r) => {
@@ -568,6 +703,13 @@ function Between({
     .filter(([count]) => count > 0)
     .map(([count, label]) => `${label} (${count})`);
   const median = summaries[0]?.median_gap_ratio;
+  // Brands whose only readings are medians of pre-owned watches.
+  const preOwnedOnly = brandsOf(watches).filter((name) => {
+    const types = watches
+      .filter((w) => w.brand === name)
+      .flatMap((w) => readingsOf(w).map((r) => r.price_type));
+    return types.length > 0 && types.every((type) => type === SECOND_HAND);
+  });
   return (
     <section aria-labelledby="entre">
       <h2 id="entre" className="part">
@@ -575,10 +717,10 @@ function Between({
       </h2>
       <div className="pair">
         <Figure
-          number={4}
+          number={first}
           topic="Montres neuves, en euros"
           title={`${plural(pairs.length, "référence comparable", "références comparables")}`}
-          source={`Sources : ${(summaries[0]?.sources ?? []).map(provider).join(" et ")}, relevé du ${date(comparison.data_as_of!)}.`}
+          source={`${summaries[0] ? `Sources : ${summaries[0].sources.map(provider).join(" et ")}` : "Catalogue CADRAN"}, relevé du ${date(comparison.data_as_of ?? manifest.data_as_of)}.`}
           note={
             refused.length > 0
               ? `${plural(refused.length, "autre paire écartée", "autres paires écartées")} : ${reasons.join(", ")}.`
@@ -603,11 +745,11 @@ function Between({
           )}
         </Figure>
         <Figure
-          number={5}
+          number={first + 1}
           topic="Catalogue vérifié"
           title="Quelles marques ont un prix&#8239;?"
           source={`Catalogue CADRAN, ${plural(watches.length, "référence vérifiée", "références vérifiées")}, relevé du ${date(manifest.data_as_of)}.`}
-          note="Une référence sans prix reste au catalogue : aucune source autorisée ne la couvre."
+          note={`Une référence sans prix reste au catalogue : aucune source autorisée ne la couvre.${preOwnedOnly.length ? ` Occasion seulement : ${preOwnedOnly.join(", ")}.` : ""}`}
         >
           <Shares
             label="Marque"
@@ -618,7 +760,7 @@ function Between({
                 return {
                   name,
                   total: own.length,
-                  filled: own.filter((w) => w.prices.length).length,
+                  filled: own.filter((w) => readingsOf(w).length).length,
                 };
               })
               .toSorted((a, b) => b.total - a.total)}

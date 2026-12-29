@@ -8,6 +8,8 @@ export const MIN_HISTORY_DAYS = 30;
 export const MIN_MEDIAN_DATES = 5;
 /** Older points are weekly: beyond this gap, surveys are missing and the line is interrupted. */
 export const MAX_GAP_DAYS = 10;
+/** Same rule for a source that publishes once a month. */
+export const MONTHLY_GAP_DAYS = 45;
 
 export interface Point {
   day: string;

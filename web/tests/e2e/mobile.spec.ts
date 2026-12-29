@@ -18,8 +18,20 @@ test("9. menu mobile", async ({ page }) => {
   await expect(menu).toBeHidden();
 });
 
+test("les résultats passent avant les filtres", async ({ page }) => {
+  await page.goto("explorer");
+  await interactive(page);
+  await expect(page.locator(".card").first()).toBeInViewport();
+  await page.getByRole("button", { name: "Filtres et tri" }).tap();
+  await page.getByRole("combobox", { name: "Marque" }).selectOption("Seiko");
+  await expect(
+    page.getByRole("button", { name: "Filtres et tri (1)" }),
+  ).toBeVisible();
+  await expect(page).toHaveURL(/marque=Seiko$/);
+});
+
 test("chercher et comparer au doigt", async ({ page }) => {
-  await page.goto("explorer?prix=retail_list");
+  await page.goto("explorer");
   await interactive(page);
   const buttons = page.getByRole("button", { name: /^Comparer / });
   await buttons.nth(0).tap();

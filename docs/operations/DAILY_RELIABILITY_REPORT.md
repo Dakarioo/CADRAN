@@ -1,4 +1,7 @@
-# Fiabilité de l'actualisation quotidienne
+# Fiabilité de l'actualisation quotidienne, Phase 03
+
+> Constats de la Phase 03. Suite, alertes et retrait d'une source :
+> [PHASE_05_DAILY_RELIABILITY.md](PHASE_05_DAILY_RELIABILITY.md).
 
 Ce que les exécutions prouvent, ce qu'elles ne prouvent pas, et comment un défaut serait repéré. Fonctionnement du
 workflow : [DAILY_AUTOMATION.md](DAILY_AUTOMATION.md). États et alertes : [MONITORING.md](MONITORING.md).

@@ -4,6 +4,13 @@ export function axisStep(max: number): number {
   return Math.ceil(max / (unit * 10)) * unit * 2.5;
 }
 
+const BOUNDS = [0.05, 0.1, 0.2, 0.4, 0.6, 1];
+/** Half-width of an axis centred on zero: a round percentage, whose half is round too. */
+export function gapBound(gaps: readonly number[]): number {
+  const max = Math.max(...gaps.map(Math.abs));
+  return BOUNDS.find((b) => b >= max) ?? Math.ceil(max);
+}
+
 export interface Bin {
   from: number;
   to: number;

@@ -14,6 +14,8 @@ erDiagram
     pipeline_runs |o--o{ price_statistics : calcule
     sources ||--o{ listings : publie
     sources ||--o{ exchange_rates : publie
+    sources ||--o{ published_medians : publie
+    pipeline_runs ||--o{ published_medians : enregistre
     watches |o--o{ listings : identifie
     listings ||--o{ listing_observations : "observée un jour"
     pipeline_runs ||--o{ listing_observations : produit
@@ -93,6 +95,17 @@ erDiagram
         datetime published_at
         json files
     }
+    published_medians {
+        int id PK
+        int source_id FK
+        date snapshot_on
+        text brand
+        text reference_key
+        text area
+        text price_type
+        numeric amount
+        numeric amount_eur
+    }
     exchange_rates {
         int id PK
         int source_id FK
@@ -126,6 +139,7 @@ erDiagram
 | `listings` | `source_id`, `external_id` | Une annonce revue plusieurs jours reste une seule ligne |
 | `listing_observations` | `listing_id`, `observed_on` | Une observation par jour ; une relance le même jour la met à jour |
 | `exchange_rates` | `source_id`, `currency`, `rate_date` | Un taux corrigé par la BCE remplace l'ancien |
+| `published_medians` | `source_id`, `snapshot_on`, `brand`, `reference_key`, `area` | Une édition relue ne crée aucun doublon ; une valeur différente est signalée, pas écrasée |
 | `price_statistics` | `as_of`, `source_id`, `price_type`, `scope_type`, `scope_key` | Un calcul refait le même jour remplace le précédent |
 
 Le jour d'observation est le jour UTC. `run_locks` contient au plus une ligne, le temps d'une exécution : ce n'est pas une

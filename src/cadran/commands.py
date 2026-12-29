@@ -11,6 +11,7 @@ from collections.abc import Iterator
 from contextlib import contextmanager
 from functools import partial
 from pathlib import Path
+from typing import Any
 
 import httpx
 from sqlalchemy import func, select
@@ -33,12 +34,15 @@ from cadran.models import DataOrigin, PriceType
 from cadran.monitoring.health import State, measure_health, to_markdown
 from cadran.monitoring.reliability import measure_reliability
 from cadran.monitoring.reliability import to_markdown as reliability_markdown
+from cadran.monitoring.surveillance import EXECUTIONS, Site, assess
+from cadran.monitoring.surveillance import to_markdown as surveillance_markdown
 from cadran.pipelines.daily import DailyPipeline
 from cadran.pipelines.fixtures import fixture_settings, fixture_transport, load_manifest
 from cadran.pipelines.report import price_statement, write_report
 from cadran.pipelines.report import to_markdown as run_markdown
 from cadran.pipelines.results import RunReport, RunStatus
 from cadran.quality.freshness import measure_freshness
+from cadran.spreadsheet import inert
 from cadran.storage import backup
 from cadran.storage.database import current_revision, head_revision, migrate, open_database
 from cadran.storage.inspection import inspect_database
@@ -97,7 +101,7 @@ def run(settings: Settings, arguments: Namespace) -> int:
 def backfill(settings: Settings, arguments: Namespace) -> int:
     with _pipeline(settings) as (pipeline, effective):
         report = pipeline.backfill(arguments.source)
-    return _show_report(report, effective, None)
+    return _show_report(report, effective, arguments.summary)
 
 
 def _show_report(report: RunReport, settings: Settings, summary: Path | None) -> int:
@@ -227,6 +231,42 @@ def reliability(settings: Settings, arguments: Namespace) -> int:
     return EXIT_OK
 
 
+def watch(settings: Settings, arguments: Namespace) -> int:
+    """Non-zero when a person must act: a failed workflow is what makes GitHub write to its owner."""
+    reports = sorted(arguments.reports.glob("**/2*Z-*.json")) if arguments.reports else []
+    with httpx.Client(headers={"User-Agent": settings.user_agent}, timeout=settings.http_timeout_s) as client:
+        site = _read_site(client, arguments.site)
+    assessment = assess(
+        daily=EXECUTIONS.validate_json(arguments.runs.read_bytes()),
+        publications=EXECUTIONS.validate_json(arguments.publications.read_bytes()),
+        site=site,
+        contracts=load_contracts(settings.contracts_dir),
+        now=utc_now(),
+        scheduled_since=arguments.scheduled_since,
+        is_suspended=arguments.suspended,
+        last_report=RunReport.model_validate_json(reports[-1].read_bytes()) if reports else None,
+    )
+    text = surveillance_markdown(assessment)
+    print(text)
+    if arguments.summary:
+        _append(arguments.summary, text)
+    return EXIT_FAILED if assessment.alerts else EXIT_OK
+
+
+def _read_site(client: httpx.Client, address: str) -> Site:
+    def read(path: str) -> Any:
+        return client.get(f"{address.rstrip('/')}/data/{path}.json").raise_for_status().json()
+
+    try:
+        return Site(
+            manifest=read("manifest"),
+            pipeline_status=read("exports/pipeline_status")["data"],
+            data_freshness=read("exports/data_freshness")["data"],
+        )
+    except (httpx.HTTPError, ValueError, KeyError) as error:
+        return Site(error=type(error).__name__)
+
+
 def stats(settings: Settings, _arguments: Namespace) -> int:
     latest = select(func.max(PriceStatisticRow.as_of)).scalar_subquery()
     with _session(settings) as session:
@@ -267,7 +307,7 @@ def export(settings: Settings, _arguments: Namespace) -> int:
         )
         checksums = write_exports(session, exports, settings.exports_dir, now)
     for name, envelope in exports.items():
-        print(f"{name:<18}{envelope.status.value:<19}données au {envelope.data_as_of or 'aucune'}")
+        print(f"{name:<20}{envelope.status.value:<19}données au {envelope.data_as_of or 'aucune'}")
     print(f"{len(checksums)} fichiers écrits dans {settings.exports_dir}")
     return EXIT_OK
 
@@ -456,6 +496,13 @@ def backup_run(settings: Settings, arguments: Namespace) -> int:
         print(f"Restauration essayée : {sum(report.rows.values())} lignes relues")
     else:
         print("Restauration à essayer dans une base vide : cadran backup restore")
+    second = settings.backup_copy_dir
+    if second is None:
+        print("Copie unique, sur ce seul disque : CADRAN_BACKUP_COPY_DIR indique un second emplacement")
+        return backup_prune(settings, arguments)
+    copy = backup.copy_backup(path, second, pg_bin=settings.pg_bin_dir, passphrase=_passphrase(settings))
+    print(f"Seconde copie relue : {copy.name}")
+    backup.prune_backups(second, utc_now().date())
     return backup_prune(settings, arguments)
 
 
@@ -500,7 +547,7 @@ def sample(settings: Settings, arguments: Namespace) -> int:
     with arguments.output.open("w", encoding="utf-8-sig", newline="") as stream:
         writer = csv.DictWriter(stream, evaluation.SAMPLE_COLUMNS)
         writer.writeheader()
-        writer.writerows(rows)
+        writer.writerows({column: inert(value) for column, value in row.items()} for row in rows)
     print(f"{len(rows)} annonces à annoter dans {arguments.output}")
     if len(rows) < arguments.size:
         print(f"Attention : {arguments.size} annonces demandées, la base n'en contient pas davantage.")

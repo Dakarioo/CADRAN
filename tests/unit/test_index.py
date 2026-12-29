@@ -62,6 +62,8 @@ def test_a_short_absence_is_bridged_and_a_long_one_leaves_the_panel() -> None:
     [
         ([], "aucun prix"),
         (panel(count=10), "10 références suivies"),
+        (panel(count=1), "1 référence suivie de bout en bout sur 30"),
+        ([point for point in panel() if point.day == START], "0 jour d'historique"),
         ([point for point in panel() if point.day < START + timedelta(weeks=3)], "3 dates hebdomadaires"),
         ([point for point in panel() if point.day < START + timedelta(weeks=8)], "49 jours d'historique"),
     ],

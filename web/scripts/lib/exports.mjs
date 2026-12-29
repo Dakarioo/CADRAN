@@ -1,5 +1,5 @@
 // Reads one set of public exports and refuses it unless it can be shown as it is.
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Ajv2020 } from "ajv/dist/2020.js";
@@ -15,22 +15,34 @@ export const EXPORT_NAMES = [
   "source_coverage",
   "data_freshness",
   "pipeline_status",
+  "second_hand_market",
 ];
 export const CSV_NAMES = ["brands_summary", "reference_prices"];
 /** The site knows this major version only: another one may have renamed or removed a field. */
 export const SCHEMA_MAJOR = "2";
-const SCHEMA_DIRECTORY = join(REPOSITORY, "schemas/exports/2.0");
+const SCHEMAS = join(REPOSITORY, "schemas/exports");
+/** Minor versions known here, oldest first. The site online may still be written in an older one. */
+const VERSIONS = readdirSync(SCHEMAS)
+  .filter((v) => v.startsWith(`${SCHEMA_MAJOR}.`))
+  .toSorted((a, b) => Number(a.split(".")[1]) - Number(b.split(".")[1]));
+export const SCHEMA_DIRECTORY = join(SCHEMAS, VERSIONS.at(-1));
 
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 
 const ajv = new Ajv2020({ allErrors: true, strict: false });
 addFormats.default(ajv);
-const validators = Object.fromEntries(
-  EXPORT_NAMES.map((name) => [
-    name,
-    ajv.compile(readJson(join(SCHEMA_DIRECTORY, `${name}.schema.json`))),
-  ]),
-);
+const schemaPath = (version, name) =>
+  join(SCHEMAS, version, `${name}.schema.json`);
+const validators = new Map();
+/** Schema of the version the file declares; the most recent one for a later minor version. */
+function validatorOf(name, declared) {
+  const version = VERSIONS.includes(declared) ? declared : VERSIONS.at(-1);
+  const key = `${version}/${name}`;
+  if (!existsSync(schemaPath(version, name))) return undefined;
+  if (!validators.has(key))
+    validators.set(key, ajv.compile(readJson(schemaPath(version, name))));
+  return validators.get(key);
+}
 
 export function readContract(sourceId) {
   if (!/^[a-z0-9_]+$/.test(sourceId))
@@ -54,7 +66,9 @@ export function checkEnvelope(name, document) {
     );
   if (document.name !== name)
     throw new Error(`${name} : le fichier contient « ${document.name} »`);
-  const validate = validators[name];
+  const validate = validatorOf(name, String(document.schema_version));
+  if (!validate)
+    throw new Error(`${name} : inconnu en version ${document.schema_version}`);
   if (!validate(document))
     throw new Error(
       `${name} : ${validate.errors
@@ -82,15 +96,32 @@ export function checkContract(source, uses, now, contract) {
     throw new Error(`${source.source_id} : ${reasons.join(", ")}`);
 }
 
-/** Country and founding year of the brands. The site shows neither, and no price depends on them. */
-const OPTIONAL_SOURCES = new Set(["wikidata"]);
+/**
+ * Wikidata: country and founding year of the brands, that the site does not show. Timepiece Hunter: a monthly
+ * file, already stored and dated by its edition. A failed reading of either changes no price of the day.
+ */
+const OPTIONAL_SOURCES = new Set(["wikidata", "timepiecehunter"]);
 
-/** Sources of prices or exchange rates whose last collection failed. */
+/** Sources of daily prices or exchange rates whose last collection failed. */
 export const failedSources = (status) =>
   status.data.sources
     .filter((s) => s.consecutive_failures > 0)
     .map((s) => s.source_id)
     .filter((id) => !OPTIONAL_SOURCES.has(id));
+
+const observationsOf = (documents) =>
+  new Map(
+    documents.data_freshness.data.map((s) => [s.source_id, s.observations]),
+  );
+/** Sources whose stored observations are clearly fewer than those already published. */
+export function lostHistory(published, candidate) {
+  const after = observationsOf(candidate);
+  return [...observationsOf(published)]
+    .filter(([id, before]) => (after.get(id) ?? 0) < before * 0.9)
+    .map(
+      ([id, before]) => `${id} (${after.get(id) ?? 0} au lieu de ${before})`,
+    );
+}
 
 /** Every export of a directory, checked. */
 export function loadExports(
@@ -99,11 +130,18 @@ export function loadExports(
   contractOf = readContract,
 ) {
   const documents = {};
+  const version = String(
+    readJson(join(directory, `${EXPORT_NAMES[0]}.json`)).schema_version,
+  );
   for (const name of EXPORT_NAMES) {
+    // An export added since that version is absent, and the pages say nothing about it.
+    if (VERSIONS.includes(version) && !existsSync(schemaPath(version, name)))
+      continue;
     documents[name] = readJson(join(directory, `${name}.json`));
     checkEnvelope(name, documents[name]);
   }
-  const moments = new Set(EXPORT_NAMES.map((n) => documents[n].generated_at));
+  const all = Object.values(documents);
+  const moments = new Set(all.map((d) => d.generated_at));
   if (moments.size !== 1)
     throw new Error("les fichiers viennent de plusieurs calculs");
   const prices = [
@@ -114,15 +152,17 @@ export function loadExports(
   for (const { url } of prices)
     if (url !== null && !url.startsWith("https://"))
       throw new Error(`adresse refusée : ${url}`);
-  const displayed = new Set(prices.map((p) => p.source_id));
+  const medians = documents.second_hand_market?.data.references ?? [];
+  const displayed = new Set([...prices, ...medians].map((p) => p.source_id));
+  // Every declaration counts: two files may not give two licences to one source.
   const sources = new Map(
-    EXPORT_NAMES.flatMap((n) => documents[n].sources).map((s) => [
-      s.source_id,
-      s,
-    ]),
+    all
+      .flatMap((d) => d.sources)
+      .map((s) => [`${s.source_id} ${s.license}`, s]),
   );
+  const declared = new Set([...sources.values()].map((s) => s.source_id));
   for (const id of displayed)
-    if (!sources.has(id)) throw new Error(`${id} : prix sans source déclarée`);
+    if (!declared.has(id)) throw new Error(`${id} : prix sans source déclarée`);
   for (const source of sources.values())
     checkContract(
       source,

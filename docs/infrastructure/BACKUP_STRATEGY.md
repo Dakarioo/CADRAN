@@ -67,7 +67,7 @@ il contient des nombres de lignes et des noms de sources, aucun prix.
 | Emplacement | Autorisé | Condition |
 |---|---|---|
 | Même disque que la base | Oui, insuffisant seul | Ne protège pas d'une panne |
-| Disque externe ou espace privé | **Conseillé** | Chiffrement ; `CADRAN_BACKUPS_DIR` pointe vers ce dossier |
+| Disque externe ou espace privé | **Conseillé** | Chiffrement ; `CADRAN_BACKUP_COPY_DIR` y dépose une seconde copie, relue après écriture : [PHASE_05_BACKUP_PLAN.md](PHASE_05_BACKUP_PLAN.md) |
 | Autre serveur PostgreSQL | Oui | Base vide, connexion chiffrée |
 | Artefact GitHub de ce dépôt public | **Non** pour une base privée | Téléchargeable par tout utilisateur connecté, même chiffrée |
 | Dépôt Git | **Jamais** | `data/backups/` est ignoré par Git |

@@ -8,7 +8,7 @@ import { Intervals } from "../charts/Intervals";
 import { useResources } from "../data/store";
 import { brandsOf, featured, priceOf } from "../features/catalogue";
 import { groupings, isAuction, scopes } from "../features/market";
-import { date, euros, number } from "../utils/format";
+import { date, euros, number, plural } from "../utils/format";
 
 const STEPS = [
   [
@@ -44,12 +44,17 @@ export default function Home() {
   const [manifest, { watches }, market, brands] = resource.data;
   const { totals } = market.data;
   const all = scopes(market);
-  const list = all.find((s) => s.price_type === "retail_list");
+  // List prices first. Without them, the prices shown by a dealer.
+  const list =
+    all.find((s) => s.price_type === "retail_list") ??
+    all.find((s) => s.price_type === "retail_offer");
   const auctions = all.filter((s) => isAuction(s.price_type));
   const auctionCount = auctions.reduce(
     (sum, s) => sum + s.statistic.listings,
     0,
   );
+  const sources =
+    new Set(all.map((s) => s.source_id)).size + (manifest.second_hand ? 1 : 0);
   const priced = watches.filter((w) => w.prices.length).length;
   const chosen = featured(watches);
   const example = chosen.find(
@@ -81,12 +86,12 @@ export default function Home() {
             <Figure
               number={1}
               topic="Distribution en euros"
-              title="Que disent les prix conseillés des montres neuves&#8239;?"
-              source={`Source : ${provider(list.source_id)}, relevé du ${date(list.statistic.last_observed_on ?? market.data_as_of!)}. Les six marques les plus représentées.`}
+              title={`Que disent les prix ${list.price_type === "retail_list" ? "conseillés" : "affichés"} des montres neuves ?`}
+              source={`Source : ${provider(list.source_id)}, relevé du ${date(list.statistic.last_observed_on ?? manifest.data_as_of)}. Les six marques les plus représentées.`}
             >
               <p>
                 Sur {number(list.statistic.listings)} montres, la moitié des
-                tarifs se situe entre {euros(list.statistic.q1_eur)} et{" "}
+                prix se situe entre {euros(list.statistic.q1_eur)} et{" "}
                 {euros(list.statistic.q3_eur)}.
               </p>
               <Intervals
@@ -104,9 +109,9 @@ export default function Home() {
         <div className="deck">
           <h2 id="donnees">Le marché en données</h2>
           <p>
-            Trois sources ouvertes, dont aucune ne couvre tout le marché. Une
-            référence désigne un modèle précis, un prix se rattache à une montre
-            dans une source.
+            {plural(sources, "source ouverte", "sources ouvertes")}, dont aucune
+            ne couvre tout le marché. Une référence désigne un modèle précis, un
+            prix se rattache à une montre dans une source.
           </p>
         </div>
         <dl className="counts">
@@ -123,7 +128,7 @@ export default function Home() {
             <dd>{number(totals.priced_watches)}</dd>
           </div>
           <div>
-            <dt>Références vérifiées, dont {number(priced)} avec prix</dt>
+            <dt>Références vérifiées, dont {number(priced)} avec prix neuf</dt>
             <dd>{number(watches.length)}</dd>
           </div>
         </dl>
@@ -184,15 +189,18 @@ export default function Home() {
               Résultat d’une vente publique. Les frais de l’acheteur sont
               compris, ou parfois non précisés.
             </p>
-            <p className="example">
-              <strong>{number(auctionCount)} résultats</strong> d’au moins 250
-              000 dollars
-            </p>
+            {auctionCount > 0 && (
+              <p className="example">
+                <strong>{number(auctionCount)} résultats</strong> d’au moins 250
+                000 dollars
+              </p>
+            )}
           </article>
         </div>
         <p className="note">
-          CADRAN ne publie aucune cote d’occasion : aucune source autorisée ne
-          couvre aujourd’hui ce marché.{" "}
+          {manifest.second_hand
+            ? `Occasion : CADRAN reprend la médiane des prix demandés pour ${plural(manifest.second_hand.references, "référence")} ${manifest.second_hand.brands.join(", ")}, calculée par ${provider(manifest.second_hand.source_id)}. Ce n’est pas une cote, et aucune source autorisée ne couvre les autres marques.`
+            : "CADRAN ne publie aucune cote d’occasion : aucune source autorisée ne couvre aujourd’hui ce marché."}{" "}
           <Link to="/methodologie#limites">
             Ce que CADRAN ne mesure pas encore
           </Link>

@@ -17,7 +17,7 @@ import {
 } from "./exports.mjs";
 
 /** Shape of catalogue.json, montres/*.json and manifest.json. Same rule as the exports: major = breaking. */
-export const SITE_SCHEMA = "1.0";
+export const SITE_SCHEMA = "1.1";
 
 const FACTS = [
   "movement_type",
@@ -27,8 +27,21 @@ const FACTS = [
   "release_year",
 ];
 
+/** Medians of pre-owned watches by reference of the catalogue. They stay apart from the prices. */
+const mediansOf = (documents) =>
+  new Map(
+    (documents.second_hand_market?.data.references ?? [])
+      .filter((r) => r.watch_id !== null)
+      .map((r) => [r.watch_id, r]),
+  );
+
 /** The export says which references exist and what they cost; the catalogue adds what the maker publishes. */
-export function joinCatalogue(references, catalogue, warn = console.warn) {
+export function joinCatalogue(
+  references,
+  catalogue,
+  medians = new Map(),
+  warn = console.warn,
+) {
   const known = new Map(catalogue.map((w) => [w.watch_id, w]));
   return references.flatMap(
     ({ watch_id, brand, collection, model, reference, prices }) => {
@@ -52,14 +65,29 @@ export function joinCatalogue(references, catalogue, warn = console.warn) {
           reference,
           ...Object.fromEntries(FACTS.map((key) => [key, entry[key] ?? null])),
           prices: prices.map(({ price_label: _, ...price }) => price),
+          second_hand: summary(medians.get(watch_id)),
         },
       ];
     },
   );
 }
 
+const summary = (median) =>
+  median
+    ? {
+        source_id: median.source_id,
+        snapshot_on: median.snapshot_on,
+        currency: median.currency,
+        amount: median.amount,
+        amount_eur: median.amount_eur,
+        listings: median.listings_located,
+        countries: median.areas.length,
+      }
+    : null;
+
 export function watchFiles(watches, catalogue, documents) {
   const known = new Map(catalogue.map((w) => [w.watch_id, w]));
+  const medians = mediansOf(documents);
   return watches.map((watch) => {
     const entry = known.get(watch.watch_id);
     return {
@@ -70,6 +98,7 @@ export function watchFiles(watches, catalogue, documents) {
       history: documents.price_history.data.references
         .filter((s) => s.watch_id === watch.watch_id)
         .map(({ watch_id: _, ...series }) => series),
+      second_hand_market: medians.get(watch.watch_id) ?? null,
       comparison:
         documents.price_comparison.data.references
           .filter(
@@ -99,15 +128,20 @@ export function writeSiteData(output, chosen, { now, commit }) {
   const candidates = JSON.parse(
     readFileSync(join(REPOSITORY, "data/catalog/candidates.json"), "utf8"),
   );
-  const watches = joinCatalogue(documents.reference_prices.data, catalogue);
+  const watches = joinCatalogue(
+    documents.reference_prices.data,
+    catalogue,
+    mediansOf(documents),
+  );
   rmSync(output, { recursive: true, force: true });
   mkdirSync(join(output, "exports"), { recursive: true });
   mkdirSync(join(output, "montres"));
 
   // Exports are copied byte for byte: what a visitor downloads is what the engine published.
   const files = {};
+  const names = EXPORT_NAMES.filter((name) => documents[name]);
   for (const name of [
-    ...EXPORT_NAMES.map((n) => `${n}.json`),
+    ...names.map((n) => `${n}.json`),
     ...CSV_NAMES.map((n) => `${n}.csv`),
   ]) {
     const source = join(directory, name);
@@ -126,17 +160,25 @@ export function writeSiteData(output, chosen, { now, commit }) {
     write(`montres/${watch.watch_id}.json`, { ...envelope(documents), watch });
 
   const sources = new Map(
-    EXPORT_NAMES.flatMap((n) => documents[n].sources).map((s) => [
-      s.source_id,
-      s,
-    ]),
+    names.flatMap((n) => documents[n].sources).map((s) => [s.source_id, s]),
   );
+  const market = documents.second_hand_market;
   write("manifest.json", {
     ...envelope(documents),
     published_at: now.toISOString(),
+    release: now.toISOString().replace(/[^0-9TZ]/g, ""),
     origin,
     commit,
     candidates: candidates.candidates.length,
+    export_schema: documents.market_overview.schema_version,
+    second_hand: market?.data.references.length
+      ? {
+          source_id: market.data.references[0].source_id,
+          references: market.data.references.length,
+          brands: [...new Set(market.data.references.map((r) => r.brand))],
+          snapshot_on: market.data_as_of,
+        }
+      : null,
     sources: [...sources.values()].map((source) => ({
       ...source,
       refresh_interval_days: readContract(source.source_id)

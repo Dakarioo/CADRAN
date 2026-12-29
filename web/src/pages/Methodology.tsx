@@ -3,15 +3,17 @@ import { REPOSITORY } from "../app/Layout";
 import { External } from "../components/Links";
 import { Notice, Pending } from "../components/States";
 import { Table } from "../charts/Figure";
-import { frequency, priceType, typeset } from "../data/labels";
+import { frequency, priceType, SECOND_HAND, typeset } from "../data/labels";
 import { useResources } from "../data/store";
 import { MIN_HISTORY_DAYS, MIN_MEDIAN_DATES } from "../features/history";
+import { brandsOf, readingsOf } from "../features/catalogue";
 import { STALE_AFTER_DAYS } from "../features/freshness";
 import { scopes } from "../features/market";
 import type { PipelineStatus } from "../types/exports";
 import type { Manifest } from "../types/site";
 import { date, dateTime, number, plural } from "../utils/format";
 
+const LIST = new Intl.ListFormat("fr", { type: "conjunction" });
 const SECTIONS = [
   ["demarche", "La démarche"],
   ["sources", "Les sources"],
@@ -38,6 +40,8 @@ const DEFINITIONS: Record<string, string> = {
   sold: "Transaction conclue hors enchères et confirmée par sa source.",
   asking:
     "Prix demandé par un vendeur pour une montre qui peut être d’occasion.",
+  [SECOND_HAND]:
+    "Médiane des montants demandés par des marchands pour des montres d’occasion, calculée par la source. Ni vente, ni cote.",
   provider_estimate:
     "Valeur calculée par un tiers. Ce n’est pas une observation.",
 };
@@ -87,15 +91,23 @@ export default function Methodology() {
     "exports/source_coverage",
     "exports/data_freshness",
     "exports/pipeline_status",
+    "catalogue",
   ]);
   if (resource.state !== "ready") return <Pending resource={resource} />;
-  const [manifest, market, coverage, freshness, pipeline] = resource.data;
+  const [manifest, market, coverage, freshness, pipeline, { watches }] =
+    resource.data;
   const available = scopes(market);
   const provider = (id: string) =>
     manifest.sources.find((s) => s.source_id === id)?.provider ?? id;
   const absent = ["asking", "hammer", "provider_estimate"].filter(
     (type) => !available.some((s) => s.price_type === type),
   );
+  const { second_hand: preOwned } = manifest;
+  const preOwnedBrands = preOwned?.brands.join(", ");
+  const priced = new Set(
+    watches.filter((w) => readingsOf(w).length > 0).map((w) => w.brand),
+  );
+  const unpriced = brandsOf(watches).filter((brand) => !priced.has(brand));
   const { totals } = market.data;
   const { persistence } = pipeline.data;
 
@@ -154,7 +166,9 @@ export default function Methodology() {
                       `${priceType(s.price_type)} : ${plural(s.statistic.listings, "montre")}`,
                   )
                   .join(". ") ||
-                  "Taux de change, pour convertir en euros les montants en devises"}
+                  (source.source_id === preOwned?.source_id
+                    ? `${priceType(SECOND_HAND)}, occasion : ${plural(preOwned.references, "référence")}`
+                    : "Taux de change, pour convertir en euros les montants en devises")}
                 . {typeset(source.coverage_limits)}
               </p>
               <dl className="facts">
@@ -208,7 +222,7 @@ export default function Methodology() {
         </p>
         <Table
           caption="Natures de prix présentes dans le relevé"
-          head={["Nature", "Ce qu’elle décrit", "Montres"]}
+          head={["Nature", "Ce qu’elle décrit", "Effectif"]}
         >
           {available.map((s) => (
             <tr key={s.id}>
@@ -217,9 +231,19 @@ export default function Methodology() {
                 <small>{provider(s.source_id)}</small>
               </th>
               <td className="prose">{DEFINITIONS[s.price_type]}</td>
-              <td>{number(s.statistic.listings)}</td>
+              <td>{plural(s.statistic.listings, "montre")}</td>
             </tr>
           ))}
+          {preOwned && (
+            <tr>
+              <th scope="row">
+                {priceType(SECOND_HAND)}
+                <small>{provider(preOwned.source_id)}</small>
+              </th>
+              <td className="prose">{DEFINITIONS[SECOND_HAND]}</td>
+              <td>{plural(preOwned.references, "référence")}</td>
+            </tr>
+          )}
         </Table>
         {absent.length > 0 && (
           <>
@@ -335,16 +359,19 @@ export default function Methodology() {
       <Section id="limites">
         <Notice>
           <p>
-            CADRAN ne couvre pas les annonces d’occasion et ne peut pas produire
-            une cote fiable. Aucune source ouverte n’autorise cet usage, et
-            aucun accord n’a été signé avec un vendeur.
+            CADRAN ne lit aucune annonce d’occasion et ne peut pas produire une
+            cote fiable.{" "}
+            {preOwned
+              ? `Il reprend les médianes déjà calculées par ${provider(preOwned.source_id)}, pour ${preOwnedBrands} seulement. `
+              : "Aucune source ouverte n’autorise cet usage. "}
+            Aucun accord n’a été signé avec un vendeur.
           </p>
         </Notice>
         <ul>
           <li>
-            <strong>L’occasion courante.</strong> Les seules ventes relevées
-            dépassent 250 000 dollars. Le bas et le milieu du marché en sont
-            absents.
+            <strong>Les ventes d’occasion courantes.</strong> Les seules ventes
+            relevées dépassent 250 000 dollars. Le bas et le milieu du marché en
+            sont absents. Un prix demandé ne dit pas à combien la montre part.
           </li>
           <li>
             <strong>Le marché dans son ensemble.</strong> Chaque source est un
@@ -352,10 +379,18 @@ export default function Methodology() {
             {number(totals.references_in_several_sources)} références figurent
             dans deux sources.
           </li>
-          <li>
-            <strong>Rolex, Omega et Tudor au quotidien.</strong> Leurs
-            références vérifiées n’ont aucun prix autorisé.
-          </li>
+          {unpriced.length > 0 && (
+            <li>
+              <strong>{LIST.format(unpriced)}.</strong> Aucune source ouverte ne
+              donne de prix pour les références vérifiées de ces marques.
+            </li>
+          )}
+          {preOwned && (
+            <li>
+              <strong>{preOwnedBrands} à l’état neuf.</strong> Seules des
+              médianes d’occasion sont disponibles, une fois par mois.
+            </li>
+          )}
           <li>
             <strong>Les prix payés.</strong> Un tarif conseillé ou une offre de
             boutique ne prouve pas une vente.
@@ -366,7 +401,8 @@ export default function Methodology() {
           </li>
           <li>
             <strong>L’état, la révision, la boîte et les papiers.</strong>{" "}
-            Aucune source ne les décrit.
+            Aucune source ne les décrit, et ils changent beaucoup le prix d’une
+            montre d’occasion.
           </li>
         </ul>
         <p>
@@ -443,8 +479,10 @@ export default function Methodology() {
           ))}
         </Table>
         <p>
-          <External href={`${REPOSITORY}/tree/main/schemas/exports/2.0`}>
-            Schémas JSON, version 2.0
+          <External
+            href={`${REPOSITORY}/tree/main/schemas/exports/${manifest.export_schema}`}
+          >
+            Schémas JSON, version {manifest.export_schema}
           </External>
         </p>
       </Section>

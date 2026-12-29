@@ -164,6 +164,25 @@
   margin-left: 0;
 }
 
+/* Gap of a country with the median of all: the axis of zero stands out, a single seller is hollow. */
+.areas .bar {
+  --label: 34%;
+  --val: 17%;
+}
+.areas .track {
+  background:
+    linear-gradient(var(--muted), var(--muted)) 50% / 1px 100% no-repeat,
+    linear-gradient(to right, var(--line) 1px, transparent 1px) left / 25% 100%;
+}
+.areas .track u {
+  height: 2px;
+  background: var(--second);
+}
+.areas b.single {
+  background: var(--bg);
+  border: 2px solid var(--accent);
+}
+
 .shares .bar {
   --label: 22%;
   --val: 18%;

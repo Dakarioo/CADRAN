@@ -1,0 +1,6822 @@
+{
+  "schema_version": "2.1",
+  "name": "price_history",
+  "data_origin": "real",
+  "generated_at": "2026-12-29T09:12:52Z",
+  "data_as_of": "2026-12-29",
+  "status": "partial",
+  "perimeter": "Médianes par source et par marque, prix successifs des références vérifiées, indices à composition constante",
+  "price_nature": {
+    "auction_result": "résultat d'enchère, frais non précisés par la source",
+    "hammer_with_fees": "prix adjugé, frais compris",
+    "retail_list": "prix public conseillé par la marque, montre neuve",
+    "retail_offer": "prix affiché par un commerçant, montre neuve"
+  },
+  "observations": 713,
+  "sources": [
+    {
+      "source_id": "galerie_des_montres",
+      "provider": "Galerie des Montres",
+      "license": "Licence Ouverte 2.0 (Etalab)",
+      "attribution": "Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)",
+      "terms_url": "https://galerie-des-montres.fr/observatoire-montres",
+      "coverage_limits": "Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode."
+    },
+    {
+      "source_id": "mostexpensivewatches",
+      "provider": "MostExpensiveWatches",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)",
+      "terms_url": "https://mostexpensivewatches.net/terms",
+      "coverage_limits": "Résultats d'enchères d'au moins 250 000 USD, relevés dans un choix de ventes de l'année 2026. Le bas et le milieu du marché en sont absents : une médiane de ce fichier n'est pas le prix d'une marque."
+    },
+    {
+      "source_id": "mywatchprices",
+      "provider": "MyWatchPrices",
+      "license": "CC BY 4.0",
+      "attribution": "Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)",
+      "terms_url": "https://mywatchprices.com/presse/",
+      "coverage_limits": "Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+    }
+  ],
+  "methodology": "Un point par jour de relevé, puis un par semaine au-delà de trente-cinq jours. Une série d'un seul point est insuffisante. Indice : moyenne géométrique non pondérée des rapports de prix des mêmes références, base 100.",
+  "restrictions": [
+    "galerie_des_montres : Assortiment d'un seul commerçant, montres neuves : surtout des marques de mode.",
+    "mostexpensivewatches : Résultats d'enchères d'au moins 250 000 USD, relevés dans un choix de ventes de l'année 2026. Le bas et le milieu du marché en sont absents : une médiane de ce fichier n'est pas le prix d'une marque.",
+    "mywatchprices : Montres neuves dites abordables, choisies par l'éditeur parmi 12 marques."
+  ],
+  "warning": "Une médiane peut varier parce que l'assortiment de la source change, sans qu'aucun prix ait bougé. Seul l'indice à composition constante isole les prix, et il n'est publié que si ses conditions sont réunies.",
+  "data": {
+    "series": [
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": null,
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 9652,
+            "q1_eur": 87.6,
+            "median_eur": 111.3,
+            "q3_eur": 143.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Armani Exchange",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 245,
+            "q1_eur": 115.8,
+            "median_eur": 129.6,
+            "q3_eur": 161.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Burberry",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 155,
+            "q1_eur": 262.8,
+            "median_eur": 298.8,
+            "q3_eur": 356.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Calvin Klein",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 235,
+            "q1_eur": 154.8,
+            "median_eur": 168.0,
+            "q3_eur": 187.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Casio",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 370,
+            "q1_eur": 30.45,
+            "median_eur": 57.3,
+            "q3_eur": 88.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Citizen",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 51,
+            "q1_eur": 223.8,
+            "median_eur": 223.8,
+            "q3_eur": 268.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Cluse",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 158,
+            "q1_eur": 71.4,
+            "median_eur": 71.4,
+            "q3_eur": 79.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "D1 Milano",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 17,
+            "q1_eur": 250.8,
+            "median_eur": 250.8,
+            "q3_eur": 250.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Daniel Wellington",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 314,
+            "q1_eur": 81.6,
+            "median_eur": 92.4,
+            "q3_eur": 109.2
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Diesel",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 146,
+            "q1_eur": 119.7,
+            "median_eur": 138.9,
+            "q3_eur": 188.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Emporio Armani",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 559,
+            "q1_eur": 103.2,
+            "median_eur": 119.4,
+            "q3_eur": 159.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Festina",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 149,
+            "q1_eur": 83.4,
+            "median_eur": 92.4,
+            "q3_eur": 115.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Fossil",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 885,
+            "q1_eur": 77.4,
+            "median_eur": 89.4,
+            "q3_eur": 107.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Guess",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 1385,
+            "q1_eur": 71.4,
+            "median_eur": 89.4,
+            "q3_eur": 111.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Hugo Boss",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 415,
+            "q1_eur": 136.8,
+            "median_eur": 170.4,
+            "q3_eur": 189.0
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Just Cavalli",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 11,
+            "q1_eur": 171.3,
+            "median_eur": 181.2,
+            "q3_eur": 181.2
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Lacoste",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 151,
+            "q1_eur": 99.0,
+            "median_eur": 118.2,
+            "q3_eur": 130.2
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Lotus",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 201,
+            "q1_eur": 88.8,
+            "median_eur": 96.6,
+            "q3_eur": 111.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Marc Jacobs",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 728,
+            "q1_eur": 118.8,
+            "median_eur": 136.8,
+            "q3_eur": 162.15
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Maserati",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 165,
+            "q1_eur": 161.4,
+            "median_eur": 187.8,
+            "q3_eur": 213.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Michael Kors",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 1878,
+            "q1_eur": 99.6,
+            "median_eur": 111.6,
+            "q3_eur": 119.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Olivia Burton",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 23,
+            "q1_eur": 81.6,
+            "median_eur": 89.4,
+            "q3_eur": 104.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Salvatore Ferragamo",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 24,
+            "q1_eur": 492.0,
+            "median_eur": 684.3,
+            "q3_eur": 849.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Skagen",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 53,
+            "q1_eur": 118.8,
+            "median_eur": 133.8,
+            "q3_eur": 141.6
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Swarovski",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 179,
+            "q1_eur": 181.2,
+            "median_eur": 193.8,
+            "q3_eur": 226.8
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Tommy Hilfiger",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 958,
+            "q1_eur": 75.6,
+            "median_eur": 89.4,
+            "q3_eur": 107.4
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Versace",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 138,
+            "q1_eur": 768.75,
+            "median_eur": 1039.8,
+            "q3_eur": 1390.95
+          }
+        ]
+      },
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "brand": "Vivienne Westwood",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 51,
+            "q1_eur": 184.5,
+            "median_eur": 187.8,
+            "q3_eur": 192.6
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "auction_result",
+        "brand": null,
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-11-09",
+            "listings": 73,
+            "q1_eur": 363160.19,
+            "median_eur": 658770.64,
+            "q3_eur": 1257092.97
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "auction_result",
+        "brand": "Cartier",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-11-09",
+            "listings": 7,
+            "q1_eur": 324313.74,
+            "median_eur": 488869.49,
+            "q3_eur": 558707.99
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "auction_result",
+        "brand": "F.P. Journe",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-11-09",
+            "listings": 24,
+            "q1_eur": 712352.68,
+            "median_eur": 1422009.47,
+            "q3_eur": 1696273.4
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "auction_result",
+        "brand": "Patek Philippe",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-11-09",
+            "listings": 24,
+            "q1_eur": 288108.9,
+            "median_eur": 526392.99,
+            "q3_eur": 1124061.99
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": null,
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 228,
+            "q1_eur": 331173.04,
+            "median_eur": 515960.53,
+            "q3_eur": 1389040.8
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "A. Lange & Söhne",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-06",
+            "listings": 7,
+            "q1_eur": 335548.03,
+            "median_eur": 403131.94,
+            "q3_eur": 486280.79
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "Cartier",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 12,
+            "q1_eur": 329944.27,
+            "median_eur": 395778.67,
+            "q3_eur": 452624.68
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "F.P. Journe",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 63,
+            "q1_eur": 471031.09,
+            "median_eur": 1117026.2,
+            "q3_eur": 2084971.71
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "Patek Philippe",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 69,
+            "q1_eur": 329228.78,
+            "median_eur": 450328.67,
+            "q3_eur": 1303583.0
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "Richard Mille",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-06",
+            "listings": 6,
+            "q1_eur": 411929.71,
+            "median_eur": 838070.55,
+            "q3_eur": 1117456.7
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "Rolex",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 21,
+            "q1_eur": 309576.32,
+            "median_eur": 448000.0,
+            "q3_eur": 1222849.74
+          }
+        ]
+      },
+      {
+        "source_id": "mostexpensivewatches",
+        "price_type": "hammer_with_fees",
+        "brand": "Voutilainen",
+        "status": "insufficient_data",
+        "points": [
+          {
+            "day": "2026-12-07",
+            "listings": 9,
+            "q1_eur": 999135.47,
+            "median_eur": 1039291.93,
+            "q3_eur": 1592029.05
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": null,
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 576,
+            "q1_eur": 199.0,
+            "median_eur": 285.0,
+            "q3_eur": 390.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 576,
+            "q1_eur": 199.0,
+            "median_eur": 285.0,
+            "q3_eur": 390.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Casio",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 94,
+            "q1_eur": 79.9,
+            "median_eur": 129.0,
+            "q3_eur": 199.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 94,
+            "q1_eur": 79.9,
+            "median_eur": 129.0,
+            "q3_eur": 199.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Certina",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 8,
+            "q1_eur": 877.5,
+            "median_eur": 905.0,
+            "q3_eur": 948.75
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 8,
+            "q1_eur": 877.5,
+            "median_eur": 905.0,
+            "q3_eur": 948.75
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Citizen",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 71,
+            "q1_eur": 299.0,
+            "median_eur": 349.0,
+            "q3_eur": 429.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 71,
+            "q1_eur": 299.0,
+            "median_eur": 349.0,
+            "q3_eur": 429.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Festina",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 27,
+            "q1_eur": 279.0,
+            "median_eur": 690.0,
+            "q3_eur": 990.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 27,
+            "q1_eur": 279.0,
+            "median_eur": 690.0,
+            "q3_eur": 990.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "LIP",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 59,
+            "q1_eur": 199.0,
+            "median_eur": 249.0,
+            "q3_eur": 429.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 59,
+            "q1_eur": 199.0,
+            "median_eur": 249.0,
+            "q3_eur": 429.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "MaisonDuTemps",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 108,
+            "q1_eur": 195.0,
+            "median_eur": 285.0,
+            "q3_eur": 285.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 108,
+            "q1_eur": 195.0,
+            "median_eur": 285.0,
+            "q3_eur": 285.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Seiko",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 53,
+            "q1_eur": 320.0,
+            "median_eur": 380.0,
+            "q3_eur": 450.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 53,
+            "q1_eur": 320.0,
+            "median_eur": 380.0,
+            "q3_eur": 450.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Timex",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 120,
+            "q1_eur": 209.0,
+            "median_eur": 239.0,
+            "q3_eur": 289.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 120,
+            "q1_eur": 209.0,
+            "median_eur": 239.0,
+            "q3_eur": 289.0
+          }
+        ]
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "brand": "Tissot",
+        "status": "partial",
+        "points": [
+          {
+            "day": "2026-12-28",
+            "listings": 32,
+            "q1_eur": 395.0,
+            "median_eur": 485.0,
+            "q3_eur": 575.0
+          },
+          {
+            "day": "2026-12-29",
+            "listings": 32,
+            "q1_eur": 395.0,
+            "median_eur": 485.0,
+            "q3_eur": 575.0
+          }
+        ]
+      }
+    ],
+    "references": [
+      {
+        "watch_id": "certina-c0322071105600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 905.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 905.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0322071111600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 905.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 905.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0322072211600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 960.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 960.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0322072229600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 960.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 960.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0324301104100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 825.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 825.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0324301604100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 785.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 785.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0484071101100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 945.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 945.0
+          }
+        ]
+      },
+      {
+        "watch_id": "certina-c0484071805101",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-an366081a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ar312016a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ar312024l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-at839055e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 695.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 695.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-at839659l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 695.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 695.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-at839853x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 695.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 695.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-bn016806l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-bn026500a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-bn026607e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-bn026704l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-bn026801e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ca077072x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 239.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 239.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ca463002a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ca466460x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 399.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 399.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em099081a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em107083a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em107083l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em115086d",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em116252a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em120152l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-26",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-em120853a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 399.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 399.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ew562055a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ew562209p",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ex155054a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-jp200008e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 470.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 470.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-jv300013e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 549.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 549.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-jv300153e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 599.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 599.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-jv300650l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 599.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 599.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nb608051w",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nb608450a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 945.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 945.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nh839020lc",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nh913114e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nh913173a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nh913173l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081e",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-12",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081l",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081x",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081z",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015081z",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-11",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188m",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188m",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188w",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188w",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188x",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 223.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015188x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015382x",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 261.6
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj015382x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-26",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj018080a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj018080l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-17",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj018080x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj020050l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj020050m",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj020050w",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-09-15",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj020050x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj020050z",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj023059l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 329.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 329.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj023156l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 329.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 329.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj023253x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 359.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 359.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj023458x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nj023857e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 379.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk002055e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 379.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk002250a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk002357l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk002454x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 399.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 399.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk003051e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 379.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk003051x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-09",
+            "amount": 379.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 379.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk003256a",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk004058l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-26",
+            "amount": 599.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 599.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk004457e",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 599.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 599.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk501001h",
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": null,
+            "amount": 268.8
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk502058l",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk502058m",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk502058p",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-nk502058x",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ny008489ec",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "citizen-ny012001zc",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "hamilton-h69401930",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 440.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 440.0
+          }
+        ]
+      },
+      {
+        "watch_id": "hamilton-h69409930",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 695.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 695.0
+          }
+        ]
+      },
+      {
+        "watch_id": "hamilton-h69439931",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 625.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 625.0
+          }
+        ]
+      },
+      {
+        "watch_id": "hamilton-h70515137",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 825.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 825.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671006",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-05",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671015",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671022",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671172",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671196",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671248",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671265",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671267",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 179.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 179.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671277",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671279",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671285",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671369",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-04",
+            "amount": 449.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 449.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671382",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 479.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 479.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671548",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671554",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671557",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-27",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-27",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671573",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-21",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671575",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671592",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671611",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671614",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671625",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671627",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671628",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671629",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671633",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671638",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671639",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671664",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671687",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671705",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671713",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671719",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-07",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671725",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671726",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671730",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671731",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 439.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 439.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671733",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 289.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671735",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 449.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 449.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671736",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671807",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671827",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-08",
+            "amount": 399.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 399.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671859",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-04",
+            "amount": 659.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 659.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671861",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671863",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 349.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 349.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671880",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-05",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671882",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671883",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671884",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671889",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671933",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671934",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 499.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 499.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671956",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-27",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-27",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671959",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671960",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 259.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 259.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671961",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 259.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 259.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671970",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "lip-671971",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hbb001",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 650.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 650.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hbb002",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 750.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 750.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hbj003",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 790.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 790.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hdb001",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 470.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 470.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hdb006",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 420.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 420.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-hdb009",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 400.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 400.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ska783",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 380.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 380.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ska785",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 380.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 380.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ska791",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 360.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 360.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sre023",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 380.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 380.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sre024",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 420.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 420.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpb41",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 430.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 430.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpb43",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 420.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 420.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd51",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-21",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd53",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd55",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd57",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd61",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd63",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 330.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 330.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpd65",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 390.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 390.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpe51",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 310.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 310.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpe53",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpe55",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-14",
+            "amount": 295.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 295.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpe93",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 450.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 450.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpg27",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-10-03",
+            "amount": 320.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 320.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpg41",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 350.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 350.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpj45",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 350.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 350.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpk29",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 360.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 360.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpk33",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 360.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 360.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-srpl83",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 450.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 450.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb347",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 290.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 290.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb393",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 390.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 390.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb413",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 370.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 370.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb417",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 390.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 390.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb425",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb427",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb429",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb453",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 440.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 440.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb477",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb479",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssb481",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssc911",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-27",
+            "amount": 770.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-27",
+            "amount": 770.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssc913",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 770.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 770.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssk003",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-27",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-27",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssk005",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-ssk033",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 490.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 490.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sur311",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sur525",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sur527",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 270.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 270.0
+          }
+        ]
+      },
+      {
+        "watch_id": "seiko-sur575",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 340.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 340.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2r41400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 85.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 85.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2r47900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-04",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2t80700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v00200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-05",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v03600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v25400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v38000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v42400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v42700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v42800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v44600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 289.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v54000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 389.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 389.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v69500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-09-26",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v72300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-11-30",
+            "amount": 319.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 319.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v91700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 119.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 119.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2v95300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 389.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 389.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w10100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w10200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-11-12",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w10400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w44700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w44800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w47500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 329.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 329.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w50600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 129.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 129.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w51000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w51300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w51600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-11-01",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w53000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 609.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 609.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w60000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 239.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 239.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w60400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w68800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w68900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w70800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w73800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 529.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 529.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w74600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w75000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w75100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w75600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 149.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 149.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w75700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 179.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 179.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w78200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w81600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w82100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 959.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 959.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w99000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2w99100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y07200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 289.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y07300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y07400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y07500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y07800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y11900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y12100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-01",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y12200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 189.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 189.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y18000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 119.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 119.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y19000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y19200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 319.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 319.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y24000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 319.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 319.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y25000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 169.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 169.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y31600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-05",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y31700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y31800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y35200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 169.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 169.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y36100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-13",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y36200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-01",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y37300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y37500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y37600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-11-27",
+            "amount": 149.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 149.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y37800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 149.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 149.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y39600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 329.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 329.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y39800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 309.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 309.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y40300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y40400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y44400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-03",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y47700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y47900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-11-11",
+            "amount": 199.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 199.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y56700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y56800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y60600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 519.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 519.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y63400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 609.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 609.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y63500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 719.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 719.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y64000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 549.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 549.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y65000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 289.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y65100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 299.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y71200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y71300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 229.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 229.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y84300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 279.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y87400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 439.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 439.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y87500",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 409.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 409.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y90900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 409.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 409.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y93300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 309.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 309.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y93400",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 309.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 309.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y94100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-06",
+            "amount": 429.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 429.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y94200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 449.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 449.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw2y94300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 639.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 639.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw3a01700",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 449.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 449.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw3a01900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 249.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 249.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw3a02000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 259.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-16",
+            "amount": 259.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw6a01200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-16",
+            "amount": 269.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 269.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw6a03800",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw6a03900",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw6a04000",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 219.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 219.0
+          }
+        ]
+      },
+      {
+        "watch_id": "timex-tw6a04200",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-16",
+            "price_dated_on": "2026-12-15",
+            "amount": 209.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 209.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t0064072203300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 795.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 795.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1014172306100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1014173305100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1019101111600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 575.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 575.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1019101135100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1202101711600",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 545.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 545.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1202102105100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204071105100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 895.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204071704100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 845.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 845.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204101104100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204171104101",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204171104103",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1204171109101",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 645.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1222101103300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1222102203301",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1224101103300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1256173305100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 575.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 575.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1274101104100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 475.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 475.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1274101105100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 475.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 475.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1294101101300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1294101105300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1294101605300",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 295.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 295.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1372101109100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1372103302100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 495.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1374101103100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1374101105100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1374101109100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1394071604100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 845.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 845.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1502102103100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1502103302100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1504171135100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 395.0
+          }
+        ]
+      },
+      {
+        "watch_id": "tissot-t1564101104100",
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "currency": "EUR",
+        "points": [
+          {
+            "observed_on": "2026-12-28",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          },
+          {
+            "observed_on": "2026-12-29",
+            "price_dated_on": "2026-12-26",
+            "amount": 345.0
+          }
+        ]
+      }
+    ],
+    "constant_indexes": [
+      {
+        "source_id": "galerie_des_montres",
+        "price_type": "retail_offer",
+        "status": "insufficient_data",
+        "index_version": "1",
+        "reasons": [
+          "1 date hebdomadaire sur 5 nécessaires",
+          "0 jour d'historique sur 90 nécessaires"
+        ],
+        "base_day": "2026-12-28",
+        "last_day": "2026-12-28",
+        "dates": 1,
+        "panel": 9652,
+        "coverage": 1.0,
+        "points": []
+      },
+      {
+        "source_id": "mywatchprices",
+        "price_type": "retail_list",
+        "status": "insufficient_data",
+        "index_version": "1",
+        "reasons": [
+          "2 dates hebdomadaires sur 5 nécessaires",
+          "7 jours d'historique sur 90 nécessaires"
+        ],
+        "base_day": "2026-12-22",
+        "last_day": "2026-12-29",
+        "dates": 2,
+        "panel": 250,
+        "coverage": 1.0,
+        "points": []
+      }
+    ]
+  }
+}

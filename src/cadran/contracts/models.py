@@ -35,6 +35,8 @@ class PermissionStatus(StrEnum):
 
 class SourceKind(StrEnum):
     LISTINGS = "listings"
+    AGGREGATES = "aggregates"
+    """Medians computed and published by a third party: CADRAN never sees the listings behind them."""
     METADATA = "metadata"
     EXCHANGE_RATES = "exchange_rates"
 

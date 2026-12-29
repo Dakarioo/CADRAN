@@ -4,7 +4,7 @@
 
 ```mermaid
 flowchart LR
-    E[exports 2.0<br/>JSON et CSV] --> P[prepare-data<br/>schémas, contrats, provenance]
+    E[exports 2.1<br/>JSON et CSV] --> P[prepare-data<br/>schémas, contrats, provenance]
     K[catalogue vérifié] --> P
     P --> D[public/data<br/>manifeste, catalogue, 219 fiches]
     D --> V[Vite<br/>code du navigateur]
@@ -69,9 +69,9 @@ point de la médiane, valeur alignée à droite) sont repris de la Phase 04A en 
 | `/` | Accueil | catalogue, `market_overview`, `brands_summary` |
 | `/explorer` | Catalogue | catalogue |
 | `/montres/:id` | Fiche | `montres/<id>` |
-| `/marche` | Analyses | catalogue et cinq exports |
+| `/marche` | Analyses | catalogue et six exports |
 | `/comparer` | Comparateur | catalogue |
-| `/methodologie` | Méthode et sources | quatre exports |
+| `/methodologie` | Méthode et sources | catalogue et quatre exports |
 | `/mentions-legales` | Éditeur, hébergeur, données personnelles | aucun |
 | toute autre | 404 | aucun |
 

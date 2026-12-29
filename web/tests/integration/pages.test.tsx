@@ -1,8 +1,13 @@
 import { screen, waitFor, within } from "@testing-library/react";
 import { expect, it, describe, vi } from "vitest";
-import type { MarketOverview, PriceHistory } from "../../src/types/exports";
+import type {
+  MarketOverview,
+  PriceHistory,
+  SecondHandMarket,
+} from "../../src/types/exports";
 import type { WatchFile } from "../../src/types/site";
-import { document as read, serveData } from "../data";
+import { matchPage, pageResources } from "../../src/app/pages";
+import { document as read, serveData, watches } from "../data";
 import { currentAddress, flat, open } from "./render";
 
 const heading = (name: string | RegExp) =>
@@ -24,6 +29,26 @@ describe("navigation", () => {
     await heading(title);
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
     expect(page()).not.toMatch(/undefined|NaN|null/);
+  });
+
+  // Otherwise the prerendered page would not match the first drawing in the browser. The comparison bar reads the
+  // catalogue later: it is empty in the prerendered page.
+  it.each([
+    ["/"],
+    ["/explorer"],
+    ["/montres/citizen-nj015081e", "catalogue"],
+    ["/marche"],
+    ["/comparer"],
+    ["/methodologie"],
+    ["/mentions-legales"],
+  ])("%s annonce tous les fichiers qu’elle lit", async (path, ...later) => {
+    const requests = serveData();
+    open(path);
+    await screen.findByRole("heading", { level: 1 });
+    await waitFor(() => expect(requests).toContain("manifest"));
+    expect([...pageResources(matchPage(path)), ...later]).toEqual(
+      expect.arrayContaining(requests),
+    );
   });
 
   it("change de page, de titre et d’état actif", async () => {
@@ -68,8 +93,8 @@ describe("catalogue", () => {
       "tsuyosa",
     );
     await user.selectOptions(
-      screen.getByRole("combobox", { name: "Prix du neuf" }),
-      "Les deux prix",
+      screen.getByRole("combobox", { name: "Prix" }),
+      "Neuf, les deux prix",
     );
     expect(currentAddress()).toBe("/explorer?q=tsuyosa&prix=both");
     expect(lines()).toBeGreaterThan(0);
@@ -95,9 +120,32 @@ describe("catalogue", () => {
     expect(lines()).toBe(24);
   });
   it("dit qu’un prix manque au lieu d’en proposer un", async () => {
-    open("/explorer?marque=Rolex");
+    open("/explorer?marque=Omega");
     await heading("Explorer les montres");
     expect(screen.getAllByText("Prix indisponible").length).toBe(lines());
+  });
+  it("dit « occasion » et « médiane » à côté d’un prix demandé", async () => {
+    open("/explorer?prix=occasion&tri=prix");
+    await heading("Explorer les montres");
+    const cards = [...document.querySelectorAll(".card")];
+    // One page of results at most.
+    const covered = watches().watches.filter((w) => w.second_hand).length;
+    expect(cards).toHaveLength(Math.min(covered, 24));
+    const amounts = cards.map((card) => {
+      expect(card.textContent).toContain("Prix demandé, médiane · occasion");
+      expect(card.textContent).not.toContain("neuf");
+      return Number(card.querySelector("b")!.textContent!.replace(/\D/g, ""));
+    });
+    expect(amounts).toEqual(amounts.toSorted((a, b) => a - b));
+  });
+  it("replie les filtres sur petit écran sans cacher qu’ils agissent", async () => {
+    const user = open("/explorer?marque=Seiko&tri=prix");
+    await heading("Explorer les montres");
+    const button = screen.getByRole("button", { name: "Filtres et tri (2)" });
+    expect(button.getAttribute("aria-expanded")).toBe("false");
+    await user.click(button);
+    expect(button.getAttribute("aria-expanded")).toBe("true");
+    expect(document.getElementById("options")!.className).toBe("open");
   });
 });
 
@@ -136,9 +184,45 @@ describe("fiche", () => {
     );
   });
   it("ne montre aucun prix pour une référence non couverte", async () => {
+    const { watch_id, model } = watches().watches.find(
+      (w) => w.brand === "Omega",
+    )!;
+    open(`/montres/${watch_id}`);
+    await heading(model);
+    expect(document.querySelector("article")!.textContent).not.toContain("€");
+  });
+  it("présente l’occasion comme une médiane de prix demandés", async () => {
+    const { watch } = read<WatchFile>("montres/rolex-126610ln");
+    const median = watch.second_hand_market!;
     open("/montres/rolex-126610ln");
     await heading("Submariner Date");
-    expect(document.querySelector("article")!.textContent).not.toContain("€");
+    expect(page()).toContain("Prix demandé, occasion");
+    expect(page()).toContain("Ce n’est ni une vente, ni une cote.");
+    expect(page()).toContain(`${median.listings_located} annonces`);
+    const areas = screen.getByRole("table", { name: /prix demandés par pays/ });
+    expect(within(areas).getAllByRole("row")).toHaveLength(
+      median.areas.length + 1,
+    );
+    // Two editions: dates in a table, no line.
+    expect(document.querySelector("figure.series")).toBeNull();
+    expect(page()).toContain(
+      "Historique insuffisant pour présenter une évolution fiable.",
+    );
+  });
+  it("trace l’occasion après cinq éditions mensuelles", async () => {
+    const file = structuredClone(read<WatchFile>("montres/rolex-126610ln"));
+    const median = file.watch.second_hand_market!;
+    // Invented dates: only two editions exist. They stay in this test.
+    median.history = [8, 9, 10, 11, 12].map((month, i) => ({
+      snapshot_on: `2026-${String(month).padStart(2, "0")}-13`,
+      amount: 14_000 + i,
+      amount_eur: 13_000 + i,
+    }));
+    serveData({ "montres/rolex-126610ln": { body: JSON.stringify(file) } });
+    open("/montres/rolex-126610ln");
+    await heading("Submariner Date");
+    expect(document.querySelectorAll("figure.series .line")).toHaveLength(1);
+    expect(page()).toContain("14 000 USD");
   });
   it("annonce une référence inconnue", async () => {
     open("/montres/inconnue");
@@ -188,6 +272,51 @@ describe("marché", () => {
   });
 });
 
+describe("occasion", () => {
+  const market = read<SecondHandMarket>("exports/second_hand_market");
+  it("change de référence et garde le choix dans l’adresse", async () => {
+    const user = open("/marche");
+    await heading("Le marché en données");
+    await user.selectOptions(
+      await screen.findByRole("combobox", { name: "Référence d’occasion" }),
+      "126610LN",
+    );
+    expect(currentAddress()).toBe("/marche?occasion=126610LN");
+    await screen.findByRole("heading", {
+      name: "Submariner 126610LN, pays par pays",
+    });
+    const table = screen.getByRole("table", { name: /tous pays, en euros/ });
+    await user.click(
+      screen.getByRole("button", { name: /^Afficher les \d+ références/ }),
+    );
+    expect(within(table).getAllByRole("row")).toHaveLength(
+      market.data.references.length + 1,
+    );
+  });
+  it("rappelle qu’un prix demandé n’est pas une vente", async () => {
+    open("/marche");
+    await heading("Le marché en données");
+    await screen.findByRole("heading", { name: /L’occasion/ });
+    expect(page()).toContain("pas des ventes conclues");
+  });
+  it("disparaît sans source, sans laisser de texte faux", async () => {
+    const manifest = { ...read("manifest"), second_hand: null };
+    const answer = { manifest: { body: JSON.stringify(manifest) } };
+    const requests = serveData(answer);
+    open("/marche");
+    await heading("Le marché en données");
+    expect(screen.queryByRole("heading", { name: /L’occasion/ })).toBeNull();
+    expect(requests).not.toContain("exports/second_hand_market");
+  });
+  it("reste discret si son fichier est illisible", async () => {
+    serveData({ "exports/second_hand_market": { body: "{}" } });
+    open("/marche");
+    await heading("Le marché en données");
+    await screen.findByText(/n’ont pas pu être lus/);
+    expect(screen.getByRole("heading", { name: /Un périmètre/ })).toBeTruthy();
+  });
+});
+
 describe("évolution", () => {
   // Invented series: no source has enough dates yet. They stay in this test.
   const withHistory = (days: string[]) => {
@@ -234,6 +363,31 @@ describe("évolution", () => {
     await heading("Le marché en données");
     expect(document.querySelectorAll("figure.series .line")).toHaveLength(2);
   });
+  it("trace l’indice dès que le moteur le publie", async () => {
+    const history = structuredClone(
+      read<PriceHistory>("exports/price_history"),
+    );
+    const index = history.data.constant_indexes.find(
+      (i) => i.price_type === "retail_list",
+    )!;
+    const days = weekly(14);
+    Object.assign(index, {
+      status: "partial",
+      reasons: [],
+      base_day: days[0],
+      last_day: days.at(-1),
+      dates: days.length,
+      points: days.map((day, i) => ({ day, value: 100 + i / 2 })),
+    });
+    serveData({ "exports/price_history": { body: JSON.stringify(history) } });
+    open("/marche");
+    await heading("Le marché en données");
+    expect(document.querySelectorAll("figure.series .line")).toHaveLength(1);
+    expect(page()).toContain(
+      `Indice à composition constante, base 100, ${index.panel} références suivies`,
+    );
+    expect(page()).not.toContain("Indice à composition constante : non publié");
+  });
   it("ne trace rien sur quatre dates", async () => {
     serveData(withHistory(weekly(4)));
     open("/marche");
@@ -276,6 +430,8 @@ describe("comparateur", () => {
   it("ne calcule rien entre un prix conseillé et un prix absent", async () => {
     open("/comparer?refs=citizen-nj015081e,rolex-126610ln");
     await heading("Comparer des montres");
+    // A new watch on one side, the median of pre-owned ones on the other: two rows, no gap.
+    expect(page()).toContain("Timepiece Hunter, occasion");
     expect(page()).toContain("Aucun écart n’est calculé.");
     expect(page()).not.toMatch(/de plus que/);
   });
@@ -340,6 +496,14 @@ describe("méthodologie", () => {
           .getByRole("link", { name: new RegExp(name) })
           .getAttribute("href"),
       ).toContain(`data/exports/${name}`);
+  });
+  it("nomme les marques sans aucun prix, d’après le catalogue", async () => {
+    open("/methodologie");
+    await heading("Méthodologie et sources");
+    const limits = flat(document.getElementById("limites")!.textContent);
+    const sentence = "Aucune source ouverte ne donne de prix";
+    const named = limits.slice(0, limits.indexOf(sentence));
+    expect(named).toMatch(/Laco, Omega, Orient et Tudor\.\s*$/);
   });
   it("distingue relevé, calcul et publication", async () => {
     open("/methodologie");

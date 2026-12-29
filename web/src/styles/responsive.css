@@ -280,6 +280,19 @@
   .filters .wide {
     grid-column: auto;
   }
+  .filters .more {
+    display: flex;
+    justify-content: start;
+    gap: 10px;
+    min-height: 44px;
+    font-weight: 500;
+  }
+  .filters > div {
+    display: none;
+  }
+  .filters > div.open {
+    display: contents;
+  }
   .filters {
     gap: 13px;
     margin: 22px 0;

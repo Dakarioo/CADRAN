@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   isMedianSeriesReadable,
   isPriceSeriesReadable,
+  MONTHLY_GAP_DAYS,
   periods,
   segments,
   since,
@@ -38,6 +39,9 @@ it("interrompt la ligne où des relevés manquent", () => {
   ]);
   expect(segments(points(0, 10))).toHaveLength(1);
   expect(segments(points(0, 11))).toHaveLength(2);
+  // A source published once a month is not interrupted every month.
+  expect(segments(points(0, 31, 62), MONTHLY_GAP_DAYS)).toHaveLength(1);
+  expect(segments(points(0, 31, 92), MONTHLY_GAP_DAYS)).toHaveLength(2);
 });
 
 it("ne propose qu’une période qui change le tracé", () => {

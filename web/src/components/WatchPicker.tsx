@@ -1,6 +1,7 @@
 import { Search } from "lucide-react";
 import { useId, useState, type KeyboardEvent, type ReactNode } from "react";
-import { suggest } from "../features/catalogue";
+import { condition } from "../data/labels";
+import { readingsOf, suggest } from "../features/catalogue";
 import type { Watch } from "../types/site";
 import { euros, plural } from "../utils/format";
 import { Highlight } from "./WatchRow";
@@ -101,6 +102,7 @@ export function WatchPicker({
             </div>
             {g.watches.map((watch) => {
               const index = flat.indexOf(watch);
+              const [price] = readingsOf(watch);
               return (
                 // The keyboard goes through the field above, as the combobox pattern requires.
                 // oxlint-disable-next-line jsx-a11y/click-events-have-key-events, jsx-a11y/interactive-supports-focus
@@ -119,9 +121,14 @@ export function WatchPicker({
                     <Highlight text={watch.reference} query={query} />
                   </span>{" "}
                   <span>
-                    {watch.prices[0]
-                      ? euros(watch.prices[0].price_eur)
-                      : "Sans prix"}
+                    {price ? (
+                      <>
+                        {euros(price.price_eur)}{" "}
+                        <small>{condition(price.price_type)}</small>
+                      </>
+                    ) : (
+                      "Sans prix"
+                    )}
                   </span>
                 </div>
               );

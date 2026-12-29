@@ -52,12 +52,38 @@ const price = shape({
   price_eur: count,
   observed_on: text,
 });
+const optional =
+  (check: Check): Check =>
+  (v) =>
+    v === null || check(v);
+const secondHand = {
+  source_id: text,
+  snapshot_on: text,
+  currency: text,
+  amount: count,
+  amount_eur: amount,
+};
+const secondHandReference = shape({
+  ...secondHand,
+  reference: text,
+  listings_located: count,
+  areas: list(
+    shape({ area: text, listings: count, sellers: count, gap_ratio: amount }),
+  ),
+  history: list(shape({ snapshot_on: text, amount: count })),
+});
 const watch = {
   watch_id: text,
   brand: text,
   model: text,
   reference: text,
   prices: list(price),
+};
+const siteWatch = {
+  ...watch,
+  second_hand: optional(
+    shape({ ...secondHand, listings: count, countries: count }),
+  ),
 };
 
 /**
@@ -115,17 +141,22 @@ const EXPORT_DATA: Record<ExportName, Check> = {
     state: text,
     persistence: shape({ kind: text, guarantee: text }),
   }),
+  second_hand_market: shape({ references: list(secondHandReference) }),
 };
 
 const SITE_DATA: Record<string, Check> = {
   manifest: shape({
     published_at: text,
     sources: list(shape({ source_id: text, provider: text })),
+    second_hand: optional(
+      shape({ source_id: text, references: count, snapshot_on: text }),
+    ),
   }),
-  catalogue: shape({ watches: list(shape(watch)) }),
+  catalogue: shape({ watches: list(shape(siteWatch)) }),
   montres: shape({
     watch: shape({
-      ...watch,
+      ...siteWatch,
+      second_hand_market: optional(secondHandReference),
       source_url: text,
       history: list(shape({ points: list(shape({ observed_on: text })) })),
     }),

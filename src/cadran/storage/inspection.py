@@ -7,9 +7,8 @@ from datetime import date
 
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Engine, func, select, text
-from sqlalchemy.engine import make_url
 
-from cadran.storage.database import create_database_engine, current_revision, head_revision, is_remote
+from cadran.storage.database import create_database_engine, current_revision, head_revision, is_remote, parse_url
 from cadran.storage.schema import Base, ListingObservationRow, PipelineRunRow
 
 
@@ -44,7 +43,7 @@ class DatabaseCheck(BaseModel):
 
 
 def inspect_database(url: str) -> DatabaseCheck:
-    parsed = make_url(url)
+    parsed = parse_url(url)
     backend = parsed.get_backend_name()
     revision, head = current_revision(url), head_revision()
     engine = create_database_engine(url)

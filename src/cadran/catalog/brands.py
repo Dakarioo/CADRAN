@@ -8,8 +8,22 @@ import re
 
 from cadran.normalization.text import clean, words
 
-# The first extension targets of the catalogue. Every other brand met in a source is kept as it is.
-TARGETS = ("Rolex", "Omega", "Tudor", "Seiko", "Tissot", "Casio", "Citizen", "Timex", "Certina")
+# The brands the catalogue follows. Every other brand met in a source is kept as it is.
+TARGETS = (
+    "Rolex",
+    "Omega",
+    "Tudor",
+    "Seiko",
+    "Tissot",
+    "Casio",
+    "Citizen",
+    "Timex",
+    "Certina",
+    "Hamilton",
+    "Laco",
+    "LIP",
+    "Orient",
+)
 
 _OTHER_SPELLINGS: dict[str, tuple[str, ...]] = {
     "A. Lange & Söhne": ("A Lange Soehne", "Lange & Söhne", "A. Lange und Söhne"),

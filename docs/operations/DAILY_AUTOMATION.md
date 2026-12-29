@@ -4,14 +4,18 @@ Workflow : `.github/workflows/daily.yml`. Il remplace la procédure de la Phase 
 
 ## État
 
-| Élément | État au 28 décembre 2026 |
+| Élément | État au 29 décembre 2026 |
 |---|---|
-| Déclenchement quotidien à 06 h 15, heure de Paris | **Actif** dès la publication du workflow ; premier passage prévu le 29 décembre 2026 |
-| Déclenchement manuel | Exécuté avec succès ; détail et comparaison : [DAILY_RELIABILITY_REPORT.md](DAILY_RELIABILITY_REPORT.md) |
+| Déclenchement quotidien à 06 h 15, heure de Paris | Workflow actif, mais **le premier départ prévu, le 29 décembre, n'a pas eu lieu** : [constat](PHASE_05_DAILY_RELIABILITY.md#le-premier-départ-planifié-na-pas-eu-lieu) |
+| Second départ quotidien, 10 h 47 UTC | Ajouté le 29 décembre, en rattrapage |
+| Déclenchement manuel | Exécuté avec succès : [PHASE_05_DAILY_RELIABILITY.md](PHASE_05_DAILY_RELIABILITY.md) |
+| Déclenchement par un changement de contrat | Actif : applique le nouveau contrat sans rien collecter |
 | Taux BCE, métadonnées Wikidata | Actifs, sans identifiant |
 | MyWatchPrices, Galerie des Montres | Actifs, sans identifiant : prix de montres neuves sous licence ouverte |
 | MostExpensiveWatches | Actif, sans identifiant : résultats de ventes d'au moins 250 000 dollars, sous licence ouverte |
+| Timepiece Hunter | Actif, sans identifiant : médianes mensuelles de prix demandés d'occasion, Rolex, sous licence ouverte |
 | eBay, vendeurs partenaires | Fermés, faute d'autorisation |
+| Bilan et alertes | Workflow distinct, chaque jour à 09 h 30 : [PHASE_05_DAILY_RELIABILITY.md](PHASE_05_DAILY_RELIABILITY.md#bilan-quotidien) |
 | Site public | Reconstruit par un workflow distinct quand tous les prix et les taux ont été lus : [GITHUB_PAGES_DEPLOYMENT.md](../web/GITHUB_PAGES_DEPLOYMENT.md) |
 | Historique durable | Local seulement ; sur GitHub, relais temporaire |
 
@@ -22,9 +26,12 @@ reçus, par nature. Une exécution limitée aux taux et aux métadonnées l'indi
 
 - Chaque jour à **06 h 15, heure de Paris**. GitHub interprète l'horaire dans le fuseau `Europe/Paris` : le changement
   d'heure ne demande aucune intervention.
-- GitHub peut retarder un départ en période de charge, et suspend la planification d'un dépôt public resté 60 jours sans
+- Un second départ, à 10 h 47 UTC, rattrape un premier abandonné par GitHub. S'il a lieu en plus du premier, il met à jour
+  les relevés du jour sans créer de doublon.
+- GitHub peut retarder ou abandonner un départ en période de charge, et suspend la planification d'un dépôt public resté 60 jours sans
   activité. Dans ce cas, la réactiver depuis l'onglet Actions.
-- Lancement manuel : onglet Actions, « Actualisation quotidienne », pour toutes les étapes ou une seule.
+- Lancement manuel : onglet Actions, « Actualisation quotidienne », pour toutes les étapes ou une seule. L'étape
+  `archive:mywatchprices` relit les éditions passées encore publiées : à lancer après la perte de l'historique.
 - Deux exécutions ne se chevauchent pas : la seconde attend la fin de la première.
 
 ### Arrêter ou restreindre
@@ -78,6 +85,7 @@ crée aucun commit.
 | Wikidata | Chaque jour | Contrôle ; le fichier versionné n'est réécrit que si le contenu change |
 | MyWatchPrices | Chaque jour | Fichier mis à jour chaque jour par l'éditeur |
 | MostExpensiveWatches | Tous les 7 jours | Fichier annuel complété au fil des ventes |
+| Timepiece Hunter | Tous les 7 jours | Une édition par mois ; les éditions déjà lues ne sont pas relues, sauf la dernière |
 | Galerie des Montres | Tous les 30 jours | Fichier sans rythme annoncé ; entre-temps l'étape indique `not_due`. Relue une fois si les règles d'identification changent |
 | eBay, partenaires | Aucune | Pas d'autorisation |
 
@@ -90,6 +98,7 @@ crée aucun commit.
 | Cadence | 1 requête par seconde au plus vers une même source |
 | Quota | `Retry-After` respecté jusqu'à 60 secondes, arrêt au-delà |
 | Refus 401 ou 403 | Aucun nouvel essai |
+| Taille d'une réponse | 200 Mo décompressés au plus |
 | Durée de l'exécution | 25 minutes au plus |
 | Isolement | Une source en échec n'empêche pas les autres et n'écrit rien |
 | Collecte vide ou effondrée | Signalée ; aucune annonce n'est déclarée disparue |

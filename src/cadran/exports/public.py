@@ -19,11 +19,13 @@ from cadran.analytics.engine import price_points, price_types
 from cadran.analytics.index import constant_index
 from cadran.analytics.statistics import ScopeType, StatisticStatus
 from cadran.catalog.models import Catalog
+from cadran.collectors.published_medians.collector import WORLD
 from cadran.config.settings import Settings
 from cadran.contracts.models import SourceContract, SourceKind
 from cadran.contracts.policy import Use, is_allowed, refusal
 from cadran.contracts.registry import PARTNER_PREFIX, ContractRegistry
 from cadran.exports.models import (
+    AreaMedian,
     Availability,
     BrandsSummary,
     BrandsSummaryData,
@@ -40,6 +42,7 @@ from cadran.exports.models import (
     IndexValue,
     MarketOverview,
     MarketOverviewData,
+    MedianPoint,
     ModelStatistic,
     PipelineStatus,
     PipelineStatusData,
@@ -58,23 +61,28 @@ from cadran.exports.models import (
     ReferencePrice,
     ReferencePrices,
     ReferenceSeries,
+    SecondHandMarket,
+    SecondHandMarketData,
+    SecondHandReference,
     SeriesPoint,
     SourceCoverage,
     SourceCoverageData,
     SourceOverlap,
     Totals,
 )
-from cadran.labels import PRICE_TYPES
+from cadran.labels import PRICE_TYPES, PUBLISHED_MEDIAN
 from cadran.models import TRANSACTION_TYPES, UNUSABLE_TYPES, DataOrigin, ListingState, PriceType
 from cadran.monitoring.health import measure_health
 from cadran.monitoring.reliability import measure_reliability
 from cadran.quality.freshness import measure_freshness
 from cadran.storage.database import ensure_origin
+from cadran.storage.medians import published_medians
 from cadran.storage.schema import (
     ExchangeRateRow,
     ListingObservationRow,
     ListingRow,
     PriceStatisticRow,
+    PublishedMedianRow,
     SourceRow,
 )
 
@@ -96,6 +104,11 @@ _HISTORY_WARNING = (
 _COMPARISON_WARNING = (
     "Écart entre un prix public conseillé et un prix affiché, tous deux pour une montre neuve. "
     "Ce n'est ni une décote d'occasion, ni un rendement, ni une occasion d'achat."
+)
+_SECOND_HAND_WARNING = (
+    "Prix demandés par des marchands, pas des ventes conclues : un vendeur peut accepter moins. La médiane est "
+    "calculée par son éditeur sur des montres d'occasion dont l'état, la boîte et les papiers varient. Ce n'est pas "
+    "une cote."
 )
 _TECHNICAL_WARNING = "Information technique : une exécution réussie ne signifie pas qu'un prix a été collecté."
 
@@ -138,13 +151,14 @@ class _Builder:
         }
         self.aggregated = self._allowed(Use.PUBLISH_AGGREGATES)
         self.displayed = self._allowed(Use.PUBLISH_RECORDS)
+        self.published = self._allowed(Use.PUBLISH_AGGREGATES, SourceKind.AGGREGATES)
         self.statistics = self._statistics()
 
-    def _allowed(self, use: Use) -> frozenset[str]:
+    def _allowed(self, use: Use, kind: SourceKind = SourceKind.LISTINGS) -> frozenset[str]:
         return frozenset(
             contract.source_id
             for contract in self.contracts.values()
-            if contract.kind is SourceKind.LISTINGS and is_allowed(contract, use, self.today)
+            if contract.kind is kind and is_allowed(contract, use, self.today)
         )
 
     def state(self, code: str, *, has_value: bool = True) -> Availability:
@@ -433,6 +447,78 @@ class _Builder:
                 )
         return tuple(indexes)
 
+    # --- Medians published by a third party
+
+    def second_hand_market(self) -> SecondHandMarket:
+        verified = {(watch.brand, watch.reference_key): watch for watch in self.catalog.watches}
+        held: dict[tuple[str, str, str], list[PublishedMedianRow]] = defaultdict(list)
+        editions: dict[str, set[date]] = defaultdict(set)
+        for code, row in published_medians(self.session, self.published):
+            held[code, row.brand, row.reference_key].append(row)
+            editions[code].add(row.snapshot_on)
+        references = []
+        for (code, brand, key), rows in sorted(held.items()):
+            latest = max(editions[code])
+            world = [row for row in rows if row.area == WORLD]
+            # A reference left out of the latest edition is no longer followed: an old median is not shown as current.
+            if not world or world[-1].snapshot_on != latest:
+                continue
+            current, watch = world[-1], verified.get((brand, key))
+            areas = [row for row in rows if row.snapshot_on == latest and row.area != WORLD]
+            references.append(
+                SecondHandReference(
+                    source_id=code,
+                    price_type=current.price_type,
+                    price_label=PUBLISHED_MEDIAN,
+                    watch_id=watch.watch_id if watch else None,
+                    brand=brand,
+                    model=current.model,
+                    reference=watch.reference_number if watch else current.reference_display,
+                    status=self.state(code),
+                    snapshot_on=current.snapshot_on,
+                    currency=current.currency,
+                    amount=float(current.amount),
+                    amount_eur=_number(current.amount_eur),
+                    fx_rate_date=current.fx_rate_date,
+                    listings_located=sum(row.listings or 0 for row in areas),
+                    areas=tuple(
+                        AreaMedian(
+                            area=row.area,
+                            listings=row.listings or 0,
+                            sellers=row.sellers or 0,
+                            amount=float(row.amount),
+                            amount_eur=_number(row.amount_eur),
+                            gap_ratio=round(float(row.amount / current.amount) - 1, 4),
+                        )
+                        for row in sorted(areas, key=lambda row: (-(row.listings or 0), row.area))
+                    ),
+                    history=tuple(
+                        MedianPoint(
+                            snapshot_on=row.snapshot_on, amount=float(row.amount), amount_eur=_number(row.amount_eur)
+                        )
+                        for row in world
+                    ),
+                )
+            )
+        days = sorted({day for known in editions.values() for day in known})
+        return SecondHandMarket(
+            **self.envelope(
+                codes=editions,
+                price_kinds=(item.price_type for item in references),
+                days=(item.snapshot_on for item in references),
+            ),
+            status=_combined([item.status for item in references]),
+            perimeter=f"{len(references)} références d'occasion de la dernière édition, dont "
+            f"{sum(item.watch_id is not None for item in references)} du catalogue vérifié",
+            observations=sum(item.listings_located for item in references),
+            methodology="Médianes calculées et publiées par la source, reprises sans modification. Montant en dollars "
+            "de l'éditeur, converti en euros au taux de la Banque centrale européenne disponible le jour du relevé. "
+            "Rapprochement avec le catalogue : même marque et même référence. Ces médianes n'entrent dans aucune "
+            "statistique calculée par CADRAN.",
+            warning=_SECOND_HAND_WARNING,
+            data=SecondHandMarketData(editions=tuple(days), references=tuple(references)),
+        )
+
     # --- Sources
 
     def price_comparison(self) -> PriceComparison:
@@ -480,7 +566,7 @@ class _Builder:
         closed = tuple(
             ClosedSource(source_id=contract.source_id, provider=contract.provider_name, reason=reason)
             for contract in self.contracts.values()
-            if contract.kind is SourceKind.LISTINGS
+            if contract.kind in (SourceKind.LISTINGS, SourceKind.AGGREGATES)
             and not contract.source_id.startswith(PARTNER_PREFIX)
             and (reason := refusal(contract, Use.PUBLISH_AGGREGATES, self.today)) is not None
         )
@@ -516,6 +602,14 @@ class _Builder:
             .group_by(SourceRow.code)
         )
         ranges = {code: (first, last, count) for code, first, last, count in rows}
+        median = PublishedMedianRow
+        for code, first, last, count in self.session.execute(
+            select(SourceRow.code, func.min(median.snapshot_on), func.max(median.snapshot_on), func.count(median.id))
+            .join(median, median.source_id == SourceRow.id)
+            .where(SourceRow.code.in_(sorted(self.published)))
+            .group_by(SourceRow.code)
+        ):
+            ranges[code] = (first, last, count)
         rates = self.session.execute(
             select(
                 func.min(ExchangeRateRow.rate_date), func.max(ExchangeRateRow.rate_date), func.count(ExchangeRateRow.id)
@@ -609,6 +703,7 @@ def build_exports(
         builder.reference_prices(recorded),
         builder.price_history(recorded),
         builder.price_comparison(),
+        builder.second_hand_market(),
         builder.source_coverage(),
         builder.data_freshness(),
         builder.pipeline_status(),

@@ -8,7 +8,7 @@ import {
   suggest,
   writeFilters,
 } from "../../src/features/catalogue";
-import { price, watch, watches } from "../data";
+import { price, secondHand, watch, watches } from "../data";
 
 const ids = (list: { watch_id: string }[]) => list.map((w) => w.watch_id);
 const real = watches().watches;
@@ -75,6 +75,23 @@ describe("filtres", () => {
     expect(kept({ price: "retail_offer" })).toEqual([1, 2]);
     expect(kept({ price: "both" })).toEqual([2]);
     expect(kept({ price: "none" })).toEqual([3]);
+  });
+  it("ne confond pas neuf et occasion", () => {
+    const own = [
+      watch({ second_hand: secondHand(9000) }),
+      watch({ prices: [price("retail_list", 300)] }),
+      watch({ second_hand: secondHand(null) }),
+    ];
+    const chosen = (change: object) =>
+      filterWatches(own, { ...NO_FILTER, ...change }).map((w) =>
+        own.indexOf(w),
+      );
+    expect(chosen({ price: "occasion" })).toEqual([0]);
+    expect(chosen({ price: "retail_list" })).toEqual([1]);
+    // Without an exchange rate, no amount in euros: nothing to sort or compare.
+    expect(chosen({ price: "none" })).toEqual([2]);
+    // The list price ranks first; the median of pre-owned watches is not ranked against it.
+    expect(chosen({ sort: "prix-desc" })[0]).toBe(1);
   });
   it("sait isoler une caractéristique non renseignée", () => {
     expect(kept({ movement: "quartz" })).toEqual([2]);

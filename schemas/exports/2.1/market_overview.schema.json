@@ -1,0 +1,665 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$defs": {
+    "Availability": {
+      "enum": [
+        "available",
+        "partial",
+        "insufficient_data",
+        "stale",
+        "not_authorized"
+      ],
+      "title": "Availability",
+      "type": "string"
+    },
+    "DataOrigin": {
+      "description": "Real and synthetic data never share a database.",
+      "enum": [
+        "real",
+        "synthetic"
+      ],
+      "title": "DataOrigin",
+      "type": "string"
+    },
+    "GroupStatistic": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "price_type": {
+          "title": "Price Type",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Availability"
+        },
+        "unit": {
+          "const": "EUR",
+          "default": "EUR",
+          "title": "Unit",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "last_observed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Observed On"
+        },
+        "window_days": {
+          "title": "Window Days",
+          "type": "integer"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "listings": {
+          "title": "Listings",
+          "type": "integer"
+        },
+        "references": {
+          "title": "References",
+          "type": "integer"
+        },
+        "observations": {
+          "title": "Observations",
+          "type": "integer"
+        },
+        "min_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Eur"
+        },
+        "q1_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Q1 Eur"
+        },
+        "median_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Eur"
+        },
+        "q3_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Q3 Eur"
+        },
+        "max_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Eur"
+        },
+        "iqr_eur": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Iqr Eur"
+        },
+        "dispersion": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dispersion"
+        },
+        "change_7d": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change 7D"
+        },
+        "change_7d_listings": {
+          "title": "Change 7D Listings",
+          "type": "integer"
+        },
+        "change_30d": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change 30D"
+        },
+        "change_30d_listings": {
+          "title": "Change 30D Listings",
+          "type": "integer"
+        },
+        "group": {
+          "title": "Group",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source_id",
+        "price_type",
+        "status",
+        "as_of",
+        "last_observed_on",
+        "window_days",
+        "method_version",
+        "listings",
+        "references",
+        "observations",
+        "min_eur",
+        "q1_eur",
+        "median_eur",
+        "q3_eur",
+        "max_eur",
+        "iqr_eur",
+        "dispersion",
+        "change_7d",
+        "change_7d_listings",
+        "change_30d",
+        "change_30d_listings",
+        "group"
+      ],
+      "title": "GroupStatistic",
+      "type": "object"
+    },
+    "MarketOverviewData": {
+      "additionalProperties": false,
+      "properties": {
+        "totals": {
+          "$ref": "#/$defs/Totals"
+        },
+        "statistics": {
+          "items": {
+            "$ref": "#/$defs/PublicStatistic"
+          },
+          "title": "Statistics",
+          "type": "array"
+        },
+        "categories": {
+          "items": {
+            "$ref": "#/$defs/GroupStatistic"
+          },
+          "title": "Categories",
+          "type": "array"
+        },
+        "countries": {
+          "items": {
+            "$ref": "#/$defs/GroupStatistic"
+          },
+          "title": "Countries",
+          "type": "array"
+        },
+        "conditions": {
+          "items": {
+            "$ref": "#/$defs/GroupStatistic"
+          },
+          "title": "Conditions",
+          "type": "array"
+        }
+      },
+      "required": [
+        "totals",
+        "statistics",
+        "categories",
+        "countries",
+        "conditions"
+      ],
+      "title": "MarketOverviewData",
+      "type": "object"
+    },
+    "PublicSource": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "provider": {
+          "title": "Provider",
+          "type": "string"
+        },
+        "license": {
+          "title": "License",
+          "type": "string"
+        },
+        "attribution": {
+          "title": "Attribution",
+          "type": "string"
+        },
+        "terms_url": {
+          "title": "Terms Url",
+          "type": "string"
+        },
+        "coverage_limits": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Coverage Limits"
+        }
+      },
+      "required": [
+        "source_id",
+        "provider",
+        "license",
+        "attribution",
+        "terms_url",
+        "coverage_limits"
+      ],
+      "title": "PublicSource",
+      "type": "object"
+    },
+    "PublicStatistic": {
+      "additionalProperties": false,
+      "properties": {
+        "source_id": {
+          "title": "Source Id",
+          "type": "string"
+        },
+        "price_type": {
+          "title": "Price Type",
+          "type": "string"
+        },
+        "status": {
+          "$ref": "#/$defs/Availability"
+        },
+        "unit": {
+          "const": "EUR",
+          "default": "EUR",
+          "title": "Unit",
+          "type": "string"
+        },
+        "as_of": {
+          "format": "date",
+          "title": "As Of",
+          "type": "string"
+        },
+        "last_observed_on": {
+          "anyOf": [
+            {
+              "format": "date",
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Last Observed On"
+        },
+        "window_days": {
+          "title": "Window Days",
+          "type": "integer"
+        },
+        "method_version": {
+          "title": "Method Version",
+          "type": "string"
+        },
+        "listings": {
+          "title": "Listings",
+          "type": "integer"
+        },
+        "references": {
+          "title": "References",
+          "type": "integer"
+        },
+        "observations": {
+          "title": "Observations",
+          "type": "integer"
+        },
+        "min_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Min Eur"
+        },
+        "q1_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Q1 Eur"
+        },
+        "median_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Median Eur"
+        },
+        "q3_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Q3 Eur"
+        },
+        "max_eur": {
+          "anyOf": [
+            {
+              "description": "Montant en euros",
+              "exclusiveMinimum": 0,
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Max Eur"
+        },
+        "iqr_eur": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Iqr Eur"
+        },
+        "dispersion": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Dispersion"
+        },
+        "change_7d": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change 7D"
+        },
+        "change_7d_listings": {
+          "title": "Change 7D Listings",
+          "type": "integer"
+        },
+        "change_30d": {
+          "anyOf": [
+            {
+              "description": "Rapport sans unité : 0,05 signifie 5 %",
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Change 30D"
+        },
+        "change_30d_listings": {
+          "title": "Change 30D Listings",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_id",
+        "price_type",
+        "status",
+        "as_of",
+        "last_observed_on",
+        "window_days",
+        "method_version",
+        "listings",
+        "references",
+        "observations",
+        "min_eur",
+        "q1_eur",
+        "median_eur",
+        "q3_eur",
+        "max_eur",
+        "iqr_eur",
+        "dispersion",
+        "change_7d",
+        "change_7d_listings",
+        "change_30d",
+        "change_30d_listings"
+      ],
+      "title": "PublicStatistic",
+      "type": "object"
+    },
+    "Totals": {
+      "additionalProperties": false,
+      "description": "Counts over the sources whose contract allows publishing aggregates.",
+      "properties": {
+        "references": {
+          "title": "References",
+          "type": "integer"
+        },
+        "brands": {
+          "title": "Brands",
+          "type": "integer"
+        },
+        "priced_watches": {
+          "title": "Priced Watches",
+          "type": "integer"
+        },
+        "references_in_several_sources": {
+          "title": "References In Several Sources",
+          "type": "integer"
+        },
+        "catalog_references": {
+          "title": "Catalog References",
+          "type": "integer"
+        },
+        "catalog_references_observed": {
+          "title": "Catalog References Observed",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "references",
+        "brands",
+        "priced_watches",
+        "references_in_several_sources",
+        "catalog_references",
+        "catalog_references_observed"
+      ],
+      "title": "Totals",
+      "type": "object"
+    }
+  },
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "default": "2.1",
+      "pattern": "^2\\.\\d+$",
+      "title": "Schema Version",
+      "type": "string"
+    },
+    "name": {
+      "const": "market_overview",
+      "default": "market_overview",
+      "title": "Name",
+      "type": "string"
+    },
+    "data_origin": {
+      "$ref": "#/$defs/DataOrigin"
+    },
+    "generated_at": {
+      "format": "date-time",
+      "title": "Generated At",
+      "type": "string"
+    },
+    "data_as_of": {
+      "anyOf": [
+        {
+          "format": "date",
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Data As Of"
+    },
+    "status": {
+      "$ref": "#/$defs/Availability"
+    },
+    "perimeter": {
+      "title": "Perimeter",
+      "type": "string"
+    },
+    "price_nature": {
+      "additionalProperties": {
+        "type": "string"
+      },
+      "title": "Price Nature",
+      "type": "object"
+    },
+    "observations": {
+      "minimum": 0,
+      "title": "Observations",
+      "type": "integer"
+    },
+    "sources": {
+      "items": {
+        "$ref": "#/$defs/PublicSource"
+      },
+      "title": "Sources",
+      "type": "array"
+    },
+    "methodology": {
+      "title": "Methodology",
+      "type": "string"
+    },
+    "restrictions": {
+      "items": {
+        "type": "string"
+      },
+      "title": "Restrictions",
+      "type": "array"
+    },
+    "warning": {
+      "title": "Warning",
+      "type": "string"
+    },
+    "data": {
+      "$ref": "#/$defs/MarketOverviewData"
+    }
+  },
+  "required": [
+    "data_origin",
+    "generated_at",
+    "data_as_of",
+    "status",
+    "perimeter",
+    "price_nature",
+    "observations",
+    "sources",
+    "methodology",
+    "restrictions",
+    "warning",
+    "data"
+  ],
+  "title": "MarketOverview",
+  "type": "object",
+  "description": "Export public CADRAN, version 2.1"
+}

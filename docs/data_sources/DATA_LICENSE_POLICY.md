@@ -54,6 +54,8 @@ La base garde chaque version d'un contrat avec ses dates d'effet (`source_contra
 | `mywatchprices` | Accordé | Oui | Oui | Oui | Oui | Oui | CC BY 4.0 |
 | `galerie_des_montres` | Accordé | Oui | Oui | Oui | Oui | Oui | Licence Ouverte 2.0 |
 | `mostexpensivewatches` | Accordé | Oui | Oui | Oui | Oui | Oui | CC BY 4.0 |
+| `timepiecehunter` | Accordé | Oui | Oui | Oui | Oui | Oui | CC BY 4.0 |
+| `mazalgo` | Non demandé | Non | Non | Non | Non | Non | CC BY 4.0 annoncée, droits à confirmer |
 | `ebay` | Non demandé | Inconnu | Non | Non | Inconnu | Non | Contrat eBay |
 | `watchcharts` | Non demandé | Inconnu | Inconnu | Non | Non | Non | Contrat commercial |
 | `chrono24` | Non demandé | Non | Non | Non | Non | Non | Aucune |
@@ -65,6 +67,7 @@ La base garde chaque version d'un contrat avec ses dates d'effet (`source_contra
 - Source : MyWatchPrices, https://mywatchprices.com/presse/ (CC BY 4.0)
 - Source : Galerie des Montres, galerie-des-montres.fr (Licence Ouverte 2.0)
 - Source : MostExpensiveWatches.net, Watch auction results 2026 (CC BY 4.0)
+- Source : Timepiece Hunter (timepiecehunter.com), Used Rolex Asking Prices by Country (CC BY 4.0)
 - Source : Banque centrale européenne
 
 Elles accompagnent chaque export JSON et chaque ligne CSV. Les statistiques sont des transformations faites par CADRAN,

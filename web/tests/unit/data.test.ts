@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import {
   load,
   reset,
-  resourceUrl,
+  resourceUrls,
   retry,
   sameRelease,
   statesOf,
@@ -21,6 +21,7 @@ const NAMES = [
   "source_coverage",
   "data_freshness",
   "pipeline_status",
+  "second_hand_market",
 ] as const;
 const kindOf = (key: string, value: unknown) => {
   try {
@@ -37,15 +38,17 @@ describe("validation", () => {
     (n) => {
       expect(kindOf(`exports/${n}`, read(`exports/${n}`))).toBe("accepté");
       const example = JSON.parse(
-        readFileSync(`../schemas/exports/2.0/${n}.example.json`, "utf8"),
+        readFileSync(`../schemas/exports/2.1/${n}.example.json`, "utf8"),
       );
       expect(kindOf(`exports/${n}`, example)).toBe("synthetic");
     },
   );
-  it.each(["manifest", "catalogue", "montres/citizen-nj015081e"])(
-    "%s est accepté",
-    (key) => expect(kindOf(key, read(key))).toBe("accepté"),
-  );
+  it.each([
+    "manifest",
+    "catalogue",
+    "montres/citizen-nj015081e",
+    "montres/rolex-126610ln",
+  ])("%s est accepté", (key) => expect(kindOf(key, read(key))).toBe("accepté"));
   it("refuse une autre version majeure, accepte une version mineure", () => {
     const market = read("exports/market_overview");
     const key = "exports/market_overview";
@@ -122,11 +125,24 @@ describe("chargement", () => {
   });
   it("lie l’adresse d’un fichier à la publication en cours", () => {
     const base = import.meta.env.BASE_URL;
-    expect(resourceUrl("manifest")).toBe(`${base}data/manifest.json`);
-    globalThis.document.documentElement.dataset.release = "2026-12-28T20:10Z";
-    expect(resourceUrl("manifest")).toBe(
+    const { dataset } = globalThis.document.documentElement;
+    expect(resourceUrls("manifest")).toEqual([`${base}data/manifest.json`]);
+    dataset.release = "2026-12-28T20:10Z";
+    dataset.files = "20261228T2010Z";
+    expect(resourceUrls("manifest")).toEqual([
+      `${base}data/releases/20261228T2010Z/manifest.json`,
       `${base}data/manifest.json?v=2026-12-28T20%3A10Z`,
-    );
-    delete globalThis.document.documentElement.dataset.release;
+    ]);
+    delete dataset.release;
+    delete dataset.files;
+  });
+  it("lit la dernière publication quand celle de la page a disparu", async () => {
+    const { dataset } = globalThis.document.documentElement;
+    dataset.files = "20261228T2010Z";
+    const requests = serveData();
+    await load(key);
+    expect(requests).toEqual(["releases/20261228T2010Z/catalogue", key]);
+    expect(statesOf([key])).toEqual(["ready"]);
+    delete dataset.files;
   });
 });

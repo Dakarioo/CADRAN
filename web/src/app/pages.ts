@@ -1,7 +1,7 @@
 // The pages, what each one reads, and how its code is loaded. The browser and the prerendering share this file.
 import type { ComponentType } from "react";
 import { matchPath } from "react-router";
-import { load, type ResourceKey } from "../data/store";
+import { load, peek, type ResourceKey } from "../data/store";
 
 export const PATHS = {
   home: "/",
@@ -69,10 +69,15 @@ export function pageResources({
         "exports/price_comparison",
         "exports/source_coverage",
         "exports/price_history",
+        // Known once the manifest has been read: this file does not exist without a source for it.
+        ...(peek("manifest")?.second_hand
+          ? (["exports/second_hand_market"] as const)
+          : []),
       ];
     case "method":
       return [
         "manifest",
+        "catalogue",
         "exports/market_overview",
         "exports/source_coverage",
         "exports/data_freshness",
@@ -84,7 +89,8 @@ export function pageResources({
 }
 
 /** Starts reading a page before the click ends. */
-export function preload(pathname: string): Promise<unknown> {
+export async function preload(pathname: string): Promise<void> {
   const page = matchPage(pathname);
-  return Promise.all([loadPage(page.name), ...pageResources(page).map(load)]);
+  await Promise.all([loadPage(page.name), ...pageResources(page).map(load)]);
+  await Promise.all(pageResources(page).map(load));
 }

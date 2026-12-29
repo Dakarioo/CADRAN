@@ -8,7 +8,10 @@ from sqlalchemy.orm import Session
 
 from cadran.contracts.registry import ContractRegistry
 from cadran.storage.repository import latest_rate_date
-from cadran.storage.schema import ListingRow, SourceRow
+from cadran.storage.schema import ListingRow, PublishedMedianRow, SourceRow
+
+EDITION_MAX_AGE = timedelta(days=45)
+"""Published medians come once a month, a few days after their snapshot: older than this, an edition is missing."""
 
 
 class Freshness(BaseModel):
@@ -52,4 +55,20 @@ def measure_freshness(
                 is_fresh=last_seen is not None and now - last_seen <= limit,
             )
         )
+    editions = session.execute(
+        select(SourceRow.code, func.max(PublishedMedianRow.snapshot_on))
+        .outerjoin(PublishedMedianRow, PublishedMedianRow.source_id == SourceRow.id)
+        .where(SourceRow.kind == "aggregates")
+        .group_by(SourceRow.code)
+        .order_by(SourceRow.code)
+    )
+    results += [
+        Freshness(
+            subject=f"aggregates:{code}",
+            last_value=snapshot.isoformat() if snapshot else None,
+            is_fresh=snapshot is not None and now.date() - snapshot <= EDITION_MAX_AGE,
+        )
+        for code, snapshot in editions
+        if code in contracts
+    ]
     return results

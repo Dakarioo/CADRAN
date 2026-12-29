@@ -75,6 +75,7 @@ def test_a_part_quoting_a_full_reference_is_never_matched(matcher: CatalogMatche
         ("Rolex 124060 / 126610LN watch", "several_references"),
         ("Seiko automatic watch 124060", "brand_conflict"),
         ("124060 neuve", "brand_not_confirmed"),
+        ("Montre 671006 neuve", "brand_not_confirmed"),
         ("Rolex ou Tudor montre 124060", "several_brands"),
         ("Rolex Submariner montre 124060 ou 116610LN", "second_reference_not_in_catalog"),
         ("Tudor Black Bay 58 39mm montre", "several_models"),
@@ -91,6 +92,10 @@ def test_contradictory_evidence_stays_ambiguous(matcher: CatalogMatcher, title: 
         "Tudor Black Bay 58 79030B 2020",  # close to 79030N, but another watch
         "Rolex Submariner 16610LN 1999",  # must not match 126610LN
         "Omega Speedmaster 311.30.42.30.01.005 montre",
+        "Montre LIP Churchill C18 671947",  # the model name is known, the reference is not
+        "Montre Orient Mako III Kamasu RA-AA0001B",
+        "Laco Augsburg 42 861688.9 montre",
+        "Hamilton Khaki Field Mechanical 38 mm H69999999",
     ],
 )
 def test_a_reference_outside_the_catalogue_is_not_replaced_by_a_neighbour(matcher: CatalogMatcher, title: str) -> None:

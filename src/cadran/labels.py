@@ -15,3 +15,11 @@ PRICE_TYPES = {
     PriceType.SOLD: "prix de vente confirmé par la source",
     PriceType.PROVIDER_ESTIMATE: "estimation d'un fournisseur",
 }
+PUBLISHED_MEDIAN = "médiane de prix demandés pour des montres d'occasion, calculée par son éditeur"
+
+
+def counted(number: int, words: str) -> str:
+    """The number and its words, given in the singular. French counts zero and one in the singular."""
+    if number > 1:
+        words = " ".join(f"{word}s" for word in words.split())
+    return f"{number} {words}"

@@ -18,14 +18,13 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import Engine, String, Table, delete, func, insert, select, text, update
-from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from cadran.contracts.policy import Use, refusal
 from cadran.contracts.registry import ContractRegistry
 from cadran.models import DataOrigin
 from cadran.storage.backup import create_backup, restore_backup, verify_backup
-from cadran.storage.database import current_revision, ensure_origin, open_database
+from cadran.storage.database import current_revision, ensure_origin, open_database, parse_url
 from cadran.storage.inspection import dangling_references
 from cadran.storage.locks import exclusive_run
 from cadran.storage.repository import purge_source, sources_with_data
@@ -117,7 +116,7 @@ def transfer(
     keep_days: int,
     batch: int = BATCH,
 ) -> TransferReport:
-    source, target, now = make_url(source_url), make_url(target_url), clock()
+    source, target, now = parse_url(source_url), parse_url(target_url), clock()
     if source.get_backend_name() != "sqlite":
         raise TransferError("the source must be a SQLite database: between two servers, use a backup")
     if source == target:

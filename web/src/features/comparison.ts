@@ -1,7 +1,8 @@
 import { useSyncExternalStore } from "react";
 import { material, movement } from "../data/labels";
-import type { Price, Watch } from "../types/site";
+import type { Watch } from "../types/site";
 import { number } from "../utils/format";
+import { readingsOf, type Reading } from "./catalogue";
 
 export const MAX_COMPARED = 4;
 export const MIN_COMPARED = 2;
@@ -97,11 +98,11 @@ export function rows(watches: readonly Watch[]): Row[] {
 export interface PriceRow {
   price_type: string;
   source_id: string;
-  prices: (Price | null)[];
+  prices: (Reading | null)[];
   /** Gap between the lowest and the highest price, when at least two prices share nature and source. */
   gap: {
-    low: Price;
-    high: Price;
+    low: Reading;
+    high: Reading;
     lowWatch: Watch;
     highWatch: Watch;
     eur: number;
@@ -112,12 +113,13 @@ export interface PriceRow {
 /** One row per nature of price and source. Prices from two rows are never subtracted. */
 export function priceRows(watches: readonly Watch[]): PriceRow[] {
   const found = new Map<string, PriceRow>();
-  for (const { price_type, source_id } of watches.flatMap((w) => w.prices)) {
+  const readings = watches.map(readingsOf);
+  for (const { price_type, source_id } of readings.flat()) {
     const key = `${price_type} ${source_id}`;
     if (found.has(key)) continue;
-    const prices = watches.map(
-      (w) =>
-        w.prices.find(
+    const prices = readings.map(
+      (own) =>
+        own.find(
           (p) => p.price_type === price_type && p.source_id === source_id,
         ) ?? null,
     );

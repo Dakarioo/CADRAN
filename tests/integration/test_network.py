@@ -1,4 +1,4 @@
-"""Real requests to the five open sources. Left out by default: ``pytest -m network``."""
+"""Real requests to the six open sources. Left out by default: ``pytest -m network``."""
 
 from datetime import UTC, datetime, timedelta
 
@@ -10,6 +10,7 @@ from cadran.collectors.base import HttpFetcher
 from cadran.collectors.ecb.collector import EcbCollector
 from cadran.collectors.product_sheets.galerie_des_montres import GalerieDesMontresCollector
 from cadran.collectors.product_sheets.mywatchprices import MyWatchPricesCollector
+from cadran.collectors.published_medians.collector import PublishedMediansCollector
 from cadran.collectors.wikidata.collector import BRAND_ENTITIES, WikidataCollector
 from cadran.config.settings import Settings
 from cadran.contracts.registry import load_contracts
@@ -44,6 +45,15 @@ def test_auction_results_keep_their_structure(http: HttpFetcher) -> None:
     documented = {PriceType.AUCTION_RESULT, PriceType.SOLD, PriceType.HAMMER_WITH_FEES}
     assert {listing.price_type for listing in batch.listings} <= documented
     assert all(listing.price_dated_on for listing in batch.listings)
+
+
+def test_the_latest_medians_keep_their_structure(http: HttpFetcher) -> None:
+    collector = PublishedMediansCollector(http, load_contracts(Settings().contracts_dir)["timepiecehunter"].access_url)
+    names = collector.editions()
+    assert "2026-12" in names
+    edition = collector.fetch(names[-1])
+    assert len(edition.references) >= 100
+    assert not edition.rejected
 
 
 def test_wikidata_describes_the_five_brands(http: HttpFetcher) -> None:

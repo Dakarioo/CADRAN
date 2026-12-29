@@ -13,7 +13,7 @@ from pydantic import BaseModel, ConfigDict, Field
 from cadran.contracts.models import SourceKind
 from cadran.models import DataOrigin
 
-SCHEMA_VERSION = "2.0"
+SCHEMA_VERSION = "2.1"
 
 Euros = Annotated[float, Field(gt=0, description="Montant en euros")]
 Ratio = Annotated[float, Field(description="Rapport sans unité : 0,05 signifie 5 %")]
@@ -263,6 +263,57 @@ class PriceComparison(Envelope):
     data: PriceComparisonData
 
 
+class AreaMedian(Public):
+    area: str = Field(pattern=r"^[A-Z]{2}$")
+    """Country of the sellers."""
+    listings: int
+    sellers: int
+    amount: float
+    amount_eur: Euros | None
+    gap_ratio: Ratio
+    """Gap with the median of every country."""
+
+
+class MedianPoint(Public):
+    snapshot_on: date
+    amount: float
+    amount_eur: Euros | None
+
+
+class SecondHandReference(Public):
+    """Median of the prices asked for one pre-owned reference, as computed by its publisher."""
+
+    source_id: str
+    price_type: str
+    price_label: str
+    watch_id: str | None
+    """``null`` when the reference is not in the verified catalogue."""
+    brand: str
+    model: str
+    reference: str
+    status: Availability
+    snapshot_on: date
+    currency: str
+    amount: float
+    amount_eur: Euros | None
+    fx_rate_date: date | None
+    listings_located: int
+    """Listings of the countries shown: the worldwide median rests on at least that many."""
+    areas: tuple[AreaMedian, ...]
+    history: tuple[MedianPoint, ...]
+    """One point for each edition, never presented as a trend before enough editions exist."""
+
+
+class SecondHandMarketData(Public):
+    editions: tuple[date, ...]
+    references: tuple[SecondHandReference, ...]
+
+
+class SecondHandMarket(Envelope):
+    name: Literal["second_hand_market"] = "second_hand_market"
+    data: SecondHandMarketData
+
+
 class CoveredSource(Public):
     source_id: str
     status: Availability
@@ -364,6 +415,7 @@ EXPORTS: tuple[type[Envelope], ...] = (
     ReferencePrices,
     PriceHistory,
     PriceComparison,
+    SecondHandMarket,
     SourceCoverage,
     DataFreshness,
     PipelineStatus,

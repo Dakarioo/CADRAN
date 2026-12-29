@@ -327,6 +327,39 @@ class PriceStatisticRow(Base):
     change_30d_listings: Mapped[int]
 
 
+class PublishedMedianRow(Base):
+    """A median computed by its publisher, on a day and for an area. CADRAN stores it and never recomputes it."""
+
+    __tablename__ = "published_medians"
+    __table_args__ = (
+        UniqueConstraint(
+            "source_id", "snapshot_on", "brand", "reference_key", "area", name="uq_published_medians_perimeter"
+        ),
+        CheckConstraint("amount > 0", name="amount_positive"),
+        Index(None, "brand", "reference_key"),
+    )
+
+    id: Mapped[int] = mapped_column(primary_key=True)
+    source_id: Mapped[int] = mapped_column(ForeignKey("sources.id", ondelete="CASCADE"))
+    run_id: Mapped[int] = mapped_column(ForeignKey("pipeline_runs.id"), index=True)
+    snapshot_on: Mapped[date] = mapped_column(Date)
+    brand: Mapped[str] = mapped_column(String(80))
+    reference_key: Mapped[str] = mapped_column(String(60))
+    reference_display: Mapped[str] = mapped_column(String(80))
+    model: Mapped[str] = mapped_column(String(160))
+    area: Mapped[str] = mapped_column(String(2))
+    """Country of the sellers, or ``*`` for every country the publisher follows."""
+    price_type: Mapped[str] = mapped_column(String(20))
+    listings: Mapped[int | None]
+    sellers: Mapped[int | None]
+    amount: Mapped[Decimal] = mapped_column(FixedDecimal(14, 2))
+    currency: Mapped[str] = mapped_column(String(3))
+    amount_eur: Mapped[Decimal | None] = mapped_column(FixedDecimal(14, 2))
+    fx_rate: Mapped[Decimal | None] = mapped_column(FixedDecimal(18, 6))
+    fx_rate_date: Mapped[date | None] = mapped_column(Date)
+    retrieved_at: Mapped[datetime] = mapped_column(UtcDateTime)
+
+
 class PublicationRow(Base):
     """A set of public exports, with the checksum of each file."""
 

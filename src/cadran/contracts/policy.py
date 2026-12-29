@@ -60,7 +60,8 @@ def _needed(contract: SourceContract, use: Use) -> dict[str, Permission]:
     needed = {"storage_allowed": contract.storage_allowed}
     if use is Use.COLLECT:
         return needed
-    if use in (Use.ANALYSE, Use.PUBLISH_AGGREGATES) and contract.kind is SourceKind.LISTINGS:
+    describes_prices = contract.kind in (SourceKind.LISTINGS, SourceKind.AGGREGATES)
+    if use in (Use.ANALYSE, Use.PUBLISH_AGGREGATES) and describes_prices:
         needed["historical_analysis_allowed"] = contract.historical_analysis_allowed
         needed["price_modeling_allowed"] = contract.price_modeling_allowed
     if use is Use.PUBLISH_AGGREGATES:

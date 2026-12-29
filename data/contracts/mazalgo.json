@@ -1,0 +1,53 @@
+{
+  "source_id": "mazalgo",
+  "provider_name": "Mazalgo",
+  "provider_country": null,
+  "provider_url": "https://mazalgo.com/",
+  "kind": "aggregates",
+  "audit_status": "CONDITIONNEL",
+  "access_method": "none",
+  "access_url": "https://mazalgo.com/reports/watch-auction-index",
+  "archives": [],
+  "permission_status": "not_requested",
+  "permission_evidence": [
+    {
+      "statement": "License: CC BY 4.0, attribution required (en-tête du fichier CSV)",
+      "location": "https://mazalgo.com/reports/mazalgo-watch-auction-index-2026-q2.csv",
+      "read_on": "2026-12-28",
+      "method": "direct"
+    },
+    {
+      "statement": "Grailzee, completed watch auction results: Origin of the verified auction records behind Mazalgo's reference-level pricing.",
+      "location": "https://mazalgo.com/blog/top-10-most-traded-references-2026-q3",
+      "read_on": "2026-12-29",
+      "method": "direct"
+    },
+    {
+      "statement": "You may also not use any software robots, spider, crawlers, or other data gathering or extraction tools, whether automated or manual, to access, acquire, copy, monitor, scrape or aggregate the Digital Services, Content or any portion thereof.",
+      "location": "https://grailzee.com/pages/terms-of-use",
+      "read_on": "2026-12-29",
+      "method": "direct"
+    }
+  ],
+  "license": "CC BY 4.0 annoncée, droits en amont non établis",
+  "terms_url": "https://mazalgo.com/reports/watch-auction-index",
+  "allowed_fields": [],
+  "price_types": [
+    "hammer"
+  ],
+  "coverage_limits": "Médianes de ventes aux enchères calculées par l'éditeur sur 1 000 références, d'octobre 2025 à juin 2026.",
+  "storage_allowed": "denied",
+  "retention_days": 0,
+  "historical_analysis_allowed": "unknown",
+  "price_modeling_allowed": "unknown",
+  "public_aggregation_allowed": "unknown",
+  "public_display_allowed": "unknown",
+  "redistribution_allowed": "unknown",
+  "commercial_use_allowed": "unknown",
+  "attribution_required": true,
+  "attribution": "Source : Mazalgo Watch Auction Market Index",
+  "refresh_interval_days": 90,
+  "last_verified_at": "2026-12-29",
+  "expires_at": null,
+  "notes": "Une licence ne porte que sur les droits de celui qui l'accorde. Les ventes viennent de Grailzee, qui interdit toute extraction ou agrégation sans accord écrit, et Mazalgo ne montre aucun accord. À rouvrir si Mazalgo ou Grailzee confirme par écrit que l'index peut être réutilisé."
+}

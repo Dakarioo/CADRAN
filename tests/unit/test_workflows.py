@@ -7,9 +7,11 @@ from zoneinfo import ZoneInfo
 import pytest
 
 from cadran.config.settings import PROJECT_ROOT
+from cadran.contracts.registry import load_contracts
 from cadran.pipelines.daily import STEPS
 
 WORKFLOWS = PROJECT_ROOT / ".github" / "workflows"
+CONTRACTS = PROJECT_ROOT / "data" / "contracts"
 DAILY = (WORKFLOWS / "daily.yml").read_text(encoding="utf-8")
 PAGES = (WORKFLOWS / "pages.yml").read_text(encoding="utf-8")
 PREPARE_DATA = (WORKFLOWS.parents[1] / "web/scripts/prepare-data.mjs").read_text(encoding="utf-8")
@@ -27,9 +29,19 @@ def test_the_schedule_is_a_quarter_past_six_in_paris_all_year() -> None:
     assert departures == [5, 4]  # a fixed UTC time would drift by one hour in summer
 
 
+def test_a_dropped_start_is_caught_up_the_same_day() -> None:
+    # 29 December 2026: the first scheduled start never came. The second one does not depend on the time zone field.
+    first, second = re.findall(r'cron: "(\d+) (\d+) \* \* \*"', DAILY)
+    assert first == ("15", "6")
+    assert 4 <= int(second[1]) - 5 < 12
+    assert second[0] != "0"  # GitHub is busiest at the start of every hour
+
+
 def test_every_manual_choice_is_a_real_step() -> None:
     choices = re.findall(r"^          - (\S+)$", DAILY.split("options:", 1)[1].split("default:", 1)[0], re.MULTILINE)
-    assert set(choices) - {"toutes"} <= set(STEPS)
+    archives = {f"archive:{code}" for code, contract in load_contracts(CONTRACTS).items() if contract.archives}
+    assert set(choices) - {"toutes"} <= {*STEPS, *archives}
+    assert archives <= set(choices)
     assert {name for name in STEPS if ":" in name} <= set(choices)
 
 
@@ -38,7 +50,7 @@ def test_runs_never_overlap_and_always_end() -> None:
     assert re.search(r"timeout-minutes: \d+", DAILY)
 
 
-@pytest.mark.parametrize("name", ["ci.yml", "daily.yml"])
+@pytest.mark.parametrize("name", ["ci.yml", "daily.yml", "surveillance.yml"])
 def test_workflows_cannot_write_to_the_repository(name: str) -> None:
     text = (WORKFLOWS / name).read_text(encoding="utf-8")
     assert "contents: read" in text
@@ -112,3 +124,25 @@ def test_the_site_is_tested_before_and_checked_after_its_publication() -> None:
     assert "needs: build" in job("deploy")
     assert "needs: [build, deploy]" in job("verify")
     assert "cancel-in-progress: false" in PAGES
+
+
+def test_a_change_of_contract_is_applied_without_any_collection() -> None:
+    trigger = DAILY.split("\non:\n", 1)[1].split("\n  schedule:", 1)[0]
+    assert re.findall(r'- "([^"]+)"', trigger) == ["data/contracts/**"]
+    assert 'if [[ "$GITHUB_EVENT_NAME" == "push" ]]; then only=(--only retention analytics); fi' in step("Pipeline")
+    # The suspension of the schedule never keeps a withdrawn source online.
+    assert "github.event_name != 'schedule' || vars.CADRAN_SCHEDULE != 'false'" in DAILY
+    # A source out of order does not prevent the publication, in this case only.
+    assert "github.event.workflow_run.event == 'push' && '--allow-failed-sources'" in job("build")
+    # Built at once, the site would find no set of files without the withdrawn source.
+    assert "data/contracts" not in PAGES
+
+
+def test_the_assessment_reads_and_never_changes_anything() -> None:
+    text = (WORKFLOWS / "surveillance.yml").read_text(encoding="utf-8")
+    assert "cadran watch" in text
+    assert "secrets." not in text
+    assert "cadran run" not in text
+    assert "update" not in re.sub(r"updatedAt", "", text.split("dependances:", 1)[1])
+    # Three hours after the collection: late enough for a delayed start, early enough for the same morning.
+    assert re.findall(r'cron: "([^"]+)"\n\s+timezone: "([^"]+)"', text) == [("30 9 * * *", "Europe/Paris")]

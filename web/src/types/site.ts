@@ -4,6 +4,7 @@ import type {
   PublicSource,
   RecordedPrice,
   ReferenceSeries,
+  SecondHandReference,
 } from "./exports";
 
 /** Written by scripts/prepare-data.mjs. Raise the major version in both places when a field changes. */
@@ -25,17 +26,40 @@ export interface ManifestSource extends PublicSource {
 export interface Manifest extends Dated {
   /** Moment of the publication of the site: says nothing about the age of the data. */
   published_at: string;
+  /** Folder of this publication: data/releases/<release>/. */
+  release: string;
   origin: {
     kind: "daily_run" | "live_site" | "local" | "repository";
     run_id: string | null;
   };
   commit: string | null;
   candidates: number;
+  /** Version of the exports behind these pages. */
+  export_schema: string;
+  /** Medians of pre-owned watches, when a source allows their publication. */
+  second_hand: {
+    source_id: string;
+    references: number;
+    brands: string[];
+    snapshot_on: string;
+  } | null;
   sources: ManifestSource[];
   files: Record<string, { bytes: number; sha256: string }>;
 }
 
 export type Price = Omit<RecordedPrice, "price_label">;
+
+/** Median of asking prices, computed by its publisher. It is not the price of one watch. */
+export interface SecondHand {
+  source_id: string;
+  snapshot_on: string;
+  currency: string;
+  amount: number;
+  /** ``null`` when no exchange rate was known on that day. */
+  amount_eur: number | null;
+  listings: number;
+  countries: number;
+}
 
 export interface Watch {
   watch_id: string;
@@ -49,6 +73,7 @@ export interface Watch {
   water_resistance_m: number | null;
   release_year: number | null;
   prices: Price[];
+  second_hand: SecondHand | null;
 }
 
 export interface Catalogue extends Dated {
@@ -60,6 +85,7 @@ export interface WatchDetail extends Watch {
   source_verified_at: string;
   verification_method: "official_page" | "search_index";
   history: Omit<ReferenceSeries, "watch_id">[];
+  second_hand_market: SecondHandReference | null;
   comparison: {
     verdict: "comparable" | "gtin_conflict" | "diameter_conflict";
     gap_eur: number | null;

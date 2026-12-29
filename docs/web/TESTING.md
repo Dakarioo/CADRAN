@@ -2,16 +2,19 @@
 
 | Niveau | Outil | Nombre | Objet |
 |---|---|---|---|
-| Unitaire | Vitest | 129 | Formats, recherche, filtres, tri, comparaison, historique, validation, contrats, choix du relevé, échec de collecte, jetons |
-| Intégration | Vitest, React Testing Library | 41 | Application entière à une adresse, avec les fichiers réels de l'instantané |
-| Scénarios | Playwright, axe-core | 37 | Site construit, dans un navigateur |
-| Workflows | pytest | 13 | Permissions, ordre des étapes, exigence d'une collecte réussie |
+| Unitaire | Vitest | 147 | Formats, recherche, filtres, tri, comparaison, historique, validation, contrats, choix du relevé, échec de collecte, jetons |
+| Intégration | Vitest, React Testing Library | 58 | Application entière à une adresse, avec les fichiers réels de l'instantané |
+| Scénarios | Playwright, axe-core | 40 | Site construit, dans un navigateur |
+| Workflows | pytest | 17 | Permissions, ordre des étapes, exigence d'une collecte réussie |
 
 ## Données de test
 
-Les tests unitaires et d'intégration lisent l'instantané réel `reports/phase_03/exports`, qui ne change pas d'un jour à
+Les tests unitaires et d'intégration lisent l'instantané réel `reports/phase_05/exports`, qui ne change pas d'un jour à
 l'autre. Les montres et les séries inventées portent la mention « Essai » ou un commentaire et ne quittent pas le dossier
 `tests`. Les exemples synthétiques de `schemas/` servent à prouver que le site les refuse.
+
+Un test vérifie que chaque page annonce tous les fichiers qu'elle lit : un oubli casse la page au premier affichage, sans
+erreur dans les autres suites.
 
 Les scénarios lisent le catalogue du site testé. Aucun prix n'y est écrit : ils restent valables avec le relevé du jour, en
 local comme en ligne.
@@ -39,11 +42,11 @@ CADRAN_LIVE_URL=https://dakarioo.github.io/CADRAN/ npm run test:e2e    # sur le 
 
 Sous PowerShell : `$env:CADRAN_BROWSERS = "tous"; npm run test:e2e`.
 
-| Navigateur, le 28 décembre 2026 | Résultat |
+| Navigateur, le 29 décembre 2026 | Résultat |
 |---|---|
-| Chromium, ordinateur et téléphone | 37 sur 37 |
-| Firefox | 35 sur 35 |
-| WebKit, ordinateur et iPhone simulé | 36 sur 37 : dans Safari, Tab ignore les liens par défaut |
+| Chromium, ordinateur et téléphone | 40 sur 40 |
+| Firefox | 37 sur 37 |
+| WebKit, ordinateur et iPhone simulé | 39 sur 40 : dans Safari, Tab ignore les liens par défaut |
 
 La vérification GitHub utilise Chromium.
 

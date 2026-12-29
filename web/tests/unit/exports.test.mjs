@@ -18,10 +18,13 @@ import {
   loadExports,
   readContract,
   REPOSITORY,
+  SCHEMA_DIRECTORY,
 } from "../../scripts/lib/exports.mjs";
 import { joinCatalogue } from "../../scripts/lib/site-data.mjs";
 
-const SNAPSHOT = join(REPOSITORY, "reports/phase_03/exports");
+const SNAPSHOT = join(REPOSITORY, "reports/phase_05/exports");
+/** Real files written before the medians of pre-owned watches: what the site had online until Phase 05. */
+const OLDER_VERSION = join(REPOSITORY, "reports/phase_03/exports");
 const readJson = (path) => JSON.parse(readFileSync(path, "utf8"));
 const now = new Date("2026-12-28T20:00:00Z");
 const source = { source_id: "s", license: "CC BY 4.0" };
@@ -66,7 +69,7 @@ describe("fichiers", () => {
     expect(() =>
       checkEnvelope(
         name,
-        readJson(join(REPOSITORY, `schemas/exports/2.0/${name}.example.json`)),
+        readJson(join(SCHEMA_DIRECTORY, `${name}.example.json`)),
       ),
     ).toThrow(/données réelles/);
   });
@@ -75,6 +78,23 @@ describe("fichiers", () => {
     expect(() =>
       checkEnvelope("market_overview", { ...market, schema_version: "3.0" }),
     ).toThrow(/version 3.0/);
+  });
+  it("lit encore la version précédente, sans inventer le fichier qu’elle n’a pas", () => {
+    const documents = loadExports(OLDER_VERSION, now, anyContract);
+    expect(documents.market_overview.schema_version).toBe("2.0");
+    expect(documents.second_hand_market).toBeUndefined();
+    const incomplete = copy();
+    rmSync(join(incomplete, "second_hand_market.json"));
+    expect(() => loadExports(incomplete, now, anyContract)).toThrow(/ENOENT/);
+  });
+  it("exige le droit d’affichage de la source des médianes", () => {
+    const refused = (id) =>
+      id === "timepiecehunter"
+        ? { ...anyContract(id), public_display_allowed: "denied" }
+        : anyContract(id);
+    expect(() => loadExports(SNAPSHOT, now, refused)).toThrow(
+      /timepiecehunter : public_display_allowed = denied/,
+    );
   });
   it("refuse un champ manquant et dit lequel", () => {
     const market = readJson(join(SNAPSHOT, "market_overview.json"));
@@ -106,8 +126,9 @@ describe("fichiers", () => {
     const text = EXPORT_NAMES.map((n) =>
       readFileSync(join(SNAPSHOT, `${n}.json`), "utf8"),
     ).join();
+    // « sellers » counts the sellers of a country, and names none of them.
     expect(text).not.toMatch(
-      /payload|raw_|seller|api_key|password|postgres|[A-Z]:\\\\|\/home\//i,
+      /payload|raw_|seller(?!s")|api_key|password|postgres|[A-Z]:\\\\|\/home\//i,
     );
   });
 });
@@ -163,6 +184,26 @@ describe("catalogue", () => {
     reference_number: "1",
     case_diameter_mm: 40,
   };
+  it("garde la médiane d’occasion à côté des prix, jamais parmi eux", () => {
+    const median = {
+      watch_id: "a-1",
+      source_id: "s",
+      snapshot_on: "2026-12-13",
+      currency: "USD",
+      amount: 100,
+      amount_eur: 92,
+      listings_located: 21,
+      areas: [{}, {}, {}],
+    };
+    const [watch] = joinCatalogue(
+      [reference],
+      [entry],
+      new Map([["a-1", median]]),
+    );
+    expect(watch.prices).toEqual([]);
+    expect(watch.second_hand).toMatchObject({ listings: 21, countries: 3 });
+    expect(joinCatalogue([reference], [entry])[0].second_hand).toBeNull();
+  });
   it("complète par les faits du fabricant et laisse vide l’inconnu", () => {
     const [watch] = joinCatalogue([reference], [entry]);
     expect(watch.case_diameter_mm).toBe(40);
@@ -170,7 +211,9 @@ describe("catalogue", () => {
   });
   it("retire une référence sortie du catalogue vérifié", () => {
     const warnings = [];
-    expect(joinCatalogue([reference], [], (w) => warnings.push(w))).toEqual([]);
+    expect(
+      joinCatalogue([reference], [], new Map(), (w) => warnings.push(w)),
+    ).toEqual([]);
     expect(warnings).toHaveLength(1);
   });
   it("s’arrête si l’identité ne correspond plus", () =>
@@ -226,6 +269,16 @@ describe.runIf(isPublishable())("choix du relevé", () => {
     expect(code).toBe(0);
     expect(text).toContain("Retenu : live_site");
   });
+  // The snapshot comes from the database of a computer. Published for being newer, it would put dates online that
+  // the automatic history does not have, and the next daily runs would be refused as shorter.
+  it("ne prend l’instantané du dépôt qu’à défaut d’un autre relevé, même s’il est plus récent", () => {
+    const { code, text } = run(
+      `--from=live_site=${older()}`,
+      `--from=repository=${SNAPSHOT}`,
+    );
+    expect(code).toBe(0);
+    expect(text).toContain("Retenu : live_site");
+  });
   it("refuse un relevé presque vide, même plus récent", () => {
     const empty = copy();
     for (const name of EXPORT_NAMES) {
@@ -248,12 +301,15 @@ describe.runIf(isPublishable())("choix du relevé", () => {
       v.data.last_run_status = "failed";
       v.data.sources.find((s) => s.source_id === id).consecutive_failures = 2;
     });
-  it("publie malgré un refus de Wikidata, qui ne donne aucun prix", () => {
-    const set = `--from=daily_run=${failing("wikidata")}`;
-    const { code, text } = run(set, "--require=daily_run");
-    expect(code).toBe(0);
-    expect(text).toContain("Retenu : daily_run");
-  });
+  it.each(["wikidata", "timepiecehunter"])(
+    "publie malgré une panne de %s, qui ne donne aucun prix du jour",
+    (id) => {
+      const set = `--from=daily_run=${failing(id)}`;
+      const { code, text } = run(set, "--require=daily_run");
+      expect(code).toBe(0);
+      expect(text).toContain("Retenu : daily_run");
+    },
+  );
   it.each(["ecb", "mywatchprices", "galerie_des_montres"])(
     "ne publie rien si %s a échoué",
     (id) => {

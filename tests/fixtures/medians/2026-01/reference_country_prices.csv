@@ -1,0 +1,10 @@
+reference,model,country_code,country,listings,sources,median_asking_usd,worldwide_median_usd,gap_percent,snapshot_date
+126610LN,Submariner,DE,Germany,12,3,10500,10400,1.0,2026-01-12
+126610LN,Submariner,FR,France,7,2,11200,10400,7.7,2026-01-12
+126610LN,Submariner,US,United States,22,5,10300,10400,-1.0,2026-01-12
+99990,Datejust,DE,Germany,5,1,5100,5100,0.0,2026-01-12
+99990,Datejust,FR,France,5,2,5600,5100,9.8,2026-01-12
+99990,Datejust,US,United States,9,3,4900,5100,-3.9,2026-01-12
+124060,Submariner,DE,Germany,6,2,9100,9000,1.1,2026-01-12
+124060,Submariner,FR,France,5,2,9600,9000,6.7,2026-01-12
+124060,Submariner,US,United States,11,4,8900,9000,-1.1,2026-01-12

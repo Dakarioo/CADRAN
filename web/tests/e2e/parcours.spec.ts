@@ -1,13 +1,21 @@
-import { errorsExpected, expect, flat, interactive, test } from "./fixtures";
+import {
+  dataFile,
+  errorsExpected,
+  expect,
+  flat,
+  interactive,
+  test,
+} from "./fixtures";
 
-test("1. ouvrir le site", async ({ page }) => {
+test("1. ouvrir le site", async ({ page, catalogue }) => {
   const response = await page.goto("");
   expect(response!.status()).toBe(200);
   await expect(page).toHaveTitle(/CADRAN/);
   await expect(page.getByRole("heading", { level: 1 })).toContainText(
     "Observer",
   );
-  await expect(page.locator(".bar .track i").first()).toBeVisible();
+  if (catalogue.some((w) => w.prices.length))
+    await expect(page.locator(".bar .track i").first()).toBeVisible();
 });
 
 test("2. aller au catalogue", async ({ page, catalogue }) => {
@@ -43,9 +51,12 @@ test("3 et 4. rechercher une référence et ouvrir sa fiche", async ({
 });
 
 test("5. comparer deux montres", async ({ page, catalogue }) => {
-  const [first, second] = catalogue.filter((w) =>
+  const listed = catalogue.filter((w) =>
     w.prices.some((p) => p.price_type === "retail_list"),
   );
+  // Two watches of one source when it is there. Its withdrawal must not stop the publication.
+  const [first, second] =
+    listed.length > 1 ? listed : catalogue.filter((w) => w.prices.length);
   await page.goto("explorer");
   await interactive(page);
   for (const { reference } of [first!, second!]) {
@@ -63,7 +74,7 @@ test("5. comparer deux montres", async ({ page, catalogue }) => {
   );
   const table = page.getByRole("table");
   await expect(table.getByRole("columnheader")).toHaveCount(3);
-  await expect(table).toContainText("Prix conseillé");
+  if (listed.length > 1) await expect(table).toContainText("Prix conseillé");
   await expect(
     page.getByRole("heading", { name: "Lecture des prix" }),
   ).toBeVisible();
@@ -75,7 +86,8 @@ test("5. comparer deux montres", async ({ page, catalogue }) => {
 });
 
 test("6. consulter les données de prix", async ({ page, catalogue }) => {
-  const watch = catalogue.find((w) => w.prices.length === 2)!;
+  const most = Math.max(...catalogue.map((w) => w.prices.length));
+  const watch = catalogue.find((w) => w.prices.length === most)!;
   await page.goto(`montres/${watch.watch_id}`);
   const prices = page.locator(".prices");
   for (const price of watch.prices) {
@@ -87,10 +99,13 @@ test("6. consulter les données de prix", async ({ page, catalogue }) => {
   }
   await page.goto("marche");
   await interactive(page);
+  // The choice exists only between two sources.
   const tabs = page.getByRole("group", { name: "Source et nature du prix" });
-  await tabs.getByRole("button", { name: /^Prix affiché/ }).click();
-  await expect(page).toHaveURL(/perimetre=/);
-  await expect(page.locator(".readout")).toContainText("Galerie des Montres");
+  if (await tabs.count()) {
+    await tabs.getByRole("button").last().click();
+    await expect(page).toHaveURL(/perimetre=/);
+  }
+  await expect(page.locator(".readout").first()).toBeVisible();
   // A bar explains itself on hover, and its value is also in a table.
   await page.locator(".bar .track").first().hover();
   await expect(page.locator(".tip").first()).toBeVisible();
@@ -100,6 +115,42 @@ test("6. consulter les données de prix", async ({ page, catalogue }) => {
       .getByRole("row")
       .nth(1),
   ).toBeVisible();
+});
+
+test("une page ne lit que les fichiers de sa publication", async ({ page }) => {
+  const read: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/data/")) read.push(new URL(r.url()).pathname);
+  });
+  await page.goto("marche");
+  await interactive(page);
+  const folder = await page.locator("html").getAttribute("data-files");
+  expect(folder).toMatch(/^\d{8}T\d+Z$/);
+  expect(read.length).toBeGreaterThan(5);
+  expect(read.filter((p) => !p.includes(`/releases/${folder}/`))).toEqual([]);
+});
+
+test("6 bis. lire les prix demandés d’occasion", async ({
+  page,
+  catalogue,
+}) => {
+  const watch = catalogue.find((w) => w.second_hand);
+  test.skip(!watch, "aucune médiane d’occasion dans ce relevé");
+  await page.goto(`montres/${watch!.watch_id}`);
+  await interactive(page);
+  await expect(page.locator(".prices")).toContainText("Prix demandé, occasion");
+  await expect(page.locator(".areas .bar")).toHaveCount(
+    watch!.second_hand!.countries + 1,
+  );
+  await page.goto("marche");
+  await interactive(page);
+  await page
+    .getByRole("combobox", { name: "Référence d’occasion" })
+    .selectOption(watch!.reference);
+  await expect(page).toHaveURL(new RegExp(`occasion=${watch!.reference}`));
+  await expect(page.locator(".areas .bar")).toHaveCount(
+    watch!.second_hand!.countries + 1,
+  );
 });
 
 test("7. atteindre les sources et télécharger un fichier", async ({
@@ -146,18 +197,18 @@ test("8. recharger une page profonde", async ({ page, catalogue }) => {
 });
 
 test("10. données indisponibles", errorsExpected, async ({ page }) => {
-  await page.route("**/data/catalogue.json*", (route) => route.abort());
+  await page.route(dataFile("catalogue"), (route) => route.abort());
   await page.goto("explorer");
   await expect(
     page.getByRole("heading", { name: "Relevé indisponible" }),
   ).toBeVisible();
   // The prerendered prices disappear: they could not be checked.
   expect(await page.locator("main").textContent()).not.toContain("€");
-  await page.unroute("**/data/catalogue.json*");
+  await page.unroute(dataFile("catalogue"));
   await page.getByRole("button", { name: "Réessayer" }).click();
   await expect(page.locator(".card").first()).toBeVisible();
 
-  await page.route("**/data/exports/market_overview.json*", (route) =>
+  await page.route(dataFile("exports/market_overview"), (route) =>
     route.fulfill({
       json: { data_origin: "synthetic", name: "market_overview" },
     }),
@@ -168,27 +219,32 @@ test("10. données indisponibles", errorsExpected, async ({ page }) => {
   ).toBeVisible();
 });
 
-test("pendant une mise en ligne, l’ancienne page prend les nouvelles données", async ({
-  page,
-}) => {
-  await page.route("**/data/manifest.json*", async (route) => {
-    const response = await route.fetch();
-    const manifest = await response.json();
-    await route.fulfill({
-      response,
-      json: {
-        ...manifest,
-        data_as_of: "2027-01-15",
-        published_at: "2027-01-15T06:20:00.000Z",
-      },
+test(
+  "une ancienne page sans son dossier prend les dernières données",
+  errorsExpected,
+  async ({ page }) => {
+    await page.route("**/data/releases/**", (route) =>
+      route.fulfill({ status: 404, body: "" }),
+    );
+    await page.route("**/data/manifest.json*", async (route) => {
+      const response = await route.fetch();
+      const manifest = await response.json();
+      await route.fulfill({
+        response,
+        json: {
+          ...manifest,
+          data_as_of: "2027-01-15",
+          published_at: "2027-01-15T06:20:00.000Z",
+        },
+      });
     });
-  });
-  await page.goto("");
-  await interactive(page);
-  await expect(
-    page.locator("header").getByText("15 janvier 2027"),
-  ).toBeVisible();
-});
+    await page.goto("");
+    await interactive(page);
+    await expect(
+      page.locator("header").getByText("15 janvier 2027"),
+    ).toBeVisible();
+  },
+);
 
 test(
   "une adresse inconnue répond 404 et propose un retour",

@@ -25,6 +25,7 @@ from cadran.storage.schema import (
     ListingRow,
     PipelineRunRow,
     PublicationRow,
+    PublishedMedianRow,
     QualityIssueRow,
     SourceRow,
 )
@@ -37,7 +38,12 @@ SUSPECT_RULES = {
     "collection_grew": "volume anormalement élevé",
     "source_schema_changed": "colonnes modifiées par la source",
 }
-_PREFIXES = {SourceKind.EXCHANGE_RATES: "fx", SourceKind.METADATA: "enrich", SourceKind.LISTINGS: "listings"}
+_PREFIXES = {
+    SourceKind.EXCHANGE_RATES: "fx",
+    SourceKind.METADATA: "enrich",
+    SourceKind.LISTINGS: "listings",
+    SourceKind.AGGREGATES: "aggregates",
+}
 
 
 class State(StrEnum):
@@ -143,7 +149,7 @@ def _source_health(
     failures = next(
         (rank for rank, (_, step) in enumerate(attempts) if step["status"] == StepStatus.SUCCESS.value), len(attempts)
     )
-    subject = "exchange_rates" if contract.kind is SourceKind.EXCHANGE_RATES else f"listings:{code}"
+    subject = "exchange_rates" if contract.kind is SourceKind.EXCHANGE_RATES else step_name
     fresh = freshness.get(subject)
     metrics: dict[str, Any] = success[1]["metrics"] if success else {}
     fetched = metrics.get("fetched", metrics.get("received", metrics.get("models")))
@@ -232,8 +238,13 @@ def _observations(session: Session) -> dict[str, int]:
         .group_by(SourceRow.code)
     )
     counts = {code: count for code, count in rows}
+    medians = session.execute(
+        select(SourceRow.code, func.count(PublishedMedianRow.id))
+        .join(PublishedMedianRow, PublishedMedianRow.source_id == SourceRow.id)
+        .group_by(SourceRow.code)
+    )
     rates = session.scalar(select(func.count(ExchangeRateRow.id)))
-    return {**counts, "ecb": rates or 0}
+    return {**counts, **{code: count for code, count in medians}, "ecb": rates or 0}
 
 
 def _overall(sources: tuple[SourceHealth, ...]) -> State:

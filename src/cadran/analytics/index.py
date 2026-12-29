@@ -16,6 +16,7 @@ from datetime import date, timedelta
 from pydantic import BaseModel, ConfigDict
 
 from cadran.analytics.statistics import PricePoint, StatisticStatus
+from cadran.labels import counted
 
 INDEX_VERSION = "1"
 STEP_DAYS = 7
@@ -87,9 +88,12 @@ def constant_index(points: Iterable[PricePoint]) -> ConstantIndex:
     reasons = [
         text
         for is_missing, text in (
-            (len(dates) < MIN_DATES, f"{len(dates)} dates hebdomadaires sur {MIN_DATES} nécessaires"),
-            (span < MIN_SPAN_DAYS, f"{span} jours d'historique sur {MIN_SPAN_DAYS} nécessaires"),
-            (len(panel) < MIN_PANEL, f"{len(panel)} références suivies de bout en bout sur {MIN_PANEL} nécessaires"),
+            (len(dates) < MIN_DATES, f"{counted(len(dates), 'date hebdomadaire')} sur {MIN_DATES} nécessaires"),
+            (span < MIN_SPAN_DAYS, f"{counted(span, 'jour')} d'historique sur {MIN_SPAN_DAYS} nécessaires"),
+            (
+                len(panel) < MIN_PANEL,
+                f"{counted(len(panel), 'référence suivie')} de bout en bout sur {MIN_PANEL} nécessaires",
+            ),
             (coverage < MIN_COVERAGE, f"{coverage:.0%} du panier initial encore présent sur {MIN_COVERAGE:.0%}"),
         )
         if is_missing

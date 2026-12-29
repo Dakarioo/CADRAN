@@ -10,6 +10,7 @@ import {
   plural,
   shortDate,
 } from "../../src/utils/format";
+import { gapBound } from "../../src/utils/scale";
 
 const flat = (text: string) => text.replace(/[\u00a0\u202f]/g, " ");
 
@@ -80,4 +81,11 @@ describe("dates", () => {
     expect(daysBetween("2026-03-28", "2026-03-30")).toBe(2);
     expect(daysBetween("2026-12-28", "2027-01-01")).toBe(4);
   });
+});
+
+it("centre l’axe des écarts sur zéro avec une borne ronde", () => {
+  expect(gapBound([0.02, -0.031])).toBe(0.05);
+  expect(gapBound([0.2, -0.1])).toBe(0.2);
+  expect(gapBound([-0.5069])).toBe(0.6);
+  expect(gapBound([1.4])).toBe(2);
 });

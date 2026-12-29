@@ -2,7 +2,8 @@
 
 Dimensions, indicateurs, états, comparaison entre sources et indice. Formules des quantiles et des variations :
 [PRICE_STATISTICS.md](../methodology/PRICE_STATISTICS.md). Organisation du code :
-[ANALYTICS_ENGINE.md](../architecture/ANALYTICS_ENGINE.md). Chiffres du 28 décembre 2026.
+[ANALYTICS_ENGINE.md](../architecture/ANALYTICS_ENGINE.md). Chiffres du 28 décembre 2026, avant la Phase 05 ; contrôles et
+chiffres suivants : [PHASE_05_DATA_QUALITY.md](PHASE_05_DATA_QUALITY.md).
 
 ## Ce qui change
 
@@ -133,7 +134,7 @@ n'y figurent pas.
 
 ## Exports
 
-Huit fichiers JSON et deux CSV, au schéma 2.0 : [ANALYTICS_ENGINE.md](../architecture/ANALYTICS_ENGINE.md#exports). Chaque
+Neuf fichiers JSON et deux CSV, au schéma 2.1 : [ANALYTICS_ENGINE.md](../architecture/ANALYTICS_ENGINE.md#exports). Chaque
 fichier contient la méthode, les restrictions, les mentions de source et l'avertissement à afficher.
 
 ## Limites

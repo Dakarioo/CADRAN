@@ -1,3 +1,4 @@
+import csv
 from pathlib import Path
 
 import pytest
@@ -6,6 +7,7 @@ from cadran.config.settings import PROJECT_ROOT
 from cadran.matching.evaluation import SAMPLE_COLUMNS, EvaluationError, LabelledTitle, evaluate, read_annotations
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import ItemKind
+from cadran.spreadsheet import inert
 
 OMEGA = "omega-31030425001001"
 
@@ -42,6 +44,19 @@ def test_measures(matcher: CatalogMatcher) -> None:
 def test_the_category_is_used_and_measured(matcher: CatalogMatcher) -> None:
     result = evaluate([label("Omega Speedmaster 310.30.42.50.01.001", OMEGA, category="Bracelets de montre")], matcher)
     assert result.by_category["Bracelets de montre"].recall == 0.0
+
+
+def test_a_title_cannot_run_in_the_spreadsheet_of_the_annotator(tmp_path: Path, matcher: CatalogMatcher) -> None:
+    title = '=HYPERLINK("https://x.invalid";"Omega")'
+    assert inert(title) == f"'{title}"
+    assert [inert(value) for value in ("Omega", 12, None)] == ["Omega", 12, None]
+    path = tmp_path / "annotations.csv"
+    with path.open("w", encoding="utf-8", newline="") as stream:
+        writer = csv.DictWriter(stream, SAMPLE_COLUMNS)
+        writer.writeheader()
+        answers = {"expected_kind": "other", "reference_identifiable": "no", "expected_watch_id": "none"}
+        writer.writerow(dict.fromkeys(SAMPLE_COLUMNS, "") | {"title": inert(title)} | answers)
+    assert read_annotations(path, matcher)[0].title == title
 
 
 def test_annotation_files(tmp_path: Path, matcher: CatalogMatcher) -> None:

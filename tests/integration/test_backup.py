@@ -16,9 +16,10 @@ from cadran.config.settings import Settings
 from cadran.contracts.registry import ContractRegistry
 from cadran.storage import backup, encryption
 from cadran.storage.backup import BackupError, BackupManifest
-from cadran.storage.database import migrate, open_database
+from cadran.storage.database import current_revision, head_revision, migrate, open_database
 from cadran.storage.repository import delete_listing, purge_source
-from cadran.storage.schema import ListingRow, SourceRow
+from cadran.storage.schema import ListingRow, PublishedMedianRow, SourceRow
+from cadran.utils.clock import utc_now
 from tests.conftest import NOW
 from tests.integration.conftest import Harness
 
@@ -59,8 +60,13 @@ class Vault:
                 .join(ListingRow, ListingRow.source_id == SourceRow.id)
                 .group_by(SourceRow.code)
             ).all()
+            medians = session.execute(
+                select(SourceRow.code, func.count(PublishedMedianRow.id))
+                .join(PublishedMedianRow, PublishedMedianRow.source_id == SourceRow.id)
+                .group_by(SourceRow.code)
+            ).all()
         engine.dispose()
-        return {code: count for code, count in rows}
+        return {code: count for code, count in (*rows, *medians)}
 
 
 @pytest.fixture(params=["sqlite", pytest.param("postgresql", marks=pytest.mark.postgres)])
@@ -102,6 +108,7 @@ def test_a_backup_can_be_verified_and_restored(vault: Vault) -> None:
         "galerie_des_montres": 3,
         "mostexpensivewatches": 3,
         "mywatchprices": 7,
+        "timepiecehunter": 24,
         PARTNER: 4,
     }
     assert vault.verify(path) == manifest
@@ -134,6 +141,7 @@ def test_a_restoration_applies_the_deletions_decided_since(vault: Vault) -> None
         "mostexpensivewatches": 3,
         "mywatchprices": 7,
         PARTNER: 3,
+        "timepiecehunter": 24,
     }
 
 
@@ -305,5 +313,48 @@ def test_a_failed_backup_deletes_nothing(harness: Harness, monkeypatch: pytest.M
     assert (vault / expired.file).exists()
 
 
+def test_the_scheduled_command_keeps_a_second_copy_on_another_disk(
+    harness: Harness, monkeypatch: pytest.MonkeyPatch, tmp_path: Path, capsys: pytest.CaptureFixture[str]
+) -> None:
+    harness.run()
+    vault, second = tmp_path / "vault", tmp_path / "second"
+    expired = backup.create_backup(
+        harness.settings.database_url, vault, ContractRegistry({}), NOW - timedelta(days=60), keep_days=30
+    )
+    backup.record_deletion(vault / backup.JOURNAL, "ebay", "1", NOW)
+    monkeypatch.setenv("CADRAN_DATABASE_URL", harness.settings.database_url)
+    monkeypatch.setenv("CADRAN_CONTRACTS_DIR", str(harness.settings.contracts_dir))
+    monkeypatch.setenv("CADRAN_BACKUPS_DIR", str(vault))
+    monkeypatch.setenv("CADRAN_BACKUP_COPY_DIR", str(second))
+    # The disk is not plugged in: the command says so and deletes nothing.
+    assert main(["backup", "run"]) == 1
+    assert "second backup folder" in capsys.readouterr().err
+    assert (vault / expired.file).exists()
+    assert not second.exists()
+    second.mkdir()
+    later = utc_now() + timedelta(minutes=1)
+    monkeypatch.setattr("cadran.commands.utc_now", lambda: later)
+    assert main(["backup", "run"]) == 0
+    assert "Seconde copie relue" in capsys.readouterr().out
+    (copy,) = second.glob("*.sqlite")
+    assert backup.verify_backup(copy).rows == backup.verify_backup(vault / copy.name).rows
+    assert (second / backup.JOURNAL).read_bytes() == (vault / backup.JOURNAL).read_bytes()
+    assert not list(second.glob("*.part"))
+
+
 def _refuse(*_arguments: object, **_options: object) -> None:
     raise backup.BackupError("unreadable copy")
+
+
+def test_a_database_of_the_previous_revision_is_backed_up_before_its_migration(vault: Vault) -> None:
+    """The procedure is « back up, then migrate »: the tables of the next revision do not exist yet."""
+    vault.harness.engine.dispose()
+    migrate(vault.url, "0003")
+    path, manifest = vault.create()
+    assert (manifest.revision, "published_medians" in manifest.rows) == ("0003", False)
+    assert manifest.sources["mywatchprices"] == 7
+    assert "timepiecehunter" not in manifest.sources
+    assert vault.verify(path) == manifest
+    report = vault.restore(path)
+    assert report.rows["listings"] == manifest.rows["listings"]
+    assert current_revision(vault.target) == head_revision()

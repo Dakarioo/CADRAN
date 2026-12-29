@@ -16,6 +16,7 @@ CONNECTORS = (
     "mywatchprices",
     "galerie_des_montres",
     "mostexpensivewatches",
+    "timepiecehunter",
     "ebay",
     "partner_feed",
 )
@@ -73,7 +74,11 @@ class Settings(BaseSettings):
     alert_rejection_rate: float = Field(default=0.05, ge=0, le=1)
     alert_unchanged_days: int = Field(default=30, gt=0)
 
+    issues_retention_days: int = Field(default=90, gt=0)
+    """The same missing prices are reported every day: their detail is kept for a time, their number for good."""
     backup_retention_days: int = Field(default=30, gt=0)
+    backup_copy_dir: Path | None = None
+    """Second place for each scheduled backup, on another disk. Unset, one disk failure takes everything."""
     backup_passphrase: SecretStr | None = Field(default=None, min_length=16)
     """Set, it encrypts every new backup. It is stored nowhere else: lost, the backups are lost too."""
     pg_bin_dir: Path | None = None

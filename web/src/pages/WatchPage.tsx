@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { External, TextLink } from "../components/Links";
 import { Notice, Pending } from "../components/States";
 import { Stamp } from "../components/Brand";
+import { AreasFigure, EditionsFigure, inEuros } from "../components/SecondHand";
 import { CompareButton } from "../components/WatchRow";
 import { Figure } from "../charts/Figure";
 import { TimeSeries } from "../charts/TimeSeries";
@@ -13,6 +14,7 @@ import {
   typeset,
 } from "../data/labels";
 import { useResources } from "../data/store";
+import { readingsOf } from "../features/catalogue";
 import {
   isPriceSeriesReadable,
   MIN_HISTORY_DAYS,
@@ -20,6 +22,9 @@ import {
 } from "../features/history";
 import type { Manifest, Watch, WatchDetail } from "../types/site";
 import { date, euros, number, percent, plural } from "../utils/format";
+
+const providerOf = (manifest: Manifest, id: string) =>
+  manifest.sources.find((s) => s.source_id === id)?.provider ?? id;
 
 /** Diameter drawing of Phase 04A. It shows a dimension, never the look of the watch. */
 function Calibre({ value }: { value: number }) {
@@ -168,7 +173,27 @@ export default function WatchPage({ id }: { id: string }) {
         )}
       </div>
       <Prices watch={watch} manifest={manifest} />
-      <History watch={watch} manifest={manifest} />
+      {watch.second_hand_market && (
+        <section className="pair">
+          <AreasFigure
+            median={watch.second_hand_market}
+            figure={1}
+            provider={providerOf(manifest, watch.second_hand_market.source_id)}
+          />
+          <EditionsFigure
+            median={watch.second_hand_market}
+            figure={2}
+            provider={providerOf(manifest, watch.second_hand_market.source_id)}
+          />
+        </section>
+      )}
+      {(watch.history.length > 0 || !watch.second_hand_market) && (
+        <History
+          watch={watch}
+          manifest={manifest}
+          first={watch.second_hand_market ? 3 : 1}
+        />
+      )}
       <section className="provenance">
         <h2>Provenance</h2>
         <p>
@@ -179,7 +204,7 @@ export default function WatchPage({ id }: { id: string }) {
         <ul>
           {manifest.sources
             .filter((s) =>
-              watch.prices.some((p) => p.source_id === s.source_id),
+              readingsOf(watch).some((p) => p.source_id === s.source_id),
             )
             .map((s) => (
               <li key={s.source_id}>
@@ -200,9 +225,8 @@ function Prices({
   watch: WatchDetail;
   manifest: Manifest;
 }) {
-  const provider = (id: string) =>
-    manifest.sources.find((s) => s.source_id === id)?.provider ?? id;
-  const { comparison } = watch;
+  const provider = (id: string) => providerOf(manifest, id);
+  const { comparison, second_hand_market: median } = watch;
   return (
     <section>
       <div className="sectionTitle">
@@ -253,14 +277,47 @@ function Prices({
           );
         })}
         <article>
-          <h3 className="kicker">Prix adjugé aux enchères</h3>
-          <p className="amount absent">Aucun résultat</p>
-          <p className="note">
-            Les ventes relevées, d’au moins 250 000 dollars, ne concernent
-            aucune référence du catalogue vérifié.
-          </p>
+          <h3 className="kicker">Prix demandé, occasion</h3>
+          {median ? (
+            <>
+              <p className="amount">{inEuros(median, median.currency)}</p>
+              {median.fx_rate_date && (
+                <p className="note">
+                  {number(median.amount)} {median.currency} convertis au taux de
+                  la Banque centrale européenne
+                </p>
+              )}
+              <External
+                href={
+                  manifest.sources.find(
+                    (s) => s.source_id === median.source_id,
+                  )!.terms_url
+                }
+              >
+                {provider(median.source_id)}
+              </External>
+              <p className="note">
+                Médiane calculée par la source le {date(median.snapshot_on)},
+                sur au moins {plural(median.listings_located, "annonce")} de
+                marchands. Ce n’est ni une vente, ni une cote.
+              </p>
+            </>
+          ) : (
+            <>
+              <p className="amount absent">Indisponible</p>
+              <p className="note">
+                {manifest.second_hand?.brands.includes(watch.brand)
+                  ? "Cette référence n’est pas dans la dernière édition de la source."
+                  : "Aucune source autorisée ne couvre l’occasion pour cette référence."}
+              </p>
+            </>
+          )}
         </article>
       </div>
+      <p className="note">
+        Enchères : les ventes relevées, d’au moins 250 000 dollars, ne
+        concernent aucune référence du catalogue vérifié.
+      </p>
       {comparison?.verdict === "comparable" &&
         comparison.gap_ratio !== null && (
           <p className="gap">
@@ -286,9 +343,11 @@ function Prices({
 function History({
   watch,
   manifest,
+  first,
 }: {
   watch: WatchDetail;
   manifest: Manifest;
+  first: number;
 }) {
   const series = watch.history.map((h) => ({
     ...h,
@@ -298,15 +357,14 @@ function History({
     })),
   }));
   const readable = series.filter((s) => isPriceSeriesReadable(s.points));
-  const provider = (id: string) =>
-    manifest.sources.find((s) => s.source_id === id)?.provider ?? id;
+  const provider = (id: string) => providerOf(manifest, id);
   return (
     <section className="history">
       {readable.length ? (
         readable.map((s, i) => (
           <Figure
             key={`${s.source_id} ${s.price_type}`}
-            number={i + 1}
+            number={first + i}
             topic={`${s.currency}, ${priceType(s.price_type).toLowerCase()}`}
             title="Évolution du prix"
             source={`Source : ${provider(s.source_id)}. Premier relevé, chaque changement constaté, dernier relevé.`}

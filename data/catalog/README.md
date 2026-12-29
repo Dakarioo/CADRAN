@@ -2,8 +2,8 @@
 
 | Fichier | Contenu | Nature |
 |---|---|---|
-| `watches.json` | 219 références de sept marques | **Vérifiées** une par une sur la page du fabricant |
-| `candidates.json` | 627 références de quatre marques | **Candidates**, extraites de fichiers ouverts, non validées |
+| `watches.json` | 565 références de douze marques | **Vérifiées** une par une sur la page du fabricant |
+| `candidates.json` | 546 références de six marques | **Candidates**, extraites de fichiers ouverts, non validées |
 | `enrichment/wikidata.json` | Marques et lignes de modèles | Enrichissement automatique (CC0), jamais utilisé pour valider une référence |
 
 Règles de `watches.json` :
@@ -22,7 +22,7 @@ Règles de `candidates.json` :
 - les attributions des sources figurent dans le fichier.
 
 Audit, méthode de vérification et passage d'un niveau à l'autre :
-[CATALOG_EXPANSION_REPORT.md](../../docs/catalog/CATALOG_EXPANSION_REPORT.md).
+[PHASE_05_CATALOG_EXPANSION.md](../../docs/catalog/PHASE_05_CATALOG_EXPANSION.md).
 
 `uv run cadran catalog` valide le fichier et mesure sa complétude. Les noms de marques et de modèles appartiennent à
 leurs propriétaires ; ils servent ici à identifier des produits.

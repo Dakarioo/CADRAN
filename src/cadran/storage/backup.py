@@ -18,14 +18,13 @@ from pathlib import Path
 
 from pydantic import AwareDatetime, BaseModel, ConfigDict, ValidationError
 from sqlalchemy import Connection, Engine, func, inspect, select, text
-from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from cadran.contracts.registry import ContractRegistry
 from cadran.storage import encryption
-from cadran.storage.database import connection_url, create_database_engine, current_revision, open_database
+from cadran.storage.database import connection_url, create_database_engine, current_revision, open_database, parse_url
 from cadran.storage.repository import apply_retention, delete_listing, purge_source
-from cadran.storage.schema import Base, ListingRow, SourceRow
+from cadran.storage.schema import Base, ListingRow, PublishedMedianRow, SourceRow
 
 MANIFEST_SUFFIX = ".manifest.json"
 ENCRYPTED_SUFFIX = ".enc"
@@ -86,7 +85,7 @@ def create_backup(
     if revision is None:
         raise BackupError("the database is empty: nothing to back up")
     directory.mkdir(parents=True, exist_ok=True)
-    backend = make_url(url).get_backend_name()
+    backend = parse_url(url).get_backend_name()
     suffix = (".sqlite" if backend == "sqlite" else ".dump") + (ENCRYPTED_SUFFIX if passphrase else "")
     path = directory / f"cadran-{now:%Y%m%dT%H%M%SZ}{suffix}"
     if path.exists():
@@ -95,7 +94,7 @@ def create_backup(
     engine = create_database_engine(url)
     try:
         if backend == "sqlite":
-            _copy_sqlite(make_url(url).database or "", temporary)
+            _copy_sqlite(parse_url(url).database or "", temporary)
             with _sqlite_engine(temporary) as copy, copy.connect() as connection:
                 rows, sources = _count(connection), _sources(connection)
         else:
@@ -190,7 +189,7 @@ def restore_backup(
 ) -> RestoreReport:
     """Restore into an empty database, migrate it, then apply what was deleted since the backup."""
     manifest = verify_backup(path, pg_bin=pg_bin, passphrase=passphrase)
-    backend = make_url(target_url).get_backend_name()
+    backend = parse_url(target_url).get_backend_name()
     if backend != manifest.backend:
         raise BackupError(f"a {manifest.backend} backup cannot be restored into {backend}")
     if current_revision(target_url) is not None:
@@ -198,7 +197,7 @@ def restore_backup(
     if manifest.expires_on < now.date():
         raise BackupError(f"{path.name} expired on {manifest.expires_on}: its data may no longer be kept")
     if backend == "sqlite":
-        target = Path(make_url(target_url).database or "")
+        target = Path(parse_url(target_url).database or "")
         target.parent.mkdir(parents=True, exist_ok=True)
         with _opened(path, passphrase) as (_, readable):
             shutil.copyfile(readable, target)
@@ -231,6 +230,23 @@ def rehearse_restore(
     with tempfile.TemporaryDirectory(prefix="cadran-rehearsal-") as folder:
         target = f"sqlite:///{(Path(folder) / 'rehearsal.db').as_posix()}"
         return restore_backup(path, target, contracts, now, journal=journal, passphrase=passphrase)
+
+
+def copy_backup(path: Path, directory: Path, *, pg_bin: Path | None = None, passphrase: str | None = None) -> Path:
+    """Copy a verified backup to a second place, read it back there, and bring the deletion journal along."""
+    if not directory.is_dir():
+        # Created here, the folder of an unplugged disk would land on the main one.
+        raise BackupError("the second backup folder does not exist: is the disk plugged in?")
+    copy = directory / path.name
+    for source, target in ((path, copy), (_manifest_path(path), _manifest_path(copy))):
+        partial = target.with_name(target.name + ".part")
+        shutil.copyfile(source, partial)
+        partial.replace(target)
+    journal = path.with_name(JOURNAL)
+    if journal.exists():
+        shutil.copyfile(journal, directory / JOURNAL)
+    verify_backup(copy, pg_bin=pg_bin, passphrase=passphrase)
+    return copy
 
 
 def prune_backups(directory: Path, today: date) -> list[str]:
@@ -373,12 +389,18 @@ def _count(connection: Connection) -> dict[str, int]:
 
 
 def _sources(connection: Connection) -> dict[str, int]:
-    rows = connection.execute(
-        select(SourceRow.code, func.count(ListingRow.id))
-        .join(ListingRow, ListingRow.source_id == SourceRow.id)
-        .group_by(SourceRow.code)
-    )
-    return {code: count for code, count in rows}
+    """Records of each source. A backup comes before a migration: a table of the next revision may be missing."""
+    present = set(inspect(connection).get_table_names())
+    counts: dict[str, int] = {}
+    for held in (ListingRow, PublishedMedianRow):
+        if held.__tablename__ in present:
+            found = connection.execute(
+                select(SourceRow.code, func.count(held.id))
+                .join(held, held.source_id == SourceRow.id)
+                .group_by(SourceRow.code)
+            ).all()
+            counts |= {code: count for code, count in found}
+    return counts
 
 
 def _hashed(source_id: str, external_id: str) -> str:

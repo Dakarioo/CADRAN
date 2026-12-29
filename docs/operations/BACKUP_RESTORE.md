@@ -70,7 +70,8 @@ sauvegardes : sans lui, un effacement ne peut pas être rejoué.
   du poste.
 - L'adresse de connexion et le mot de passe n'apparaissent ni dans le manifeste, ni dans les messages d'erreur, ni sur la
   ligne de commande de `pg_dump`.
-- Une copie sur le même disque ne protège pas d'une panne du disque.
+- Une copie sur le même disque ne protège pas d'une panne du disque. `CADRAN_BACKUP_COPY_DIR` désigne un second dossier,
+  sur un autre support ou dans un espace privé synchronisé : `cadran backup run` y écrit la copie et la relit.
 
 ## Vérifié le 28 décembre 2026, Phase 02
 

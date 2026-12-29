@@ -208,6 +208,13 @@ input::placeholder {
 .filters .wide {
   grid-column: span 2;
 }
+/* The fields belong to the same grid; a narrow screen folds them behind one button. */
+.filters > div {
+  display: contents;
+}
+.filters .more {
+  display: none;
+}
 #count {
   margin-bottom: 22px;
 }

@@ -13,7 +13,7 @@ Tous les horodatages sont en UTC.
 | `reference_key` | texte | Forme de comparaison : majuscules, sans séparateur |
 | `display_name` | texte | Nom affiché |
 | `movement_type` | liste | `automatic`, `manual`, `quartz`, `solar` ; nul si non lu |
-| `case_material` | liste | `steel`, `titanium`, `titanium_steel`, `steel_white_gold`, `steel_ceramic` ; nul si non lu |
+| `case_material` | liste | `steel`, `titanium`, `titanium_steel`, `steel_white_gold`, `steel_yellow_gold`, `steel_rose_gold`, `steel_platinum`, `steel_ceramic`, `yellow_gold`, `white_gold`, `rose_gold`, `platinum` ; nul si non lu |
 | `case_diameter_mm` | décimal | Diamètre ou largeur publiée, en millimètres |
 | `water_resistance_m` | entier | Étanchéité annoncée, en mètres |
 | `release_year`, `discontinued_year` | entier | Nul sauf preuve officielle ; aucune année d'arrêt n'est renseignée |
@@ -79,6 +79,22 @@ Tous les horodatages sont en UTC.
 | `fx_rate`, `fx_rate_date` | décimal, date | Taux utilisé (unités de devise pour un euro) et date de publication |
 | `price_dated_on` | date | Jour de validité du prix selon la source, s'il diffère du jour de lecture |
 
+## Médianes publiées (`published_medians`)
+
+Valeurs calculées par leur éditeur, reprises telles quelles. Ce ne sont pas des observations : elles n'entrent dans aucune
+statistique de CADRAN.
+
+| Champ | Type | Définition |
+|---|---|---|
+| `snapshot_on` | date | Jour de l'édition selon l'éditeur |
+| `brand`, `reference_key`, `reference_display`, `model` | texte | Montre concernée, telle que l'éditeur la nomme |
+| `area` | texte | Pays des vendeurs, ou `*` pour tous les pays suivis |
+| `price_type` | liste | Nature des prix résumés ; `asking` aujourd'hui |
+| `listings`, `sellers` | entier | Annonces et marchands ; nuls si l'éditeur ne les donne pas |
+| `amount`, `currency` | décimal, texte | Médiane d'origine |
+| `amount_eur`, `fx_rate`, `fx_rate_date` | décimal, décimal, date | Conversion au taux de la BCE disponible le jour de l'édition |
+| `retrieved_at` | date | Jour de lecture |
+
 ## Annonce exploitable
 
 Une annonce est dite exploitable si l'objet est une montre complète, si sa marque et sa référence sont connues, si son
@@ -138,6 +154,8 @@ prix n'est ni une enchère en cours ni une mise à prix, et si un montant en eur
 | `retrieved_at` | date | Date de récupération |
 
 ## Contrôles qualité (`quality_issues`)
+
+Conservés 90 jours (`CADRAN_ISSUES_RETENTION_DAYS`).
 
 | Contrôle | Gravité | Déclenchement |
 |---|---|---|

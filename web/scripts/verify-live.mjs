@@ -88,6 +88,15 @@ for (const [name, { sha256 }] of Object.entries(manifest.files))
     const bytes = Buffer.from(await response.arrayBuffer());
     return createHash("sha256").update(bytes).digest("hex") === sha256;
   });
+await check("dossier de la publication, et de la précédente", async () => {
+  const releases = await (await get("releases.json")).json();
+  const answers = await Promise.all(
+    [releases.current, releases.previous]
+      .filter(Boolean)
+      .map((id) => get(`data/releases/${id}/manifest.json`)),
+  );
+  return releases.current === manifest.release && answers.every(({ ok }) => ok);
+});
 console.log(
   `Relevé du ${manifest.data_as_of}, calcul du ${manifest.generated_at}, origine ${manifest.origin.kind}.`,
 );

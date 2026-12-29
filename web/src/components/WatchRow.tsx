@@ -1,7 +1,8 @@
 import { ArrowRight, Check, Plus } from "lucide-react";
 import { Link } from "react-router";
 import { preload } from "../app/pages";
-import { priceType } from "../data/labels";
+import { condition, priceType } from "../data/labels";
+import { readingsOf } from "../features/catalogue";
 import { MAX_COMPARED, toggle, useSelection } from "../features/comparison";
 import type { ManifestSource, Watch } from "../types/site";
 import { euros, shortDate } from "../utils/format";
@@ -71,9 +72,9 @@ export function WatchRow({
   query?: string;
   preferred?: string;
 }) {
-  const price =
-    watch.prices.find((p) => p.price_type === preferred) ?? watch.prices[0];
-  const others = watch.prices.length - 1;
+  const readings = readingsOf(watch);
+  const price = readings.find((p) => p.price_type === preferred) ?? readings[0];
+  const others = readings.length - 1;
   const path = `/montres/${watch.watch_id}`;
   const ahead = () => void preload(path);
   return (
@@ -99,7 +100,9 @@ export function WatchRow({
       <div className="reading">
         {price ? (
           <>
-            <span>{priceType(price.price_type)} · neuf</span>
+            <span>
+              {priceType(price.price_type)} · {condition(price.price_type)}
+            </span>
             <b>{euros(price.price_eur)}</b>
             <small>
               {sources.find((s) => s.source_id === price.source_id)?.provider ??

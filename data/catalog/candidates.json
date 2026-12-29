@@ -11099,6 +11099,405 @@
    ]
   },
   {
+   "candidate_id": "lip-671947",
+   "brand": "LIP",
+   "reference_key": "671947",
+   "collection": "Churchill",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "671947",
+     "gtin": null,
+     "case_diameter_mm": null,
+     "url": "https://mywatchprices.com/montres/lip-671947/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raaa0001b",
+   "brand": "Orient",
+   "reference_key": "RAAA0001B",
+   "collection": "Mako",
+   "category": "diver",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AA0001B",
+     "gtin": null,
+     "case_diameter_mm": 41.8,
+     "url": "https://mywatchprices.com/montres/orient-ra-aa0001b/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raaa0002l",
+   "brand": "Orient",
+   "reference_key": "RAAA0002L",
+   "collection": "Mako",
+   "category": "diver",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AA0002L",
+     "gtin": null,
+     "case_diameter_mm": 41.8,
+     "url": "https://mywatchprices.com/montres/orient-ra-aa0002l/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0023e",
+   "brand": "Orient",
+   "reference_key": "RAAC0023E",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0023E",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0023e/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0024l",
+   "brand": "Orient",
+   "reference_key": "RAAC0024L",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0024L",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0024l/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0025n",
+   "brand": "Orient",
+   "reference_key": "RAAC0025N",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0025N",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0025n/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0026r",
+   "brand": "Orient",
+   "reference_key": "RAAC0026R",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0026R",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0026r/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0029e",
+   "brand": "Orient",
+   "reference_key": "RAAC0029E",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0029E",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0029e/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0030l",
+   "brand": "Orient",
+   "reference_key": "RAAC0030L",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0030L",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0030l/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0031s",
+   "brand": "Orient",
+   "reference_key": "RAAC0031S",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0031S",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0031s/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0032v",
+   "brand": "Orient",
+   "reference_key": "RAAC0032V",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0032V",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0032v/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0033y",
+   "brand": "Orient",
+   "reference_key": "RAAC0033Y",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0033Y",
+     "gtin": null,
+     "case_diameter_mm": 40.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0033y/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0p01e",
+   "brand": "Orient",
+   "reference_key": "RAAC0P01E",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0P01E",
+     "gtin": null,
+     "case_diameter_mm": 42.0,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0p01e/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-raac0r03y",
+   "brand": "Orient",
+   "reference_key": "RAAC0R03Y",
+   "collection": null,
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-AC0R03Y",
+     "gtin": null,
+     "case_diameter_mm": 38.5,
+     "url": "https://mywatchprices.com/montres/orient-ra-ac0r03y/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-rabb0001e",
+   "brand": "Orient",
+   "reference_key": "RABB0001E",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-BB0001E",
+     "gtin": null,
+     "case_diameter_mm": 38.4,
+     "url": "https://mywatchprices.com/montres/orient-ra-bb0001e/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-rabb0002s",
+   "brand": "Orient",
+   "reference_key": "RABB0002S",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-BB0002S",
+     "gtin": null,
+     "case_diameter_mm": 38.4,
+     "url": "https://mywatchprices.com/montres/orient-ra-bb0002s/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-rabb0003y",
+   "brand": "Orient",
+   "reference_key": "RABB0003Y",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-BB0003Y",
+     "gtin": null,
+     "case_diameter_mm": 38.4,
+     "url": "https://mywatchprices.com/montres/orient-ra-bb0003y/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-rabb0004y",
+   "brand": "Orient",
+   "reference_key": "RABB0004Y",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-BB0004Y",
+     "gtin": null,
+     "case_diameter_mm": 38.4,
+     "url": "https://mywatchprices.com/montres/orient-ra-bb0004y/"
+    }
+   ]
+  },
+  {
+   "candidate_id": "orient-rabb0006n",
+   "brand": "Orient",
+   "reference_key": "RABB0006N",
+   "collection": "Bambino",
+   "category": "dress",
+   "confidence": 0.5,
+   "reasons": [
+    "reference_shape"
+   ],
+   "conflicts": [],
+   "sources": [
+    {
+     "source_id": "mywatchprices",
+     "published_reference": "RA-BB0006N",
+     "gtin": null,
+     "case_diameter_mm": 38.4,
+     "url": "https://mywatchprices.com/montres/orient-ra-bb0006n/"
+    }
+   ]
+  },
+  {
    "candidate_id": "seiko-srp839",
    "brand": "Seiko",
    "reference_key": "SRP839",
@@ -11162,113 +11561,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2r41400",
-   "brand": "Timex",
-   "reference_key": "TW2R41400",
-   "collection": "Weekender",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2R41400",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2r41400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2r47900",
-   "brand": "Timex",
-   "reference_key": "TW2R47900",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2R47900",
-     "gtin": "0753048744008",
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2r47900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2t80700",
-   "brand": "Timex",
-   "reference_key": "TW2T80700",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2T80700",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2t80700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v00200",
-   "brand": "Timex",
-   "reference_key": "TW2V00200",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V00200",
-     "gtin": null,
-     "case_diameter_mm": 36.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v00200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v03600",
-   "brand": "Timex",
-   "reference_key": "TW2V03600",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V03600",
-     "gtin": "0194366148572",
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v03600/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2v03700",
    "brand": "Timex",
    "reference_key": "TW2V03700",
@@ -11311,49 +11603,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2v25400",
-   "brand": "Timex",
-   "reference_key": "TW2V25400",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V25400",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v25400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v38000",
-   "brand": "Timex",
-   "reference_key": "TW2V38000",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V38000",
-     "gtin": "0194366194685",
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v38000/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2v38200",
    "brand": "Timex",
    "reference_key": "TW2V38200",
@@ -11376,114 +11625,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2v42400",
-   "brand": "Timex",
-   "reference_key": "TW2V42400",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V42400",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v42400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v42700",
-   "brand": "Timex",
-   "reference_key": "TW2V42700",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V42700",
-     "gtin": "0194366208801",
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v42700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v42800",
-   "brand": "Timex",
-   "reference_key": "TW2V42800",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V42800",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v42800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v44600",
-   "brand": "Timex",
-   "reference_key": "TW2V44600",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V44600",
-     "gtin": "0194366211337",
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v44600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v54000",
-   "brand": "Timex",
-   "reference_key": "TW2V54000",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V54000",
-     "gtin": "0194366241051",
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v54000/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2v64100",
    "brand": "Timex",
    "reference_key": "TW2V64100",
@@ -11502,154 +11643,6 @@
      "gtin": "0194366247398",
      "case_diameter_mm": 41.0,
      "url": "https://mywatchprices.com/montres/timex-tw2v64100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v69500",
-   "brand": "Timex",
-   "reference_key": "TW2V69500",
-   "collection": null,
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V69500",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v69500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v72300",
-   "brand": "Timex",
-   "reference_key": "TW2V72300",
-   "collection": "Marlin",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V72300",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v72300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v91700",
-   "brand": "Timex",
-   "reference_key": "TW2V91700",
-   "collection": "Harborside",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V91700",
-     "gtin": null,
-     "case_diameter_mm": 44.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v91700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2v95300",
-   "brand": "Timex",
-   "reference_key": "TW2V95300",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2V95300",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2v95300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w10100",
-   "brand": "Timex",
-   "reference_key": "TW2W10100",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W10100",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w10100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w10200",
-   "brand": "Timex",
-   "reference_key": "TW2W10200",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W10200",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w10200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w10400",
-   "brand": "Timex",
-   "reference_key": "TW2W10400",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W10400",
-     "gtin": "0194366307351",
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w10400/"
     }
    ]
   },
@@ -11739,177 +11732,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2w44700",
-   "brand": "Timex",
-   "reference_key": "TW2W44700",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W44700",
-     "gtin": "0194366340105",
-     "case_diameter_mm": 37.5,
-     "url": "https://mywatchprices.com/montres/timex-tw2w44700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w44800",
-   "brand": "Timex",
-   "reference_key": "TW2W44800",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W44800",
-     "gtin": "0194366340112",
-     "case_diameter_mm": 37.5,
-     "url": "https://mywatchprices.com/montres/timex-tw2w44800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w47500",
-   "brand": "Timex",
-   "reference_key": "TW2W47500",
-   "collection": "Peanuts",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W47500",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w47500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w50600",
-   "brand": "Timex",
-   "reference_key": "TW2W50600",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W50600",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w50600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w51000",
-   "brand": "Timex",
-   "reference_key": "TW2W51000",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W51000",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w51000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w51300",
-   "brand": "Timex",
-   "reference_key": "TW2W51300",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W51300",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w51300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w51600",
-   "brand": "Timex",
-   "reference_key": "TW2W51600",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W51600",
-     "gtin": "0194366343410",
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w51600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w53000",
-   "brand": "Timex",
-   "reference_key": "TW2W53000",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W53000",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w53000/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2w59200",
    "brand": "Timex",
    "reference_key": "TW2W59200",
@@ -11927,48 +11749,6 @@
      "gtin": null,
      "case_diameter_mm": 40.0,
      "url": "https://mywatchprices.com/montres/timex-tw2w59200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w60000",
-   "brand": "Timex",
-   "reference_key": "TW2W60000",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W60000",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w60000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w60400",
-   "brand": "Timex",
-   "reference_key": "TW2W60400",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W60400",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w60400/"
     }
    ]
   },
@@ -11994,196 +11774,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2w68800",
-   "brand": "Timex",
-   "reference_key": "TW2W68800",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W68800",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w68800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w68900",
-   "brand": "Timex",
-   "reference_key": "TW2W68900",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W68900",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w68900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w70800",
-   "brand": "Timex",
-   "reference_key": "TW2W70800",
-   "collection": "Timex Automatic 1983",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W70800",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w70800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w73800",
-   "brand": "Timex",
-   "reference_key": "TW2W73800",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W73800",
-     "gtin": "0194366364095",
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w73800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w74600",
-   "brand": "Timex",
-   "reference_key": "TW2W74600",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W74600",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w74600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w75000",
-   "brand": "Timex",
-   "reference_key": "TW2W75000",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W75000",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w75000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w75100",
-   "brand": "Timex",
-   "reference_key": "TW2W75100",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W75100",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w75100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w75600",
-   "brand": "Timex",
-   "reference_key": "TW2W75600",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W75600",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w75600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w75700",
-   "brand": "Timex",
-   "reference_key": "TW2W75700",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W75700",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w75700/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2w78100",
    "brand": "Timex",
    "reference_key": "TW2W78100",
@@ -12201,69 +11791,6 @@
      "gtin": null,
      "case_diameter_mm": 38.0,
      "url": "https://mywatchprices.com/montres/timex-tw2w78100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w78200",
-   "brand": "Timex",
-   "reference_key": "TW2W78200",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W78200",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w78200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w81600",
-   "brand": "Timex",
-   "reference_key": "TW2W81600",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W81600",
-     "gtin": null,
-     "case_diameter_mm": 44.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w81600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w82100",
-   "brand": "Timex",
-   "reference_key": "TW2W82100",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W82100",
-     "gtin": null,
-     "case_diameter_mm": 44.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w82100/"
     }
    ]
   },
@@ -12310,237 +11837,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2w99000",
-   "brand": "Timex",
-   "reference_key": "TW2W99000",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W99000",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w99000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2w99100",
-   "brand": "Timex",
-   "reference_key": "TW2W99100",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2W99100",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2w99100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y07200",
-   "brand": "Timex",
-   "reference_key": "TW2Y07200",
-   "collection": "Timex Automatic 1983",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y07200",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y07200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y07300",
-   "brand": "Timex",
-   "reference_key": "TW2Y07300",
-   "collection": "Timex Automatic 1983",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y07300",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y07300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y07400",
-   "brand": "Timex",
-   "reference_key": "TW2Y07400",
-   "collection": "Timex Automatic 1983",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y07400",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y07400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y07500",
-   "brand": "Timex",
-   "reference_key": "TW2Y07500",
-   "collection": "Timex Automatic 1983",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y07500",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y07500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y07800",
-   "brand": "Timex",
-   "reference_key": "TW2Y07800",
-   "collection": "MK1",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y07800",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y07800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y11900",
-   "brand": "Timex",
-   "reference_key": "TW2Y11900",
-   "collection": "MK1",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y11900",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y11900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y12100",
-   "brand": "Timex",
-   "reference_key": "TW2Y12100",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y12100",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y12100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y12200",
-   "brand": "Timex",
-   "reference_key": "TW2Y12200",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y12200",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y12200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y18000",
-   "brand": "Timex",
-   "reference_key": "TW2Y18000",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y18000",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y18000/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2y18700",
    "brand": "Timex",
    "reference_key": "TW2Y18700",
@@ -12558,48 +11854,6 @@
      "gtin": null,
      "case_diameter_mm": 41.0,
      "url": "https://mywatchprices.com/montres/timex-tw2y18700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y19000",
-   "brand": "Timex",
-   "reference_key": "TW2Y19000",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y19000",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y19000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y19200",
-   "brand": "Timex",
-   "reference_key": "TW2Y19200",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y19200",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y19200/"
     }
    ]
   },
@@ -12646,111 +11900,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2y24000",
-   "brand": "Timex",
-   "reference_key": "TW2Y24000",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y24000",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y24000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y25000",
-   "brand": "Timex",
-   "reference_key": "TW2Y25000",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y25000",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y25000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y31600",
-   "brand": "Timex",
-   "reference_key": "TW2Y31600",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y31600",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y31600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y31700",
-   "brand": "Timex",
-   "reference_key": "TW2Y31700",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y31700",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y31700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y31800",
-   "brand": "Timex",
-   "reference_key": "TW2Y31800",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y31800",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y31800/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2y34800",
    "brand": "Timex",
    "reference_key": "TW2Y34800",
@@ -12793,259 +11942,6 @@
    ]
   },
   {
-   "candidate_id": "timex-tw2y35200",
-   "brand": "Timex",
-   "reference_key": "TW2Y35200",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y35200",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y35200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y36100",
-   "brand": "Timex",
-   "reference_key": "TW2Y36100",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y36100",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y36100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y36200",
-   "brand": "Timex",
-   "reference_key": "TW2Y36200",
-   "collection": "Q Timex",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y36200",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y36200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y37300",
-   "brand": "Timex",
-   "reference_key": "TW2Y37300",
-   "collection": "Marlin",
-   "category": "pilot",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y37300",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y37300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y37500",
-   "brand": "Timex",
-   "reference_key": "TW2Y37500",
-   "collection": "Marlin",
-   "category": "pilot",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y37500",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y37500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y37600",
-   "brand": "Timex",
-   "reference_key": "TW2Y37600",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y37600",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y37600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y37800",
-   "brand": "Timex",
-   "reference_key": "TW2Y37800",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y37800",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y37800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y39600",
-   "brand": "Timex",
-   "reference_key": "TW2Y39600",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y39600",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y39600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y39800",
-   "brand": "Timex",
-   "reference_key": "TW2Y39800",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y39800",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y39800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y40300",
-   "brand": "Timex",
-   "reference_key": "TW2Y40300",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.6,
-   "reasons": [
-    "valid_gtin",
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y40300",
-     "gtin": "0194366439274",
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y40300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y40400",
-   "brand": "Timex",
-   "reference_key": "TW2Y40400",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y40400",
-     "gtin": null,
-     "case_diameter_mm": 38.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y40400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y44400",
-   "brand": "Timex",
-   "reference_key": "TW2Y44400",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y44400",
-     "gtin": null,
-     "case_diameter_mm": 36.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y44400/"
-    }
-   ]
-  },
-  {
    "candidate_id": "timex-tw2y47600",
    "brand": "Timex",
    "reference_key": "TW2Y47600",
@@ -13063,615 +11959,6 @@
      "gtin": null,
      "case_diameter_mm": 40.0,
      "url": "https://mywatchprices.com/montres/timex-tw2y47600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y47700",
-   "brand": "Timex",
-   "reference_key": "TW2Y47700",
-   "collection": "Marlin",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y47700",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y47700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y47900",
-   "brand": "Timex",
-   "reference_key": "TW2Y47900",
-   "collection": "Marlin",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y47900",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y47900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y56700",
-   "brand": "Timex",
-   "reference_key": "TW2Y56700",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y56700",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y56700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y56800",
-   "brand": "Timex",
-   "reference_key": "TW2Y56800",
-   "collection": "Q Timex",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y56800",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y56800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y60600",
-   "brand": "Timex",
-   "reference_key": "TW2Y60600",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y60600",
-     "gtin": null,
-     "case_diameter_mm": 41.5,
-     "url": "https://mywatchprices.com/montres/timex-tw2y60600/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y63400",
-   "brand": "Timex",
-   "reference_key": "TW2Y63400",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y63400",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y63400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y63500",
-   "brand": "Timex",
-   "reference_key": "TW2Y63500",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y63500",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y63500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y64000",
-   "brand": "Timex",
-   "reference_key": "TW2Y64000",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y64000",
-     "gtin": null,
-     "case_diameter_mm": 42.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y64000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y65000",
-   "brand": "Timex",
-   "reference_key": "TW2Y65000",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y65000",
-     "gtin": null,
-     "case_diameter_mm": 37.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y65000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y65100",
-   "brand": "Timex",
-   "reference_key": "TW2Y65100",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y65100",
-     "gtin": null,
-     "case_diameter_mm": 37.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y65100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y71200",
-   "brand": "Timex",
-   "reference_key": "TW2Y71200",
-   "collection": "MK1",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y71200",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y71200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y71300",
-   "brand": "Timex",
-   "reference_key": "TW2Y71300",
-   "collection": "MK1",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y71300",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y71300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y84300",
-   "brand": "Timex",
-   "reference_key": "TW2Y84300",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y84300",
-     "gtin": null,
-     "case_diameter_mm": 36.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y84300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y87400",
-   "brand": "Timex",
-   "reference_key": "TW2Y87400",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y87400",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y87400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y87500",
-   "brand": "Timex",
-   "reference_key": "TW2Y87500",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y87500",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y87500/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y90900",
-   "brand": "Timex",
-   "reference_key": "TW2Y90900",
-   "collection": "Expedition",
-   "category": "field",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y90900",
-     "gtin": null,
-     "case_diameter_mm": 41.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y90900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y93300",
-   "brand": "Timex",
-   "reference_key": "TW2Y93300",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y93300",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y93300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y93400",
-   "brand": "Timex",
-   "reference_key": "TW2Y93400",
-   "collection": "Waterbury",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y93400",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y93400/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y94100",
-   "brand": "Timex",
-   "reference_key": "TW2Y94100",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y94100",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y94100/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y94200",
-   "brand": "Timex",
-   "reference_key": "TW2Y94200",
-   "collection": "Waterbury",
-   "category": "casual",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y94200",
-     "gtin": null,
-     "case_diameter_mm": 39.0,
-     "url": "https://mywatchprices.com/montres/timex-tw2y94200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw2y94300",
-   "brand": "Timex",
-   "reference_key": "TW2Y94300",
-   "collection": "Waterbury",
-   "category": "pilot",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW2Y94300",
-     "gtin": null,
-     "case_diameter_mm": 41.5,
-     "url": "https://mywatchprices.com/montres/timex-tw2y94300/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw3a01700",
-   "brand": "Timex",
-   "reference_key": "TW3A01700",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW3A01700",
-     "gtin": null,
-     "case_diameter_mm": 44.0,
-     "url": "https://mywatchprices.com/montres/timex-tw3a01700/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw3a01900",
-   "brand": "Timex",
-   "reference_key": "TW3A01900",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW3A01900",
-     "gtin": null,
-     "case_diameter_mm": 40.5,
-     "url": "https://mywatchprices.com/montres/timex-tw3a01900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw3a02000",
-   "brand": "Timex",
-   "reference_key": "TW3A02000",
-   "collection": "Deepwater",
-   "category": "diver",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW3A02000",
-     "gtin": null,
-     "case_diameter_mm": 40.5,
-     "url": "https://mywatchprices.com/montres/timex-tw3a02000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw6a01200",
-   "brand": "Timex",
-   "reference_key": "TW6A01200",
-   "collection": "Marlin",
-   "category": "chronograph",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW6A01200",
-     "gtin": null,
-     "case_diameter_mm": 40.0,
-     "url": "https://mywatchprices.com/montres/timex-tw6a01200/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw6a03800",
-   "brand": "Timex",
-   "reference_key": "TW6A03800",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW6A03800",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw6a03800/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw6a03900",
-   "brand": "Timex",
-   "reference_key": "TW6A03900",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW6A03900",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw6a03900/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw6a04000",
-   "brand": "Timex",
-   "reference_key": "TW6A04000",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW6A04000",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw6a04000/"
-    }
-   ]
-  },
-  {
-   "candidate_id": "timex-tw6a04200",
-   "brand": "Timex",
-   "reference_key": "TW6A04200",
-   "collection": "Marlin",
-   "category": "dress",
-   "confidence": 0.5,
-   "reasons": [
-    "reference_shape"
-   ],
-   "conflicts": [],
-   "sources": [
-    {
-     "source_id": "mywatchprices",
-     "published_reference": "TW6A04200",
-     "gtin": null,
-     "case_diameter_mm": 34.0,
-     "url": "https://mywatchprices.com/montres/timex-tw6a04200/"
     }
    ]
   },

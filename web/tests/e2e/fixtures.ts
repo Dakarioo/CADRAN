@@ -34,6 +34,10 @@ export const errorsExpected = {
 };
 export { expect };
 
+/** A file of the site, in the folder of a publication or at its public address. */
+export const dataFile = (name: string) =>
+  new RegExp(`/data/(releases/\\w+/)?${name}\\.json`);
+
 export const flat = (text: string | null) =>
   (text ?? "").replace(/[\u00a0\u202f]/g, " ");
 export const ready = (page: Page) =>

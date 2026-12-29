@@ -25,7 +25,7 @@ CONFIDENCE = {
     MatchMethod.NONE: 0.0,
 }
 AMBIGUOUS_CONFIDENCE = 0.3
-MATCHER_VERSION = "3"
+MATCHER_VERSION = "4"
 """Stored with each result, so that an old decision is never compared with a new rule unknowingly."""
 
 _TOKEN = re.compile(r"[A-Z0-9]+(?:[.\-/][A-Z0-9]+)*")
@@ -47,6 +47,10 @@ _LOOKS_LIKE_REFERENCE = {
     "Citizen": re.compile(r"^[A-Z]{2}\d{4}-?\d{2}[A-Z]{1,2}$"),
     "Casio": re.compile(r"^[A-Z]{1,4}(?:-[A-Z]{0,2})?\d{2,5}[A-Z]{0,6}-\d[0-9A-Z]{0,7}$"),
     "Timex": re.compile(r"^T(?:W\d[A-Z]\d{5}|\d[A-Z]\d{3})[0-9A-Z]{0,2}$"),
+    "Hamilton": re.compile(r"^H\d{8}$"),
+    "Laco": re.compile(r"^86\d{4}(?:\.[0-9A-Z]{1,2}){0,3}$"),
+    "LIP": re.compile(r"^67\d{4}$"),
+    "Orient": re.compile(r"^R[AEF]-[A-Z]{2}[0-9A-Z]{4,5}[A-Z]$"),
 }
 
 
@@ -59,8 +63,8 @@ def looks_like_reference(brand: str, text: str) -> bool | None:
 _YEAR = re.compile(r"^(?:19|20)\d{2}$")
 # Brands of their own, although their name holds the one of another manufacturer.
 _SISTER_BRANDS = re.compile(r"(?<= )(?:grand|king) seiko(?= )")
-# Rolex and Tudor references are short numbers: alone, they could be anything.
-_NEEDS_BRAND = frozenset({"Rolex", "Tudor"})
+# These references are short numbers: alone, they could be anything.
+_NEEDS_BRAND = frozenset({"Rolex", "Tudor", "Laco", "LIP"})
 _DIAMETER = re.compile(r"(?<![\d.,])(\d{2}(?:[.,]\d{1,2})?) ?mm\b", re.IGNORECASE)
 # Words that separate neighbouring models: a "Black Bay 54" is not a "Black Bay". When the title
 # holds one that the catalogue model does not have, that model is not a candidate.

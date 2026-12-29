@@ -29,7 +29,14 @@ class CaseMaterial(StrEnum):
     TITANIUM = "titanium"
     TITANIUM_STEEL = "titanium_steel"
     STEEL_WHITE_GOLD = "steel_white_gold"
+    STEEL_YELLOW_GOLD = "steel_yellow_gold"
+    STEEL_ROSE_GOLD = "steel_rose_gold"
+    STEEL_PLATINUM = "steel_platinum"
     STEEL_CERAMIC = "steel_ceramic"
+    YELLOW_GOLD = "yellow_gold"
+    WHITE_GOLD = "white_gold"
+    ROSE_GOLD = "rose_gold"
+    PLATINUM = "platinum"
 
 
 class VerificationMethod(StrEnum):

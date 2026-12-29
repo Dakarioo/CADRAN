@@ -1,5 +1,8 @@
 # Obtenir des prix d'occasion
 
+> Étude de la Phase 03. Suite : [enquête](../data_sources/PHASE_05_SECOND_HAND_RESEARCH.md),
+> [stratégie](PHASE_05_PARTNERSHIP_STRATEGY.md) et [messages prêts](PHASE_05_CONTACT_READY.md) de la Phase 05.
+
 Voies étudiées, comparaison des vendeurs prioritaires et ordre d'action. Coordonnées et messages :
 [PARTNER_CONTACTS_PHASE_03.md](PARTNER_CONTACTS_PHASE_03.md). Dossier à joindre :
 [PARTNER_PILOT_PROPOSAL.md](PARTNER_PILOT_PROPOSAL.md).

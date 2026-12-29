@@ -21,6 +21,8 @@ from cadran.normalization.text import clean
 
 CATALOG = PROJECT_ROOT / "data" / "catalog" / "watches.json"
 TOLERANCE_MM = Decimal("0.06")
+MAX_WATER_VALUES = 2
+"""A page showing more values than that explains the ratings in general. It no longer confirms the one of the watch."""
 
 
 def number(text: str) -> Decimal | None:
@@ -40,6 +42,13 @@ def confirmed_diameter(row: dict[str, str], evidence: dict[str, Any]) -> float |
     return float(closest) if closest is not None and abs(closest - stated) <= TOLERANCE_MM else None
 
 
+def confirmed_water(row: dict[str, str], evidence: dict[str, Any]) -> int | None:
+    stated, official = number(row["etancheite_m"]), evidence["water_resistance_m"]
+    if stated is None or len(official) > MAX_WATER_VALUES or int(stated) not in official:
+        return None
+    return int(stated)
+
+
 def without_reference(brand: str, name: str, reference: str) -> str:
     """ "Prospex Speedtimer SSC813 SSC813P1" becomes "Prospex Speedtimer"."""
     key = reference_key(brand, reference)
@@ -51,7 +60,6 @@ def entry(row: dict[str, str], evidence: dict[str, Any]) -> dict[str, Any]:
     brand, reference = canonical_brand(row["marque"]), row["reference"].strip()
     model = without_reference(brand, row["modele"], reference)
     collection = clean(row["collection"]).removeprefix(f"{brand} ") or model or brand
-    water = number(row["etancheite_m"])
     return {
         "watch_id": watch_identifier(brand, reference_key(brand, reference)),
         "brand": brand,
@@ -62,9 +70,7 @@ def entry(row: dict[str, str], evidence: dict[str, Any]) -> dict[str, Any]:
         "movement_type": None,
         "case_material": None,
         "case_diameter_mm": confirmed_diameter(row, evidence),
-        "water_resistance_m": int(water)
-        if water is not None and int(water) in evidence["water_resistance_m"]
-        else None,
+        "water_resistance_m": confirmed_water(row, evidence),
         "release_year": None,
         "discontinued_year": None,
         "source_url": evidence["url"],

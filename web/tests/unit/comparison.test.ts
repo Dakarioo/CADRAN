@@ -5,7 +5,7 @@ import {
   priceRows,
   rows,
 } from "../../src/features/comparison";
-import { price, watch } from "../data";
+import { price, secondHand, watch } from "../data";
 
 describe("caractéristiques", () => {
   const row = (label: string, ...list: ReturnType<typeof watch>[]) =>
@@ -48,6 +48,19 @@ describe("prix", () => {
     expect(row!.gap!.lowWatch.brand).toBe("Bas");
     expect(row!.gap!.highWatch.brand).toBe("Haut");
     expect(row!.prices[3]).toBeNull();
+  });
+  it("met la médiane d’occasion sur sa propre ligne", () => {
+    const result = priceRows([
+      watch({ prices: [price("retail_list", 300)] }),
+      watch({ second_hand: secondHand(9000.4) }),
+      watch({ second_hand: secondHand(8000) }),
+    ]);
+    expect(result.map((r) => r.price_type)).toEqual([
+      "asking_median",
+      "retail_list",
+    ]);
+    expect(result[0]!.gap).toMatchObject({ eur: 1000 });
+    expect(result[1]!.gap).toBeNull();
   });
   it("n’invente rien sans prix", () =>
     expect(priceRows([watch()])).toEqual([]));

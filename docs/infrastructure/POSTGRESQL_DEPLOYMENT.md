@@ -133,13 +133,14 @@ hebdomadaires hors de l'hébergeur.
 
 ## Mettre en service une base distante
 
-Ces étapes demandent un compte personnel : elles n'ont pas été exécutées.
+Ces étapes demandent un compte personnel : elles n'ont pas été exécutées. Version détaillée et comparaison des offres relue
+le 29 décembre 2026 : [PHASE_05_DATABASE_DEPLOYMENT.md](PHASE_05_DATABASE_DEPLOYMENT.md).
 
 1. Relire l'offre, créer le compte et un projet dans l'Union européenne.
 2. Copier l'adresse de connexion **directe** (Neon) ou « session pooler », port 5432 (Supabase, car les machines de GitHub
    n'ont pas d'IPv6). Éviter le mode « transaction », incompatible avec les requêtes préparées.
-3. Remplacer `postgresql://` par `postgresql+psycopg://` et placer l'adresse dans `.env`, sous un autre nom que
-   `CADRAN_DATABASE_URL`, par exemple `CIBLE`.
+3. Placer l'adresse telle quelle dans `.env`, sous un autre nom que `CADRAN_DATABASE_URL`, par exemple `CIBLE`. Une adresse
+   « transaction » est refusée avec une explication.
 4. Transférer l'historique du poste : [DATABASE_MIGRATION.md](DATABASE_MIGRATION.md).
 5. Mettre l'adresse dans `CADRAN_DATABASE_URL`, puis lancer `uv run cadran db check` : la réponse doit indiquer « distante »
    et « connexion chiffrée : oui ».

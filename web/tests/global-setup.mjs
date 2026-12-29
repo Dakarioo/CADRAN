@@ -11,7 +11,7 @@ import {
 import { writeSiteData } from "../scripts/lib/site-data.mjs";
 
 export default function setup() {
-  const directory = join(REPOSITORY, "reports/phase_03/exports");
+  const directory = join(REPOSITORY, "reports/phase_05/exports");
   const now = new Date("2026-12-28T20:00:00Z");
   const granted = (sourceId) => ({
     permission_status: "granted",

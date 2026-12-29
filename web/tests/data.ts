@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { vi } from "vitest";
-import type { Catalogue, Price, Watch } from "../src/types/site";
+import type { Catalogue, Price, SecondHand, Watch } from "../src/types/site";
 
 const DIRECTORY = resolve("node_modules/.cache/cadran");
 
@@ -51,9 +51,20 @@ export function watch(change: Partial<Watch> = {}): Watch {
     water_resistance_m: null,
     release_year: null,
     prices: [],
+    second_hand: null,
     ...change,
   };
 }
+/** Invented median of pre-owned watches, for rules only. */
+export const secondHand = (amount_eur: number | null): SecondHand => ({
+  source_id: "source_m",
+  snapshot_on: "2026-12-13",
+  currency: "USD",
+  amount: 1000,
+  amount_eur,
+  listings: 20,
+  countries: 3,
+});
 export function price(
   price_type: string,
   price_eur: number,

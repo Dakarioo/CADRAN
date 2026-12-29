@@ -1,6 +1,12 @@
 import { AxeBuilder } from "@axe-core/playwright";
 import type { Page } from "@playwright/test";
-import { errorsExpected, expect, interactive, test } from "./fixtures";
+import {
+  dataFile,
+  errorsExpected,
+  expect,
+  interactive,
+  test,
+} from "./fixtures";
 
 const PAGES = [
   "",
@@ -60,7 +66,7 @@ test(
     await page.goto("ailleurs");
     await interactive(page);
     expect(await violations(page)).toEqual([]);
-    await page.route("**/data/catalogue.json*", (route) => route.abort());
+    await page.route(dataFile("catalogue"), (route) => route.abort());
     await page.goto("explorer");
     await expect(page.getByRole("alert")).toBeVisible();
     expect(await violations(page)).toEqual([]);

@@ -13,13 +13,12 @@ from typing import Any
 
 from pydantic import BaseModel, ConfigDict
 from sqlalchemy import func, select
-from sqlalchemy.engine import make_url
 from sqlalchemy.orm import Session
 
 from cadran.config.settings import Mode, Settings
 from cadran.contracts.registry import ContractRegistry
 from cadran.pipelines.results import StepStatus
-from cadran.storage.database import is_remote
+from cadran.storage.database import is_remote, parse_url
 from cadran.storage.schema import ListingObservationRow, PipelineRunRow
 
 SCHEDULED = "schedule"
@@ -141,7 +140,7 @@ def measure_reliability(
 
 
 def measure_persistence(session: Session, settings: Settings) -> Persistence:
-    if make_url(settings.database_url).get_backend_name() == "sqlite":
+    if parse_url(settings.database_url).get_backend_name() == "sqlite":
         kind = PersistenceKind.TEMPORARY_RELAY if settings.mode is Mode.CI else PersistenceKind.LOCAL_FILE
     else:
         kind = PersistenceKind.REMOTE_SERVER if is_remote(settings.database_url) else PersistenceKind.LOCAL_SERVER

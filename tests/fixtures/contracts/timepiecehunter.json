@@ -1,0 +1,49 @@
+{
+  "source_id": "timepiecehunter",
+  "provider_name": "Timepiece Hunter",
+  "provider_country": "MY",
+  "provider_url": "https://timepiecehunter.com/",
+  "kind": "aggregates",
+  "audit_status": "VALIDÉ",
+  "access_method": "open_file",
+  "access_url": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices",
+  "archives": [],
+  "permission_status": "granted",
+  "permission_evidence": [
+    {
+      "statement": "Contrat inventé pour les tests, sans valeur",
+      "location": "tests/fixtures/manifest.json",
+      "read_on": "2026-01-01",
+      "method": "synthetic"
+    }
+  ],
+  "license": "CC BY 4.0",
+  "terms_url": "https://huggingface.co/datasets/timepiecehunter/used-rolex-prices",
+  "allowed_fields": [
+    "reference",
+    "model",
+    "area",
+    "listings",
+    "sellers",
+    "amount",
+    "snapshot_on"
+  ],
+  "price_types": [
+    "asking"
+  ],
+  "coverage_limits": "Rolex seulement. Médianes de prix demandés par des marchands, calculées par l'éditeur : ni ventes conclues, ni état, boîte ou papiers pris en compte. Une référence n'y figure que si trois pays ont chacun au moins cinq annonces.",
+  "storage_allowed": "granted",
+  "retention_days": null,
+  "historical_analysis_allowed": "granted",
+  "price_modeling_allowed": "granted",
+  "public_aggregation_allowed": "granted",
+  "public_display_allowed": "granted",
+  "redistribution_allowed": "granted",
+  "commercial_use_allowed": "granted",
+  "attribution_required": true,
+  "attribution": "Source : Timepiece Hunter (timepiecehunter.com), Used Rolex Asking Prices by Country (CC BY 4.0)",
+  "refresh_interval_days": 7,
+  "last_verified_at": "2026-01-01",
+  "expires_at": null,
+  "notes": null
+}

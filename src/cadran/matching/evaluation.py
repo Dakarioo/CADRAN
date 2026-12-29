@@ -21,6 +21,7 @@ from cadran.catalog.models import PublishedNames, Watch
 from cadran.matching.matcher import CatalogMatcher
 from cadran.models import ItemKind, MatchStatus
 from cadran.normalization.classify import category_kind, classify, with_category
+from cadran.spreadsheet import original
 from cadran.storage.schema import ListingRow, SourceRow
 
 SAMPLE_COLUMNS = (
@@ -181,7 +182,7 @@ def read_annotations(path: Path, matcher: CatalogMatcher) -> list[LabelledTitle]
             rows = list(csv.DictReader(stream))
         titles = [
             LabelledTitle(
-                title=row["title"],
+                title=original(row["title"]),
                 category=row["category"] or None,
                 expected_kind=ItemKind(row["expected_kind"].strip()),
                 expected_watch_id=_expected_watch(row["expected_watch_id"].strip(), matcher),

@@ -1,4 +1,4 @@
-// Généré par « npm run types » à partir de schemas/exports/2.0. Ne pas modifier à la main.
+// Généré par « npm run types » à partir de schemas/exports/2.1. Ne pas modifier à la main.
 
 /**
  * Real and synthetic data never share a database.
@@ -6,7 +6,8 @@
 export type DataOrigin = "real" | "synthetic";
 export type Availability =
   "available" | "partial" | "insufficient_data" | "stale" | "not_authorized";
-export type SourceKind = "listings" | "metadata" | "exchange_rates";
+export type SourceKind =
+  "listings" | "aggregates" | "metadata" | "exchange_rates";
 
 export interface Exports {
   market_overview: MarketOverview;
@@ -17,9 +18,10 @@ export interface Exports {
   source_coverage: SourceCoverage;
   data_freshness: DataFreshness;
   pipeline_status: PipelineStatus;
+  second_hand_market: SecondHandMarket;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface MarketOverview {
   schema_version?: string;
@@ -115,7 +117,7 @@ export interface GroupStatistic {
   group: string;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface BrandsSummary {
   schema_version?: string;
@@ -191,7 +193,7 @@ export interface ModelStatistic {
   collection: string;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface ReferencePrices {
   schema_version?: string;
@@ -236,7 +238,7 @@ export interface RecordedPrice {
   url: string | null;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface PriceHistory {
   schema_version?: string;
@@ -311,7 +313,7 @@ export interface IndexValue {
   value: number;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface PriceComparison {
   schema_version?: string;
@@ -363,7 +365,7 @@ export interface ComparedPrice {
   url: string | null;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface SourceCoverage {
   schema_version?: string;
@@ -415,7 +417,7 @@ export interface ClosedSource {
   reason: string;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface DataFreshness {
   schema_version?: string;
@@ -445,7 +447,7 @@ export interface FreshSource {
   observations: number;
 }
 /**
- * Export public CADRAN, version 2.0
+ * Export public CADRAN, version 2.1
  */
 export interface PipelineStatus {
   schema_version?: string;
@@ -502,4 +504,66 @@ export interface PublicSourceState {
   rejected: number | null;
   matching_rate: number | null;
   observations: number;
+}
+/**
+ * Export public CADRAN, version 2.1
+ */
+export interface SecondHandMarket {
+  schema_version?: string;
+  name?: "second_hand_market";
+  data_origin: DataOrigin;
+  generated_at: string;
+  data_as_of: string | null;
+  status: Availability;
+  perimeter: string;
+  price_nature: {
+    [k: string]: string;
+  };
+  observations: number;
+  sources: PublicSource[];
+  methodology: string;
+  restrictions: string[];
+  warning: string;
+  data: SecondHandMarketData;
+}
+export interface SecondHandMarketData {
+  editions: string[];
+  references: SecondHandReference[];
+}
+/**
+ * Median of the prices asked for one pre-owned reference, as computed by its publisher.
+ */
+export interface SecondHandReference {
+  source_id: string;
+  price_type: string;
+  price_label: string;
+  watch_id: string | null;
+  brand: string;
+  model: string;
+  reference: string;
+  status: Availability;
+  snapshot_on: string;
+  currency: string;
+  amount: number;
+  amount_eur: number | null;
+  fx_rate_date: string | null;
+  listings_located: number;
+  areas: AreaMedian[];
+  history: MedianPoint[];
+}
+export interface AreaMedian {
+  area: string;
+  listings: number;
+  sellers: number;
+  amount: number;
+  amount_eur: number | null;
+  /**
+   * Rapport sans unité : 0,05 signifie 5 %
+   */
+  gap_ratio: number;
+}
+export interface MedianPoint {
+  snapshot_on: string;
+  amount: number;
+  amount_eur: number | null;
 }

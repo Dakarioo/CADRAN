@@ -2,7 +2,7 @@
 
 ```bash
 uv sync --extra postgres
-# CIBLE=postgresql+psycopg://utilisateur:motdepasse@hote/base, dans l'environnement
+# CIBLE=postgresql://utilisateur:motdepasse@hote/base, dans l'environnement
 uv run cadran db transfer --to '$CIBLE'
 ```
 

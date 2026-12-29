@@ -25,10 +25,25 @@ def altered(contract: SourceContract, **changes: object) -> SourceContract:
 
 def test_the_contracts_in_force(real: ContractRegistry) -> None:
     allowed = {code for code, contract in real.items() if is_allowed(contract, Use.COLLECT, TODAY)}
-    assert allowed == {"ecb", "wikidata", "mywatchprices", "galerie_des_montres", "mostexpensivewatches"}
+    assert allowed == {
+        "ecb",
+        "wikidata",
+        "mywatchprices",
+        "galerie_des_montres",
+        "mostexpensivewatches",
+        "timepiecehunter",
+    }
     assert set(CONNECTORS) - {"partner_feed"} <= set(real)
     for contract in real.values():
         assert all(evidence.method != "synthetic" for evidence in contract.permission_evidence)
+
+
+def test_an_open_licence_is_not_enough_when_the_rights_behind_it_are_unknown(real: ContractRegistry) -> None:
+    """Mazalgo licenses medians drawn from a platform that forbids their extraction."""
+    contract = real["mazalgo"]
+    assert "CC BY 4.0" in contract.license
+    assert not any(is_allowed(contract, use, TODAY) for use in Use)
+    assert "mazalgo" not in CONNECTORS
 
 
 def test_ebay_stays_closed_for_every_use(real: ContractRegistry) -> None:

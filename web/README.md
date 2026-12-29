@@ -16,7 +16,7 @@ npm run dev        # prépare les données, puis http://127.0.0.1:5504/CADRAN/
 ```
 
 Aucune exécution du moteur n'est nécessaire : sans relevé local, le site utilise l'instantané réel de
-`reports/phase_03/exports`.
+`reports/phase_05/exports`.
 
 ## Commandes
 

@@ -13,6 +13,8 @@ logger = logging.getLogger(__name__)
 
 RETRYABLE_STATUSES = frozenset({500, 502, 503, 504})
 MAX_RETRY_AFTER_S = 60.0
+MAX_RESPONSE_BYTES = 200_000_000
+"""Decompressed: far above any file read so far."""
 
 
 class CollectorError(Exception):
@@ -117,14 +119,15 @@ class HttpFetcher:
             last_attempt = attempt == self._max_retries
             self._pace()
             try:
-                response = self._client.request(
+                with self._client.stream(
                     method,
                     url,
                     params=params,
                     headers=headers,
                     data=data,
                     auth=auth if auth is not None else httpx.USE_CLIENT_DEFAULT,
-                )
+                ) as answer:
+                    response = _read(answer)
             except httpx.TimeoutException as error:
                 if last_attempt:
                     raise SourceTimeoutError(f"no answer from {_host(url)} within the time limit") from error
@@ -183,6 +186,19 @@ class HttpFetcher:
         delay = 2.0**attempt + random.uniform(0, 0.5)  # noqa: S311 - jitter, not cryptography
         logger.warning("retry", extra={"host": _host(url), "reason": reason, "delay_s": round(delay, 2)})
         self._sleep(delay)
+
+
+def _read(answer: httpx.Response) -> httpx.Response:
+    """The whole answer, unless it outgrows the limit: a small compressed file can hide a huge one."""
+    body = bytearray()
+    for chunk in answer.iter_bytes():
+        body += chunk
+        if len(body) > MAX_RESPONSE_BYTES:
+            limit = MAX_RESPONSE_BYTES // 1_000_000
+            raise MalformedResponseError(f"{answer.url.host}: answer larger than {limit} MB")
+    # The body is decompressed: these two headers no longer describe it.
+    headers = [(k, v) for k, v in answer.headers.multi_items() if k not in ("content-encoding", "content-length")]
+    return httpx.Response(answer.status_code, headers=headers, content=bytes(body), request=answer.request)
 
 
 def parse_json(response: httpx.Response) -> Any:

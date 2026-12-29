@@ -14,12 +14,15 @@ export function TimeSeries({
   label,
   countLabel,
   stepped = false,
+  maxGap,
 }: {
   points: readonly Point[];
   format: (value: number) => string;
   label: string;
   countLabel?: string;
   stepped?: boolean;
+  /** Days without a survey beyond which the line stops. */
+  maxGap?: number;
 }) {
   const [active, setActive] = useState<number>();
   const first = points[0]!;
@@ -70,15 +73,13 @@ export function TimeSeries({
               {[0, 25, 50, 75, 100].map((h) => (
                 <path key={h} className="grid" d={`M0 ${h}H100`} />
               ))}
-              {segments(points, stepped ? Infinity : undefined).map(
-                (segment) => (
-                  <path
-                    key={segment[0]!.day}
-                    className="line"
-                    d={path(segment)}
-                  />
-                ),
-              )}
+              {segments(points, stepped ? Infinity : maxGap).map((segment) => (
+                <path
+                  key={segment[0]!.day}
+                  className="line"
+                  d={path(segment)}
+                />
+              ))}
             </svg>
             {points.length <= 60 &&
               points.map((p) => (

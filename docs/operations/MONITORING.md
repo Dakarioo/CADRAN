@@ -68,9 +68,12 @@ constats : [DAILY_RELIABILITY_REPORT.md](DAILY_RELIABILITY_REPORT.md).
 
 ## Alertes
 
-Après trois échecs consécutifs d'une source, l'alerte figure dans `cadran status`, dans `status.json` et dans le résumé
+Deux niveaux se complètent. Le premier vient du pipeline : après trois échecs consécutifs d'une source, l'alerte figure dans `cadran status`, dans `status.json` et dans le résumé
 GitHub. L'exécution GitHub est alors en échec, ce qui déclenche la notification standard de GitHub. Aucun service externe
 n'est utilisé.
+
+Le second vient du bilan quotidien, qui regarde la chaîne de l'extérieur et voit aussi une exécution qui n'est pas partie :
+[alertes et seuils](PHASE_05_DAILY_RELIABILITY.md#alertes). Sur un poste : `uv run cadran watch --help`.
 
 ## État réel au 28 décembre 2026, base locale, Phase 02
 

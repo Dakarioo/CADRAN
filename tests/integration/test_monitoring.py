@@ -41,6 +41,7 @@ def test_after_a_successful_run(harness: Harness, contracts: ContractRegistry) -
         "mostexpensivewatches": "healthy",
         "mywatchprices": "healthy",
         "partner-synthetic": "healthy",
+        "timepiecehunter": "healthy",
         "watchcharts": "waiting_for_permission",
         "wikidata": "healthy",
     }

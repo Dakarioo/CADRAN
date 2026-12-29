@@ -2,16 +2,21 @@
 
 ## Du moteur à la page
 
-1. `cadran export` écrit huit JSON et deux CSV au schéma 2.0.
+1. `cadran export` écrit neuf JSON et deux CSV au schéma 2.1.
 2. `scripts/prepare-data.mjs` lit un ou plusieurs relevés, refuse ceux qui ne sont pas publiables, et garde le plus récent.
+   L'instantané du dépôt ne sert qu'à défaut d'un autre relevé.
 3. Il écrit `public/data` :
 
 | Fichier | Contenu |
 |---|---|
 | `manifest.json` | Dates, origine du relevé, sources, licences, empreintes SHA-256 |
-| `catalogue.json` | 219 références vérifiées, avec leurs prix et caractéristiques |
+| `catalogue.json` | Les 565 références vérifiées, avec leurs prix, leur médiane d'occasion et leurs caractéristiques |
 | `montres/<id>.json` | Une fiche : historique, écart entre sources, page de la marque |
 | `exports/*` | Copie exacte des fichiers du moteur, proposée au téléchargement |
+
+La construction ajoute `data/releases/<publication>/`, copie de ces fichiers propre à une publication. Une page ne lit que le
+dossier inscrit dans son code ; les adresses ci-dessus restent stables pour les téléchargements. `releases.json` nomme la
+publication en cours et la précédente, gardée pour les pages encore en cache.
 
 Le site ne recalcule aucune statistique publiée. Il calcule seulement la répartition des prix du catalogue vérifié, avec la
 formule de quantile du moteur, et l'écart entre les montres choisies dans le comparateur.
@@ -29,6 +34,7 @@ formule de quantile du moteur, et l'écart entre les montres choisies dans le co
 | Collecte | Relevé du jour dont une source de prix ou de taux a échoué |
 | Volume | Moins de la moitié des montres avec prix d'un autre relevé valide |
 | Recul | Un relevé plus ancien ne remplace jamais un relevé plus récent |
+| Historique | Plus de 10 % des observations d'une source ont disparu depuis la publication en ligne ; levée manuelle possible |
 
 ## Ce qui est vérifié dans le navigateur
 
@@ -49,7 +55,7 @@ Chaque fichier est relu, puis contrôlé : provenance, version, structure utile.
 | Élément | Seuil | Origine |
 |---|---|---|
 | Statistique d'un groupe | 5 montres | Moteur |
-| Médiane dans le temps | 5 dates sur 30 jours | Site |
+| Médiane dans le temps, occasion comprise | 5 dates sur 30 jours | Site |
 | Prix d'une montre dans le temps | 2 relevés espacés de 30 jours | Site |
 | Interruption de la ligne | Plus de 10 jours sans relevé | Site |
 | Répartition des prix | 20 prix | Site |

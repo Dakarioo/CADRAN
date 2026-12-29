@@ -1,11 +1,11 @@
 // TypeScript types of the exports, written from the JSON Schema that Python publishes.
 // With --check, fails when the committed file no longer matches the schemas.
 import { readFileSync, writeFileSync } from "node:fs";
-import { join } from "node:path";
+import { basename, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { compile } from "json-schema-to-typescript";
 import { format, resolveConfig } from "prettier";
-import { EXPORT_NAMES, REPOSITORY } from "./lib/exports.mjs";
+import { EXPORT_NAMES, SCHEMA_DIRECTORY } from "./lib/exports.mjs";
 
 const target = fileURLToPath(
   new URL("../src/types/exports.ts", import.meta.url),
@@ -18,10 +18,7 @@ for (const name of EXPORT_NAMES) {
     $defs,
     ...schema
   } = JSON.parse(
-    readFileSync(
-      join(REPOSITORY, `schemas/exports/2.0/${name}.schema.json`),
-      "utf8",
-    ),
+    readFileSync(join(SCHEMA_DIRECTORY, `${name}.schema.json`), "utf8"),
   );
   Object.assign(definitions, $defs, { [schema.title]: schema });
   properties[name] = { $ref: `#/$defs/${schema.title}` };
@@ -65,8 +62,7 @@ const source = await compile(
   ),
   "Exports",
   {
-    bannerComment:
-      "// Généré par « npm run types » à partir de schemas/exports/2.0. Ne pas modifier à la main.",
+    bannerComment: `// Généré par « npm run types » à partir de schemas/exports/${basename(SCHEMA_DIRECTORY)}. Ne pas modifier à la main.`,
     ignoreMinAndMaxItems: true,
     format: false,
   },

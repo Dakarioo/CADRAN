@@ -12,9 +12,8 @@ from typing import Any
 from sqlalchemy.orm import Session
 
 from cadran.exports.models import EXPORTS, SCHEMA_VERSION, BrandsSummary, Envelope, ReferencePrices
+from cadran.spreadsheet import inert
 from cadran.storage.schema import PublicationRow
-
-_FORMULA = ("=", "+", "-", "@", "\t", "\r")
 
 
 def write_exports(session: Session, exports: Mapping[str, Envelope], directory: Path, now: datetime) -> dict[str, str]:
@@ -84,10 +83,5 @@ def _csv(rows: list[dict[str, Any]]) -> str:
     columns = list(dict.fromkeys(column for row in rows for column in row))
     writer = csv.DictWriter(stream, columns or ["status"], lineterminator="\n")
     writer.writeheader()
-    writer.writerows({key: _inert(value) for key, value in row.items()} for row in rows)
+    writer.writerows({key: inert(value) for key, value in row.items()} for row in rows)
     return stream.getvalue()
-
-
-def _inert(value: Any) -> Any:
-    """A spreadsheet runs a cell that starts like a formula, and part of these texts comes from sources."""
-    return f"'{value}" if isinstance(value, str) and value.startswith(_FORMULA) else value
