@@ -228,9 +228,14 @@ def _measures(
     names = {status: [step.name for step in steps if step.status is status] for status in StepStatus}
     sources = site.pipeline_status.get("sources", [])
 
-    def total(metric: str) -> str:
-        return _count(sum(int(step.metrics.get(metric, 0)) for step in steps)) if report else "inconnu"
+    def total(metric: str, *, medians: bool | None = None) -> int:
+        chosen = [step for step in steps if medians in (None, step.name.startswith("aggregates:"))]
+        return sum(int(step.metrics.get(metric, 0)) for step in chosen)
 
+    # A median computed by a publisher is not the price of a watch: the two are never added together.
+    medians_of = (site.manifest.get("second_hand") or {}).get("source_id")
+    priced = {source["source_id"]: source["valid_prices"] or 0 for source in sources}
+    medians = priced.pop(medians_of, 0)
     history = site.pipeline_status.get("persistence", {})
     return (
         ("Dernière collecte", _moment(run.created_at) if run else "aucune"),
@@ -241,9 +246,11 @@ def _measures(
         ("Étapes réussies", ", ".join(names[StepStatus.SUCCESS]) or "inconnues"),
         ("Étapes en échec", ", ".join(names[StepStatus.FAILED]) or ("aucune" if report else "inconnues")),
         ("Sources sans autorisation", ", ".join(_closed(sources)) or "aucune"),
-        ("Nouvelles observations", total("new_observations")),
-        ("Lignes rejetées", total("rejected")),
-        ("Prix valides en ligne", _count(sum(source["valid_prices"] or 0 for source in sources))),
+        ("Nouvelles observations", _count(total("new_observations", medians=False)) if report else "inconnu"),
+        ("Nouvelles médianes d'éditeur", _count(total("new_observations", medians=True)) if report else "inconnu"),
+        ("Lignes rejetées", _count(total("rejected")) if report else "inconnu"),
+        ("Prix valides en ligne", _count(sum(priced.values()))),
+        ("Médianes d'éditeur en ligne", _count(medians)),
         (
             "Historique",
             f"exécutions sur {counted(history.get('run_days', 0), 'jour')}, "

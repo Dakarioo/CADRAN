@@ -13,6 +13,7 @@ from cadran.cli import main
 from cadran.contracts.models import SourceContract
 from cadran.contracts.registry import ContractRegistry
 from cadran.monitoring.surveillance import Assessment, Execution, Level, Site, assess, to_markdown
+from cadran.pipelines.results import RunReport, StepResult
 
 NOW = datetime(2027, 3, 10, 8, 30, tzinfo=UTC)
 CREATED = datetime(2026, 12, 28, 15, 17, tzinfo=UTC)
@@ -73,6 +74,25 @@ def test_an_ordinary_day_raises_nothing() -> None:
     assert "| Déclenchement | planifié |" in text
     assert "| Prix valides en ligne | 1 200 |" in text
     assert "| Durée | 2 min 00 s |" in text
+
+
+def test_the_medians_of_a_publisher_are_not_counted_as_prices_of_watches() -> None:
+    online = site()
+    online.manifest["second_hand"] = {"source_id": "m"}
+    online.pipeline_status["sources"].append(
+        {"source_id": "m", "state": "healthy", "reasons": [], "consecutive_failures": 0, "valid_prices": 2021}
+    )
+    steps = tuple(
+        StepResult(name=name, status="success", duration_s=1, metrics={"new_observations": count, "rejected": 1})
+        for name, count in (("listings:s", 1200), ("aggregates:m", 2021))
+    )
+    report = RunReport.model_construct(steps=steps)
+    text = to_markdown(judge(online=online, last_report=report))
+    assert "| Prix valides en ligne | 1 200 |" in text
+    assert "| Médianes d'éditeur en ligne | 2 021 |" in text
+    assert "| Nouvelles observations | 1 200 |" in text
+    assert "| Nouvelles médianes d'éditeur | 2 021 |" in text
+    assert "| Lignes rejetées | 2 |" in text
 
 
 @pytest.mark.parametrize(

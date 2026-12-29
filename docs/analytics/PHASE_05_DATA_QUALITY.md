@@ -36,11 +36,13 @@ Les natures absentes sont nommées comme telles sur la page Méthodologie et n'a
 
 | Série | Dates | Étendue | Affichée comme évolution |
 |---|---|---|---|
-| Prix conseillés, MyWatchPrices | 16, 28 et 29 décembre 2026 | 13 jours | Non |
-| Prix affichés, Galerie des Montres | 28 décembre 2026 | 0 jour | Non |
+| Prix conseillés, MyWatchPrices, montre par montre | 16, 28 et 29 décembre 2026 | 13 jours | Non |
+| Médianes de MyWatchPrices | 28 et 29 décembre 2026 | 1 jour | Non |
+| Prix affichés, Galerie des Montres | 28 décembre 2026 ; le 29 aussi sur GitHub | 1 jour au plus | Non |
 | Médianes d'occasion, 140 références | 10 novembre et 13 décembre 2026 | 33 jours | Non : deux dates sur cinq |
 | **Séries éligibles** | | | **0** |
 
+L'édition du 16 décembre ne couvre que 390 montres : elle n'entre pas dans les médianes.
 Aucun prix conseillé n'a changé entre ces dates. Deux points ne décrivent pas une évolution : la page donne les valeurs
 datées dans un tableau, et dit combien de relevés manquent.
 
@@ -62,7 +64,7 @@ parce qu'elles portent le même nom de marque.
 
 L'édition du 16 décembre de MyWatchPrices n'existait que dans la base du poste : l'historique en ligne commençait le
 28 décembre. « Actualisation quotidienne » propose maintenant l'étape `archive:mywatchprices`, qui relit cette édition
-publiée. À relancer après la perte de l'historique.
+publiée. Faite le 29 décembre 2026 : 390 observations reprises. À relancer après la perte de l'historique.
 
 ## Indice à composition constante
 

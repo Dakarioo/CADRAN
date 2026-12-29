@@ -100,7 +100,8 @@ Le retrait ne dépend plus d'une nouvelle collecte.
 3. « Publication du site » suit, même si une autre source est en panne. La copie de la publication précédente est retirée.
 4. « Bilan et surveillance » alerte si l'étape 2 a échoué.
 
-**Délai** : environ quatre minutes, puis jusqu'à dix minutes de cache chez l'hébergeur. En urgence : Settings, Pages,
+**Délai mesuré** le 29 décembre 2026, avec un simple changement de contrat : 3 min 28 entre l'envoi et la fin de la
+publication, puis jusqu'à dix minutes de cache chez l'hébergeur. En urgence : Settings, Pages,
 « Unpublish site ».
 
 **Essai.** Le retrait a été simulé pour chacune des quatre sources de prix, sur une copie de la base réelle :
@@ -126,9 +127,9 @@ gh api -X DELETE repos/Dakarioo/CADRAN/actions/artifacts/<id>
 ## Bilan quotidien
 
 Workflow `.github/workflows/surveillance.yml`, chaque jour à 09 h 30, heure de Paris. Il regarde la chaîne de l'extérieur :
-exécutions listées par GitHub, site public, contrats. Il tient en un tableau de seize lignes dans le résumé de l'exécution :
+exécutions listées par GitHub, site public, contrats. Il tient en un tableau de dix-huit lignes dans le résumé de l'exécution :
 heure de départ, déclenchement, durée, résultat, étapes réussies et en échec, sources sans autorisation, nouvelles
-observations, lignes rejetées, prix valides, historique, relevé en ligne, date de publication, état du site.
+observations, lignes rejetées, prix valides, médianes d'éditeur comptées à part, historique, relevé en ligne, date de publication, état du site.
 
 En cas d'alerte l'exécution échoue, et GitHub écrit au propriétaire du dépôt. Aucun service extérieur n'est utilisé.
 
@@ -151,8 +152,8 @@ Sur un poste : `uv run cadran watch --help`.
 | Application d'un changement de contrat en échec | Immédiat | Alerte |
 | Vulnérabilité connue dans une dépendance | Base OSV, base npm | Échec du travail « Vulnérabilités connues » |
 
-Chaque règle du bilan a un test. Le bilan a aussi été établi depuis un poste, sur les exécutions réelles du dépôt et sur
-le site public.
+Chaque règle du bilan a un test. Le workflow a été lancé à la main le 29 décembre 2026 sur les exécutions réelles et le site
+public : état normal, aucune alerte. Son départ planifié n'a pas encore été constaté.
 
 ## Résilience
 

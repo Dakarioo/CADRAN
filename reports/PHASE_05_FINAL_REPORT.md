@@ -10,24 +10,25 @@ Extension des données, marché de l'occasion et fiabilité en service. 29 déce
 | Le catalogue a-t-il grandi ? | Oui : 219 à 565 références vérifiées, 7 à 12 marques. 291 lues sur la page du fabricant, 55 Rolex sur une preuve plus faible |
 | L'historique est-il durable ? | **Non.** PostgreSQL est prêt et essayé avec les données réelles, mais aucune base distante n'existe : il faut un compte personnel |
 | L'actualisation tourne-t-elle seule ? | **Pas démontré.** Le premier départ planifié, le 29 décembre à 06 h 15, n'a pas eu lieu. Les exécutions manuelles réussissent. Un départ de rattrapage est ajouté |
-| Le site est-il à jour et contrôlé ? | Sections 27 et 32 |
+| Le site est-il à jour et contrôlé ? | Oui : relevé du 29 décembre publié par GitHub, 40 scénarios sur 40 réussis en ligne |
 | Une évolution ou un indice est-il publié ? | Non. Aucune série ne remplit les conditions, et aucun seuil n'a été abaissé |
 
 État par chantier. « Actif » signifie en service sur GitHub ou sur le site public.
 
 | Chantier | Implémenté | Testé | Validé sur données réelles | Actif | Bloqué ou non commencé |
 |---|---|---|---|---|---|
-| A. Occasion, source ouverte | Oui | Oui | Oui, 2 021 médianes | Section 32 | Occasion hors Rolex : accord écrit nécessaire |
+| A. Occasion, source ouverte | Oui | Oui | Oui, 2 021 médianes | **Oui**, collecte et site | Occasion hors Rolex : accord écrit nécessaire |
 | A. Partenariats | Messages et dossier prêts | Sans objet | Non | **Non** | Envoi par l'auteur |
 | B. PostgreSQL | Oui | Oui, 25 tests | Oui, sur un serveur **local** | **Non** | Compte d'hébergeur |
 | B. Sauvegardes | Oui | Oui | Oui | À la main seulement | Planification et copie hors du poste : non commencées |
-| C. Catalogue | Oui | Oui | Oui | Section 32 | 460 Casio à lire à la main |
-| D. Publication atomique, retrait | Oui | Oui | Oui, sur copies | Section 32 | |
+| C. Catalogue | Oui | Oui | Oui | **Oui** | 460 Casio à lire à la main |
+| D. Publication atomique | Oui | Oui | Oui | **Oui** | |
+| D. Retrait d'une source | Oui | Oui | Oui, sur copies | Mécanisme en service, jamais utilisé en ligne | |
 | D. Départ planifié | Oui | Fichier validé | **Non** | **Non démontré** | Dépend de GitHub |
-| D. Bilan et alertes | Oui | Oui | Oui, depuis le poste | Section 17 | |
+| D. Bilan et alertes | Oui | Oui | Oui | Oui, lancé à la main ; départ planifié non constaté | |
 | E. Séparation des prix, seuils | Oui | Oui | Oui | Oui | |
 | E. Évaluation sur l'occasion | Protocole prêt | Sans objet | **Non** | **Non** | Aucune annonce d'occasion autorisée |
-| F. Site | Oui | Oui | Oui | Section 32 | Lecteur d'écran réel : non commencé |
+| F. Site | Oui | Oui | Oui | **Oui** | Lecteur d'écran réel : non commencé |
 | G. Sécurité | Oui | Oui | Oui | Oui | Alertes Dependabot : une commande |
 
 ## 2. État de départ
@@ -245,7 +246,22 @@ quatre cas, après une correction de la page Marché. [Détail](../docs/operatio
 aucun incident annoncé. Un départ abandonné par GitHub, cas prévu par sa documentation, est l'explication la plus probable. Elle n'est
 pas prouvée.
 
-Les exécutions de cette phase sont ajoutées après l'envoi.
+**Exécutions de la Phase 05**, le 29 décembre 2026, commit `b110ead`. Toutes réussies, dans cet ordre :
+
+| Exécution | Départ | Durée | Résultat |
+|---|---|---|---|
+| [52490902884](https://github.com/Dakarioo/CADRAN/actions/runs/52490902884), actualisation | Contrat modifié | 32 s | État précédent relu, base migrée en `0004`, aucune collecte, historique conservé |
+| [52490903555](https://github.com/Dakarioo/CADRAN/actions/runs/52490903555), publication | Envoi du code | 1 min 36 | Nouveau site, relevé GitHub du 28 décembre |
+| [52490994458](https://github.com/Dakarioo/CADRAN/actions/runs/52490994458), publication | Enchaînement | Terminée 3 min 28 après l'envoi | Catalogue de 565 fiches |
+| [52491159012](https://github.com/Dakarioo/CADRAN/actions/runs/52491159012), actualisation | Manuel, `archive:mywatchprices` | 1 min 05 | Édition du 16 décembre reprise : de 740 à 1 130 observations |
+| [52491337484](https://github.com/Dakarioo/CADRAN/actions/runs/52491337484), publication | Enchaînement | | Réussie |
+| [52491416754](https://github.com/Dakarioo/CADRAN/actions/runs/52491416754), actualisation | Manuel, complète | 1 min 45 | **Six sources sur six**, 10 698 observations, 2 021 médianes, 35 lignes rejetées |
+| [52491715517](https://github.com/Dakarioo/CADRAN/actions/runs/52491715517), publication | Enchaînement | 2 min 17 | Relevé du 29 décembre en ligne |
+| [52492121001](https://github.com/Dakarioo/CADRAN/actions/runs/52492121001), bilan | Manuel | | État normal, aucune alerte |
+
+Galerie des Montres a été relue en avance, une seule fois : les règles d'identification ont changé.
+
+**Aucune de ces exécutions n'est planifiée.** Au 29 décembre à 10 h 45, le fonctionnement sans intervention reste à démontrer.
 
 ## 18. Monitoring et alertes
 
@@ -274,9 +290,13 @@ L'identification n'a **pas** été évaluée sur des annonces d'occasion : les s
 
 | Série | Dates | Étendue | Publiée comme évolution |
 |---|---|---|---|
-| MyWatchPrices | 16, 28 et 29 décembre 2026 | 13 jours | Non : 5 dates et 30 jours exigés |
-| Galerie des Montres | 28 décembre 2026 | 0 jour | Non |
+| MyWatchPrices, prix montre par montre | 16, 28 et 29 décembre 2026 | 13 jours | Non : 30 jours exigés |
+| MyWatchPrices, médianes | 28 et 29 décembre 2026 | 1 jour | Non : 5 dates et 30 jours exigés |
+| Galerie des Montres | 28 et 29 décembre 2026 | 1 jour | Non |
 | Occasion, 140 références | 10 novembre et 13 décembre 2026 | 33 jours | Non : 2 dates |
+
+L'édition du 16 décembre ne couvre que 390 montres : elle sert aux prix montre par montre et à l'indice, pas aux médianes. La page
+Marché annonce donc deux dates.
 
 Aucun prix conseillé n'a changé entre ces dates. Indice : 2 dates hebdomadaires sur 5 et 7 jours sur 90 pour la source la plus avancée.
 Première date possible : fin mars 2027, si le relevé quotidien se maintient.
@@ -309,7 +329,20 @@ Non vérifié : lecteur d'écran réel, téléphones réels. Dans Safari, Tab ig
 | Catalogue chargé par « Explorer », compressé | 6 Ko | 14 Ko |
 | Site construit | | 23 Mo, 571 pages |
 
-Mesures Lighthouse du site public : ajoutées après l'envoi.
+Lighthouse 13.9.1 sur le site public, un essai par page, le 29 décembre 2026. Mobile : 150 ms d'aller-retour, 1,6 Mbit/s,
+processeur ralenti quatre fois.
+
+| Page | Mobile | Ordinateur | LCP mobile | Blocage mobile | Poids, Phase 04B | Poids, Phase 05 |
+|---|---|---|---|---|---|---|
+| Accueil | 100 | 100 | 1,06 s | 85 ms | 245 Kio | 256 Kio |
+| Explorer | 97 | 100 | 0,92 s | 205 ms | 232 Kio | 242 Kio |
+| Fiche | 100 | 100 | 0,93 s | 79 ms | 237 Kio | 250 Kio |
+| Marché | 99 | 100 | 1,07 s | 119 ms | 261 Kio | 306 Kio |
+| Méthodologie | 100 | 100 | 0,91 s | 12 ms | 240 Kio | 257 Kio |
+
+Accessibilité, bonnes pratiques et référencement : 100 sur les dix mesures. Le catalogue a plus que doublé sans perte sensible :
+« Explorer » était entre 98 et 100. La page Marché s'alourdit avec la section sur l'occasion. Un seul essai par page : l'écart d'un
+ou deux points n'est pas significatif. [Mesures](phase_05/lighthouse/en-ligne.json).
 
 ## 24. Sécurité
 
@@ -326,7 +359,7 @@ d'intrusion. [Audit](../docs/security/PHASE_05_SECURITY_AUDIT.md).
 
 | Suite | Nombre | Résultat |
 |---|---|---|
-| Hors ligne, unitaires et intégration | 591 | Réussis |
+| Hors ligne, unitaires et intégration | 592 | Réussis |
 | PostgreSQL 17 | 25 | Exécutés par l'intégration continue : section 31 |
 | Réseau, sources réelles | 7 | 6 réussis. Wikidata a refusé ce poste (HTTP 429). Les médianes ont demandé un second essai après une coupure |
 | ruff, mypy, actionlint | | Réussis |
@@ -356,7 +389,14 @@ Avant l'envoi, avec le site public et l'artefact GitHub réels :
 | État GitHub relu et migré par le nouveau code | Réussi |
 | Retrait de chacune des quatre sources de prix | Site reconstruit |
 
-Résultats en ligne : ajoutés après l'envoi.
+Après l'envoi, sur le site public :
+
+| Essai | Résultat |
+|---|---|
+| Contrôle du workflow : pages, fichiers, empreintes, statut 404 | Réussi |
+| Même contrôle, relancé depuis un poste | 36 points conformes sur 36 |
+| Scénarios Chromium, ordinateur et téléphone, sur l'adresse publique | 40 sur 40 |
+| Deux relevés successifs publiés | Publication précédente gardée, historique jamais raccourci |
 
 ## 28. Problèmes rencontrés
 
@@ -365,6 +405,7 @@ Résultats en ligne : ajoutés après l'envoi.
 | Premier départ planifié absent | Probablement abandonné par GitHub | Second départ, alerte après 26 heures |
 | 11 scénarios sur 40 en échec, d'abord annoncés à tort comme réussis | La page Méthodologie lisait le catalogue sans l'annoncer | Fichier annoncé, test qui couvre toutes les pages |
 | Relevé du dépôt préféré à celui de GitHub parce que plus récent | Deux bases aux historiques différents : les relevés suivants auraient été refusés | Relevé du dépôt en dernier recours, test ajouté |
+| Bilan quotidien : 12 554 « prix valides » en ligne | Prix de montres et médianes d'éditeur additionnés | 10 533 prix et 2 021 médianes, sur deux lignes ; test ajouté |
 | Page Marché impossible à construire sans MyWatchPrices | Page écrite autour d'une source | Elle s'appuie sur les sources restantes |
 | Publication annulée à 15 minutes | Téléchargement du navigateur de test | Trois essais de 90 secondes |
 | Fabricants illisibles : Rolex, Casio | Refus des clients automatiques | Preuve plus faible, indiquée, ou montre laissée candidate |
@@ -390,14 +431,15 @@ Résultats en ligne : ajoutés après l'envoi.
 | Sources de prix | 3 | 4 | Une nouvelle nature : occasion demandée |
 | Montres avec un prix valide | 10 533 | 10 533 | Aucun |
 | Médianes d'occasion publiées | 0 | 2 021 | Volume, calculé par un tiers |
-| Observations de prix, base du poste | | 11 828 | Volume : mêmes montres relues un autre jour |
-| Dates de prix conseillés, base du poste | | 3 | Historique |
+| Observations de prix, base de GitHub | 10 698 | 21 786 | Volume : mêmes montres relues un autre jour, une date passée rattrapée |
+| Dates de prix conseillés, base de GitHub | 1 | 3 | Historique |
+| Lignes de l'export public des prix du catalogue | 219 | 565 | Conséquence du catalogue |
 | Séries éligibles à une évolution | 0 | 0 | Aucun |
 | Fraîcheur des prix du neuf | 28 décembre | 29 décembre | |
 | Lignes rejetées, Galerie des Montres | 35 sur 9 801 | 35 sur 9 801 | Aucun |
 | Lignes rejetées, autres sources de prix | 0 | 0 | Aucun |
 | Pages du site | 225 | 571 | Conséquence du catalogue |
-| Tests Python, tests du site, scénarios | 512, 170, 37 | 591, 205, 40 | |
+| Tests Python, tests du site, scénarios | 512, 170, 37 | 592, 205, 40 | |
 
 L'augmentation du volume ne prouve pas une meilleure qualité. Ce qui a gagné en qualité : une preuve par référence, trois
 rapprochements faux retirés, deux relevés qui ne se mélangent plus.
@@ -410,11 +452,33 @@ rapprochements faux retirés, deux relevés qui ne se mélangent plus.
 | Description et adresse du site | Renseignées le 29 décembre 2026 |
 | Version | 0.5.0 |
 
-Commit, intégration continue et publication : ajoutés après l'envoi.
+| Commit principal | `b110ead`, « feat: expand CADRAN data coverage and production reliability » |
+| Auteur | Identité Git déjà configurée ; aucun co-auteur, aucun trailer |
+| Envoi | Sans force, après contrôle de `origin/main` |
+
+Intégration continue, [exécution 52490902798](https://github.com/Dakarioo/CADRAN/actions/runs/52490902798) :
+
+| Travail | Résultat |
+|---|---|
+| Lint, types et tests | 591 réussis |
+| PostgreSQL 17, migrations et sauvegardes | 25 réussis |
+| Site : types, tests, construction, scénarios | 205 et 40 réussis |
+| Vulnérabilités connues des dépendances | Aucune |
+
+Un second commit ajoute ces résultats et une correction du bilan quotidien.
 
 ## 32. URL publique vérifiée
 
-<https://dakarioo.github.io/CADRAN/>. Résultat du contrôle : ajouté après l'envoi.
+<https://dakarioo.github.io/CADRAN/>, contrôlée le 29 décembre 2026.
+
+| Élément | Valeur en ligne |
+|---|---|
+| Relevé | 29 décembre 2026, calcul de 09 h 30 UTC, exécution 52491416754 |
+| Publication | 09 h 31 UTC, commit `b110ead` |
+| Fiches | 565 |
+| Occasion | 159 références Rolex, édition du 13 décembre 2026 |
+| Schéma des exports | 2.1 |
+| Fichiers publics | Identiques à ceux du calcul, empreintes vérifiées |
 
 ## 33. Actions nécessitant l'auteur
 
